@@ -55,7 +55,7 @@ input.bad,select.bad{border-color:#c0392b;background:#fff6f5}
 .out.show{display:block}
 .linkbox{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
 .linkbox input{flex:1;min-width:200px;direction:ltr;text-align:left;font-size:13.5px;background:#f6f3ef}
-.preview-side{align-self:start}
+.preview-side{}
 .framebox{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;position:sticky;top:16px}
 .framebox .bar{background:var(--ink);color:#fff;font-size:13.5px;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .framebox iframe{width:100%;height:640px;border:0;display:block;background:#fff}
@@ -187,7 +187,7 @@ fillPreset("auto");
 function digits(v){return v.replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632}).replace(/\D/g,"")}
 function normWa(v){
  var d=digits(v);
- if(/^0?1[0125]\d{8}$/.test(d))return "2"+d.replace(/^0/,"");
+ if(/^0?1[0125]\d{8}$/.test(d))return "20"+d.replace(/^0/,"");
  if(/^20(1[0125]\d{8})$/.test(d))return d;
  return null;
 }
