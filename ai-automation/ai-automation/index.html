@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سكربتات أتمتة بالذكاء الاصطناعي | TITAN Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0e17; --bg2:#0f1422; --card:#131a2c; --card2:#182136;
+    --line:#243050; --txt:#e8edf7; --muted:#94a3c0;
+    --acc:#22d3ee; --acc2:#a78bfa; --good:#34d399; --warn:#fbbf24;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Cairo',sans-serif; background:var(--bg); color:var(--txt);
+    background-image:radial-gradient(900px 500px at 85% -5%, rgba(167,139,250,.12), transparent 60%),
+                     radial-gradient(800px 500px at 10% 0%, rgba(34,211,238,.10), transparent 60%);
+    min-height:100vh;
+  }
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+  /* header */
+  header{position:sticky;top:0;z-index:50;background:rgba(10,14,23,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;padding:14px 20px}
+  .logo{font-weight:900;font-size:1.15rem;letter-spacing:.5px}
+  .logo span{color:var(--acc)}
+  .badge-demo{font-size:.75rem;font-weight:700;color:#0a0e17;background:linear-gradient(90deg,var(--warn),#fcd34d);padding:4px 12px;border-radius:999px}
+  /* hero */
+  .hero{padding:72px 0 40px;text-align:center}
+  .hero .kicker{display:inline-block;font-size:.8rem;font-weight:700;color:var(--acc);border:1px solid var(--line);background:var(--card);padding:6px 16px;border-radius:999px;margin-bottom:20px}
+  .hero h1{font-size:clamp(1.8rem,4.5vw,3rem);font-weight:900;line-height:1.25;margin-bottom:16px}
+  .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--muted);font-size:1.05rem;max-width:640px;margin:0 auto 22px;line-height:1.9}
+  .honesty{display:inline-flex;align-items:center;gap:10px;background:var(--card);border:1px dashed var(--line);color:var(--muted);font-size:.85rem;padding:10px 18px;border-radius:12px;line-height:1.7}
+  .honesty b{color:var(--warn)}
+  /* tabs */
+  .tabs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:46px 0 28px}
+  .tab{border:1px solid var(--line);background:var(--card);color:var(--muted);font-family:inherit;font-weight:700;font-size:.95rem;padding:10px 20px;border-radius:999px;cursor:pointer;transition:.2s}
+  .tab:hover{border-color:var(--acc);color:var(--txt)}
+  .tab.active{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#0a0e17;border-color:transparent}
+  .tab .ic{margin-left:6px}
+  /* panel */
+  .panel{display:none}
+  .panel.active{display:block;animation:fade .35s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+  .card-head{padding:26px 28px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--card2),var(--card))}
+  .card-head h2{font-size:1.35rem;font-weight:800;margin-bottom:8px}
+  .card-head p{color:var(--muted);line-height:1.9;font-size:.95rem}
+  .sim-tag{display:inline-block;margin-top:12px;font-size:.78rem;color:var(--warn);background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.3);padding:5px 14px;border-radius:8px;line-height:1.7}
+  .card-body{display:grid;grid-template-columns:1fr 1fr;gap:0}
+  @media(max-width:820px){.card-body{grid-template-columns:1fr}}
+  .form-side{padding:26px 28px;border-left:1px solid var(--line)}
+  @media(max-width:820px){.form-side{border-left:none;border-bottom:1px solid var(--line)}}
+  .form-side h3, .out-side h3{font-size:.95rem;font-weight:800;color:var(--acc);margin-bottom:16px}
+  label{display:block;font-size:.82rem;font-weight:700;color:var(--muted);margin:0 0 6px}
+  input,select,textarea{width:100%;font-family:inherit;font-size:.92rem;color:var(--txt);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:14px;outline:none;transition:.2s}
+  input:focus,select:focus,textarea:focus{border-color:var(--acc)}
+  textarea{resize:vertical;min-height:64px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .gen-btn{width:100%;font-family:inherit;font-size:1rem;font-weight:800;color:#0a0e17;background:linear-gradient(90deg,var(--acc),var(--acc2));border:none;border-radius:12px;padding:13px;cursor:pointer;transition:.2s}
+  .gen-btn:hover{filter:brightness(1.12)}
+  .repo-link{display:inline-block;margin-top:12px;margin-right:10px;font-size:.82rem;font-weight:700;color:var(--acc);border:1px solid var(--line);background:var(--bg2);padding:6px 14px;border-radius:8px;text-decoration:none;transition:.2s}
+  .repo-link:hover{border-color:var(--acc)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .chip{font-size:.78rem;font-weight:700;color:var(--txt);background:var(--bg2);border:1px solid var(--line);padding:6px 12px;border-radius:999px;text-decoration:none;transition:.2s}
+  .chip:hover{border-color:var(--acc);color:var(--acc)}
+  .chips-title{display:block;margin-top:16px;font-size:.78rem;font-weight:800;color:var(--muted)}
+  .out-side{padding:26px 28px;background:rgba(0,0,0,.18)}
+  .wa-bubble{display:none;background:#0b3d2e;border:1px solid #14532d;border-radius:14px 14px 14px 4px;padding:16px 18px;line-height:2;font-size:.92rem;white-space:pre-wrap;word-break:break-word}
+  .wa-bubble.show{display:block}
+  .wa-meta{display:none;align-items:center;justify-content:space-between;margin-top:12px}
+  .wa-meta.show{display:flex}
+  .wa-time{font-size:.72rem;color:var(--muted)}
+  .copy-btn{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--acc);background:transparent;border:1px solid var(--acc);border-radius:8px;padding:7px 16px;cursor:pointer;transition:.2s}
+  .copy-btn:hover{background:var(--acc);color:#0a0e17}
+  .placeholder{color:var(--muted);font-size:.88rem;line-height:2;border:1px dashed var(--line);border-radius:14px;padding:22px;text-align:center}
+  /* real pipeline */
+  .section{padding:64px 0 10px}
+  .section h2{text-align:center;font-size:1.6rem;font-weight:900;margin-bottom:10px}
+  .section .sub{text-align:center;color:var(--muted);max-width:600px;margin:0 auto 38px;line-height:1.9;font-size:.95rem}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .step .num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#0a0e17;font-weight:900;margin-bottom:12px}
+  .step h4{font-size:.98rem;font-weight:800;margin-bottom:8px}
+  .step p{color:var(--muted);font-size:.85rem;line-height:1.9}
+  .truth{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:720px){.truth{grid-template-columns:1fr}}
+  .truth .col{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .truth .col h4{font-size:1rem;font-weight:800;margin-bottom:14px}
+  .truth .real h4{color:var(--good)} .truth .sim h4{color:var(--warn)}
+  .truth li{color:var(--muted);font-size:.88rem;line-height:2;list-style:none;padding-right:22px;position:relative}
+  .truth li::before{content:"";position:absolute;right:0;top:11px;width:9px;height:9px;border-radius:50%}
+  .truth .real li::before{background:var(--good)} .truth .sim li::before{background:var(--warn)}
+  /* cta */
+  .cta{margin:64px 0 20px;text-align:center;background:linear-gradient(135deg,rgba(34,211,238,.10),rgba(167,139,250,.10));border:1px solid var(--line);border-radius:24px;padding:44px 24px}
+  .cta h2{font-size:1.5rem;font-weight:900;margin-bottom:10px}
+  .cta p{color:var(--muted);margin-bottom:24px;line-height:1.9}
+  .cta a{display:inline-block;text-decoration:none;font-weight:800;font-size:1.05rem;color:#06281f;background:linear-gradient(90deg,#34d399,#6ee7b7);padding:14px 34px;border-radius:14px;transition:.2s}
+  .cta a:hover{filter:brightness(1.1)}
+  footer{text-align:center;color:var(--muted);font-size:.8rem;padding:34px 0 44px;line-height:2}
+  footer b{color:var(--txt)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="logo">TITAN <span>Digital</span></div>
+    <div class="badge-demo">دموهات تفاعلية</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div class="kicker">⚡ ٢١ سكربت أتمتة في ٦ مجالات — كل واحد في مستودع مستقل</div>
+    <h1>سكربتات ذكية بترد على عملائك<br><em>وبتتابعهم ٢٤ ساعة</em></h1>
+    <p>٢١ سكربت أتمتة مصممة للأنشطة المصرية: عيادات، مطاعم، ورش، محلات، جيم، ومكاتب خدمات. كل سكربت في مستودع GitHub مستقل بشرح عربي كامل. اختار المجال، جرّب الديمو، وافتح كود أي سكربت.</p>
+    <div class="honesty">⚠️ <span><b>توضيح مهم:</b> الدموهات دي محاكاة بقوالب جاهزة عشان توضح الفكرة. النسخة الحقيقية بتتربط بواتساب وبتولّد الردود بالذكاء الاصطناعي وبتشتغل تلقائي.</span></div>
+  </section>
+
+  <nav class="tabs" id="tabs"></nav>
+  <div id="panels"></div>
+
+  <section class="section">
+    <h2>إزاي النسخة الحقيقية بتشتغل؟</h2>
+    <p class="sub">الديمو هنا بيوضح شكل الرسايل، أما السكربت الحقيقي بيشتغل لوحده في الخلفية:</p>
+    <div class="steps">
+      <div class="step"><div class="num">١</div><h4>العميل بيكلمك</h4><p>رسالة واتساب، تقييم على جوجل، أو استفسار من موقعك — السكربت بيلتقطها فورًا.</p></div>
+      <div class="step"><div class="num">٢</div><h4>الذكاء الاصطناعي بيفهم</h4><p>بيحدد نية العميل: حجز؟ سؤال عن سعر؟ شكوى؟ وبيستخرج التفاصيل المهمة.</p></div>
+      <div class="step"><div class="num">٣</div><h4>بيرد بصياغة طبيعية</h4><p>رد مكتوب بلهجة مناسبة لنشاطك، بالأسعار والمواعيد الصح من بياناتك إنت.</p></div>
+      <div class="step"><div class="num">٤</div><h4>بيتابع لوحده</h4><p>تذكير قبل المعاد، متابعة بعد الخدمة، وإشعار ليك لما محتاج تدخل شخصي.</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>إيه اللي حقيقي وإيه اللي محاكاة؟</h2>
+    <p class="sub">شفافية كاملة — دي حدود الصفحة دي بالظبط:</p>
+    <div class="truth">
+      <div class="col real"><h4>✅ حقيقي وشغال هنا</h4><ul>
+        <li>توليد نصوص الرسايل من بيانات إدخلها إنت بنفسك</li>
+        <li>تنسيق الرسالة جاهزة للنسخ والإرسال على واتساب</li>
+        <li>قوالب مصرية مضبوطة لكل مجال</li>
+      </ul></div>
+      <div class="col sim"><h4>🧪 محاكاة توضيحية</h4><ul>
+        <li>التوليد هنا بقوالب ثابتة، مش ذكاء اصطناعي حي</li>
+        <li>مفيش رسايل بتتبعت لأي حد من الصفحة دي</li>
+        <li>النسخة الحقيقية بتتعمل حسب الطلب وبتوصل بواتساب نشاطك</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>عايز السكربت الحقيقي لمجالك؟</h2>
+    <p>نبنيلك أتمتة مخصوصة على واتساب نشاطك: رد تلقائي، تذكير مواعيد، متابعة عملاء، ورد على التقييمات.</p>
+    <a href="https://wa.me/201055365106?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%AF%D9%85%D9%88%D9%87%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A3%D8%AA%D9%85%D8%AA%D8%A9%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A3%D9%83%D8%AA%D8%B1" target="_blank" rel="noopener">كلّمنا واتساب 💬</a>
+  </section>
+
+  <footer>
+    <b>TITAN Digital</b> — حلول ذكاء اصطناعي للأنشطة المصرية<br>
+    صفحة عرض توضيحية · كل الدموهات محاكاة ومفيش بيانات بتتخزن أو تتبعت
+  </footer>
+
+</main>
+
+<script>
+var FIELD_SCRIPTS = {
+  clinic:[['ai-clinic-reminders','تذكير المواعيد'],['ai-clinic-noshow-followup','متابعة اللي ماحضرش'],['ai-lab-results-notifier','إشعار جاهزية النتائج'],['ai-patient-reactivation','تنشيط المرضى القدامى']],
+  rest:[['ai-review-responder','الرد على التقييمات'],['ai-daily-specials-broadcaster','عرض اليوم'],['ai-table-booking-confirmer','تأكيد حجوزات الطاولات'],['ai-post-visit-feedback','طلب التقييم بعد الزيارة']],
+  warsha:[['ai-workshop-followup','تذكير الصيانة الدورية'],['ai-repair-status-updater','تحديث حالة الإصلاح'],['ai-estimate-replier','الرد على طلبات التسعير'],['ai-post-service-check','الاطمئنان بعد الصيانة']],
+  shop:[['ai-shop-faq-bot','الرد على الأسئلة الشائعة'],['ai-cart-abandonment-saver','إنقاذ السلة المتروكة'],['ai-new-arrival-announcer','إعلان منتجات جديدة'],['ai-order-status-bot','حالة الأوردر']],
+  gym:[['ai-gym-winback','استرجاع المشتركين المتوقفين']],
+  office:[['ai-lead-followup','متابعة العملاء المحتملين'],['ai-invoice-reminder','تذكير الفواتير'],['ai-quote-followup','متابعة عروض الأسعار'],['ai-review-requester','طلب التقييم بعد الخدمة']]
+};
+var GITHUB = 'https://github.com/abdallanai369-lgtm/';
+
+var INDUSTRIES = [
+  {
+    id:'clinic', icon:'🦷', name:'عيادات',
+    title:'سكربت تذكير المواعيد وتقليل الاعتذارات',
+    desc:'بيبعت للمريض تذكير مرتب قبل المعاد، وبيطلب تأكيد الحضور برقم. اللي بيعتذر، الموعد بيتعرض على قائمة الانتظار تلقائي.',
+    fields:[
+      {id:'pname', label:'اسم المريض', type:'text', ph:'مثال: أحمد محمود'},
+      {id:'doctor', label:'اسم الدكتور/العيادة', type:'text', ph:'مثال: د. سارة — عيادة سمايل'},
+      {id:'date', label:'تاريخ الموعد', type:'text', ph:'مثال: الثلاثاء ٣ ديسمبر'},
+      {id:'time', label:'الوقت', type:'text', ph:'مثال: ٦:٣٠ مساءً'}
+    ],
+    gen:function(v){
+      return 'أهلًا بيك يا '+v.pname+' 👋\nمعاك عيادة '+v.doctor+'.\n\nبنفتكرك بمعادك يوم '+v.date+' الساعة '+v.time+'.\n\nلو سمحت أكّد الحضور برد برقم:\n1️⃣ هحضر إن شاء الله\n2️⃣ أعتذر وعايز أغيّر المعاد\n\n📍 لو محتاج اللوكيشن أو أي استفسار رد هنا وهنرد عليك فورًا.';
+    }
+  },
+  {
+    id:'rest', icon:'🍽️', name:'مطاعم وكافيهات',
+    title:'سكربت الرد على التقييمات',
+    desc:'أي تقييم جديد على جوجل أو فيسبوك بيترد عليه خلال دقايق برد لائق: شكر للتقييم الحلو، واعتذار وحل للتقييم السلبي — سمعتك محفوظة دايمًا.',
+    fields:[
+      {id:'cname', label:'اسم العميل', type:'text', ph:'مثال: منة'},
+      {id:'biz', label:'اسم المكان', type:'text', ph:'مثال: مطعم زعفران'},
+      {id:'stars', label:'التقييم', type:'select', opts:['٥ نجوم','٤ نجوم','٣ نجوم','نجمتين','نجمة']},
+      {id:'review', label:'نص التقييم (اختياري)', type:'textarea', ph:'مثال: الأكل كان حلو بس الأوردر اتأخر'}
+    ],
+    gen:function(v){
+      var hi = (v.stars==='٥ نجوم'||v.stars==='٤ نجوم');
+      var mid = (v.stars==='٣ نجوم');
+      var ref = v.review ? ('على كلامك: "'+v.review+'"') : 'على تقييمك';
+      if(hi) return 'يا '+v.cname+'، شكرًا من القلب '+ref+'! ❤️\nكلامك أسعد فريق '+v.biz+' كله.\nمستنيينك تكرمنا تاني قريب، وجاهزين ليك دايمًا بأحلى تجربة. 🌟';
+      if(mid) return 'أهلًا يا '+v.cname+'، شكرًا '+ref+'.\nفرحانين إن تجربتك كانت كويسة، وواخدين بالنا من ملاحظتك عشان المرة الجاية تبقى ممتازة بجد.\nنتشرف بيك تاني في '+v.biz+' قريب إن شاء الله 🙏';
+      return 'يا '+v.cname+'، إحنا آسفين جدًا '+ref+'.\nده مش المستوى اللي بنتمناه في '+v.biz+'، وفريقنا بيراجع الموقف حالًا.\nلو يناسبك نكلمك على الخاص نعوّضك، ابعتلنا رقمك وهنتواصل معاك فورًا. رضاك أهم حاجة عندنا 🙏';
+    }
+  },
+  {
+    id:'warsha', icon:'🔧', name:'ورش ومراكز صيانة',
+    title:'سكربت تذكير الصيانة الدورية والمتابعة',
+    desc:'بيحسب مواعيد الصيانة الدورية لكل عربية وبيفتكر العميل قبلها، وبيبعت رسالة اطمئنان بعد كل إصلاح — العميل يرجعلك إنت مش لمنافس.',
+    fields:[
+      {id:'cname', label:'اسم العميل', type:'text', ph:'مثال: كابتن مصطفى'},
+      {id:'car', label:'العربية', type:'text', ph:'مثال: هيونداي النترا ٢٠١٩'},
+      {id:'service', label:'الصيانة الجاية', type:'select', opts:['تغيير زيت وفلتر','فحص فرامل','صيانة دورية شاملة','تكييف وفريون']},
+      {id:'last', label:'آخر زيارة', type:'text', ph:'مثال: من ٣ شهور'}
+    ],
+    gen:function(v){
+      return 'أهلًا يا '+v.cname+' 🚗\nمعاك مركز الصيانة.\n\nالـ'+v.car+' بتاعت حضرتك آخر زيارة ليها كانت '+v.last+'، وكده جه موعد "'+v.service+'".\n\nلو تحب نحجزلك معاد يناسبك الأسبوع ده، رد بـ "احجز" وهنظبطهولك على طول. 👍\n\nعربيتك أمانة، والصيانة في معادها بتوفّر عليك مصاريف كبيرة بعدين.';
+    }
+  },
+  {
+    id:'shop', icon:'🛍️', name:'محلات وبراندات',
+    title:'سكربت الرد على أسئلة العملاء',
+    desc:'بيرد فورًا على الأسئلة المتكررة: الأسعار، التوفر، الشحن، والمواعيد — بالليل قبل النهار، حتى وإنت مش مسك الموبايل.',
+    fields:[
+      {id:'biz', label:'اسم المحل', type:'text', ph:'مثال: براند ستور'},
+      {id:'q', label:'سؤال العميل', type:'select', opts:['بكام المنتج ده؟','متاح ولا خلص؟','في شحن لمحافظتي؟','مواعيد الشغل إيه؟','أقدر أستبدل أو أرجع؟']}
+    ],
+    gen:function(v){
+      var b = v.biz;
+      var a = {
+        'بكام المنتج ده؟':'أهلًا بيك في '+b+'! 😊\nالأسعار بتختلف حسب الموديل والمقاس، ابعتلنا صورة أو اسم المنتج اللي عاجبك وهنبعتلك السعر والعروض المتاحة عليه فورًا. وفي خصم للأوردرات أونلاين 🔥',
+        'متاح ولا خلص؟':'أهلًا بيك في '+b+'! 😊\nابعتلنا اسم المنتج أو صورته وهنتأكد من المخزون حالًا ونرد عليك بالمقاسات والألوان المتاحة. ولو خلص، نقدر نطلبهولك ويوصلك خلال أيام.',
+        'في شحن لمحافظتي؟':'أهلًا بيك في '+b+'! 🚚\nأيوه بنشحن لكل محافظات مصر. الشحن بيوصل خلال ٢ لـ٥ أيام عمل حسب المحافظة، وفيه دفع عند الاستلام. قولنا محافظتك ونقولك التفاصيل بالظبط.',
+        'مواعيد الشغل إيه؟':'أهلًا بيك في '+b+'! 🕐\nمواعيدنا يوميًا من ١٠ صباحًا لـ ١١ مساءً، والأونلاين شغال ٢٤ ساعة — اطلب في أي وقت وهنأكد الأوردر معاك أول ما نفتح.',
+        'أقدر أستبدل أو أرجع؟':'أهلًا بيك في '+b+'! 😊\nطبعًا، عندك ١٤ يوم استبدال واسترجاع بشرط المنتج يكون بحالته. لو فيه أي مشكلة في اللي وصلك ابعتلنا صورته وهنحلها معاك فورًا.'
+      };
+      return a[v.q];
+    }
+  },
+  {
+    id:'gym', icon:'💪', name:'جيم ومدربين',
+    title:'سكربت استرجاع المشتركين المتوقفين',
+    desc:'بيراقب الاشتراكات، وأي مشترك غاب فترة بيتواصل معاه برسالة ودية بعرض يرجعه — بدل ما الاشتراك يموت بصمت.',
+    fields:[
+      {id:'cname', label:'اسم المشترك', type:'text', ph:'مثال: ياسين'},
+      {id:'biz', label:'اسم الجيم', type:'text', ph:'مثال: جيم أيرون'},
+      {id:'away', label:'مدة التوقف', type:'text', ph:'مثال: شهر'},
+      {id:'offer', label:'عرض رجوع (اختياري)', type:'text', ph:'مثال: خصم ٢٠٪ على التجديد'}
+    ],
+    gen:function(v){
+      var offer = v.offer ? ('\n🎁 وعشان نسهّلها عليك: '+v.offer+' لو جددت الأسبوع ده.') : '';
+      return 'وحشتنا يا '+v.cname+'! 💪\nفريق '+v.biz+' لاحظ إنك متغيب بقالك '+v.away+'.\n\nعارفين إن الدنيا بتلعب، بس اللي وصلتله قبل كده مستاهل تكمله. التمرين مستنيك، والفورمة بترجع أسرع مما تتخيل.'+offer+'\n\nرد بـ "راجع" ونظبطلك كل حاجة. 🔥';
+    }
+  },
+  {
+    id:'office', icon:'💼', name:'مكاتب وخدمات',
+    title:'سكربت متابعة العملاء المحتملين (Leads)',
+    desc:'أي حد يسأل ومايردش، السكربت بيفتكره برسالة متابعة ذكية بعد يومين — لأن أغلب الصفقات بتتقفل في المتابعة مش في أول رسالة.',
+    fields:[
+      {id:'cname', label:'اسم العميل', type:'text', ph:'مثال: أستاذ هشام'},
+      {id:'biz', label:'اسم نشاطك', type:'text', ph:'مثال: مكتب النور للمحاسبة'},
+      {id:'service', label:'الخدمة اللي سأل عنها', type:'text', ph:'مثال: تأسيس شركة'},
+      {id:'days', label:'عدى قد إيه من الاستفسار', type:'select', opts:['يومين','٣ أيام','أسبوع']}
+    ],
+    gen:function(v){
+      return 'مساء الخير يا '+v.cname+' 👋\nمعاك فريق '+v.biz+'.\n\nمن '+v.days+' كنت سألتنا عن "'+v.service+'"، وقلنا نطمن عليك: لسه محتاج المساعدة في الموضوع ده؟\n\nلو لسه، ممكن نشرحلك الخطوات والتكلفة كاملة في مكالمة ١٠ دقايق، أو نبعتلك التفاصيل هنا — زي ما يريحك.\n\nولو الموضوع اتحل، ياريت تقولنا عشان منزعجكش تاني. 🌹';
+    }
+  }
+];
+
+var tabsEl = document.getElementById('tabs');
+var panelsEl = document.getElementById('panels');
+
+function esc(s){return String(s||'').trim();}
+
+INDUSTRIES.forEach(function(ind, i){
+  var t = document.createElement('button');
+  t.className = 'tab' + (i===0 ? ' active' : '');
+  t.innerHTML = '<span class="ic">'+ind.icon+'</span>'+ind.name;
+  t.onclick = function(){ select(i); };
+  tabsEl.appendChild(t);
+
+  var p = document.createElement('section');
+  p.className = 'panel' + (i===0 ? ' active' : '');
+  p.id = 'panel-'+ind.id;
+
+  var fieldsHtml = '';
+  ind.fields.forEach(function(f){
+    fieldsHtml += '<label for="'+ind.id+'-'+f.id+'">'+f.label+'</label>';
+    if(f.type==='select'){
+      fieldsHtml += '<select id="'+ind.id+'-'+f.id+'">';
+      f.opts.forEach(function(o){ fieldsHtml += '<option>'+o+'</option>'; });
+      fieldsHtml += '</select>';
+    } else if(f.type==='textarea'){
+      fieldsHtml += '<textarea id="'+ind.id+'-'+f.id+'" placeholder="'+f.ph+'"></textarea>';
+    } else {
+      fieldsHtml += '<input type="text" id="'+ind.id+'-'+f.id+'" placeholder="'+f.ph+'">';
+    }
+  });
+
+  p.innerHTML =
+    '<div class="card">' +
+      '<div class="card-head">' +
+        '<h2>'+ind.icon+' '+ind.title+'</h2>' +
+        '<p>'+ind.desc+'</p>' +
+        '<span class="sim-tag">🧪 ديمو محاكاة — التوليد هنا بقوالب جاهزة توضح الفكرة، والنسخة الحقيقية بتولّد بالذكاء الاصطناعي وبتتبعت تلقائي</span><br>' +
+        '<span class="chips-title">كل سكربتات المجال ده ('+FIELD_SCRIPTS[ind.id].length+') — الكود والشرح على GitHub:</span>' +
+        '<div class="chips">' + FIELD_SCRIPTS[ind.id].map(function(r){
+          return '<a class="chip" href="'+GITHUB+r[0]+'" target="_blank" rel="noopener">'+r[1]+' ↗</a>';
+        }).join('') + '</div>' +
+      '</div>' +
+      '<div class="card-body">' +
+        '<div class="form-side"><h3>📝 جرّب ببياناتك</h3>' + fieldsHtml +
+          '<button class="gen-btn" data-gen="'+ind.id+'">⚡ ولّد الرسالة</button>' +
+        '</div>' +
+        '<div class="out-side"><h3>📱 شكل الرسالة للعميل</h3>' +
+          '<div class="wa-bubble" id="out-'+ind.id+'"></div>' +
+          '<div class="wa-meta" id="meta-'+ind.id+'">' +
+            '<span class="wa-time">جاهزة للإرسال على واتساب ✓✓</span>' +
+            '<button class="copy-btn" data-copy="'+ind.id+'">📋 انسخ الرسالة</button>' +
+          '</div>' +
+          '<div class="placeholder" id="ph-'+ind.id+'">املأ البيانات ودوس "ولّد الرسالة" وهتشوف هنا الرسالة اللي العميل هيوصلهاله.</div>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+
+  panelsEl.appendChild(p);
+});
+
+function select(i){
+  var tabs = tabsEl.children, panels = panelsEl.children;
+  for(var k=0;k<tabs.length;k++){ tabs[k].classList.toggle('active', k===i); panels[k].classList.toggle('active', k===i); }
+}
+
+document.addEventListener('click', function(e){
+  var g = e.target.closest('[data-gen]');
+  if(g){
+    var id = g.getAttribute('data-gen');
+    var ind = INDUSTRIES.find(function(x){return x.id===id;});
+    var vals = {};
+    var missing = [];
+    ind.fields.forEach(function(f){
+      var el = document.getElementById(ind.id+'-'+f.id);
+      var val = esc(el.value);
+      if(!val && f.type==='select') val = el.options[el.selectedIndex].text;
+      if(!val && f.type!=='textarea' && f.label.indexOf('اختياري')===-1) missing.push(f.label);
+      vals[f.id] = val;
+    });
+    if(missing.length){ alert('من فضلك املأ: ' + missing.join('، ')); return; }
+    var out = document.getElementById('out-'+id);
+    out.textContent = ind.gen(vals);
+    out.classList.add('show');
+    document.getElementById('meta-'+id).classList.add('show');
+    document.getElementById('ph-'+id).style.display = 'none';
+  }
+  var c = e.target.closest('[data-copy]');
+  if(c){
+    var cid = c.getAttribute('data-copy');
+    var txt = document.getElementById('out-'+cid).textContent;
+    var done = function(){ c.textContent='✅ اتنسخت!'; setTimeout(function(){ c.textContent='📋 انسخ الرسالة'; },1800); };
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done, done); }
+    else {
+      var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); }catch(_){}
+      document.body.removeChild(ta); done();
+    }
+  }
+});
+</script>
+</body>
+</html>
