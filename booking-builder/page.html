@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>صفحة حجز</title>
+<meta name="robots" content="noindex">
+<style>
+:root{
+  --primary:#b4510a;--primary-dark:#8a3c05;--accent:#fbefe4;--ink:#2a1a0e;
+  --muted:#5b5b58;--line:#e3ddd6;--wa:#137a3a;--radius:18px;
+  --font:"Segoe UI",Tahoma,"Noto Kufi Arabic",system-ui,sans-serif;
+}
+[data-type=clinic]{--primary:#0f766e;--primary-dark:#0a5a54;--accent:#e6f4f2;--ink:#10201e;--line:#d3e6e3}
+[data-type=salon]{--primary:#a21caf;--primary-dark:#7e1589;--accent:#f9ecfc;--ink:#241028;--line:#eed8f2}
+[data-type=trainer]{--primary:#1d4ed8;--primary-dark:#173ea8;--accent:#e9effc;--ink:#101c33;--line:#d5e0f5}
+[data-type=other]{--primary:#475569;--primary-dark:#334155;--accent:#eef2f6;--ink:#1b2430;--line:#dde4ec}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;font-family:var(--font);color:var(--ink);background:#fff;line-height:1.8;font-size:17px;padding-bottom:76px;overflow-x:hidden}
+img,svg{max-width:100%}
+a{color:inherit}
+.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
+:focus-visible{outline:3px solid var(--primary);outline-offset:3px;border-radius:6px}
+.demo-bar{background:var(--ink);color:#fff;text-align:center;font-size:14px;font-weight:700;padding:6px 12px;line-height:1.6}
+header.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;text-decoration:none;color:var(--primary-dark)}
+.logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));display:grid;place-items:center}
+.logo svg{width:22px;height:22px;fill:#fff}
+nav.links{display:none;gap:22px}
+nav.links a{text-decoration:none;color:var(--muted);font-weight:600;font-size:15px;padding:6px 2px}
+nav.links a:hover{color:var(--primary)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:inherit;font-weight:700;border-radius:999px;padding:12px 24px;text-decoration:none;background:var(--primary);color:#fff;transition:.2s;min-height:48px}
+.btn:hover{background:var(--primary-dark);transform:translateY(-2px)}
+.btn.ghost{background:#fff;color:var(--primary-dark);border:2px solid var(--primary)}
+.btn.ghost:hover{background:var(--accent)}
+.btn.wa{background:var(--wa)}
+.btn.wa:hover{background:#0e5f2d}
+.btn.sm{white-space:nowrap;padding:8px 18px;min-height:40px;font-size:15px}
+.hero{background:linear-gradient(180deg,var(--accent),#fff);padding:44px 0 56px;overflow:hidden}
+.hero .wrap{display:grid;gap:36px;align-items:center}
+.pill{display:inline-block;background:#fff;border:1px solid var(--line);color:var(--primary-dark);font-weight:700;font-size:14px;padding:4px 14px;border-radius:999px}
+h1{font-size:clamp(30px,7.5vw,50px);line-height:1.35;margin:14px 0 12px;font-weight:800}
+.lead{color:var(--muted);font-size:18px;max-width:560px;margin:0 0 24px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.art{position:relative;aspect-ratio:1/0.9;max-width:420px;width:100%;margin-inline:auto;border-radius:36px;background:linear-gradient(145deg,var(--primary),var(--primary-dark));display:grid;place-items:center}
+.art::before{content:"";position:absolute;inset:14px;border-radius:26px;border:2px dashed rgba(255,255,255,.4)}
+.art svg.big{width:46%;fill:#fff;filter:drop-shadow(0 10px 18px rgba(0,0,0,.18))}
+.art small{position:absolute;bottom:16px;color:rgba(255,255,255,.85);font-size:12px}
+section{padding:56px 0}
+section.alt{background:var(--accent)}
+.sec-h{text-align:center;margin-bottom:32px}
+.sec-h h2{font-size:clamp(26px,5.5vw,34px);margin:0 0 6px;font-weight:800}
+.sec-h p{margin:0;color:var(--muted)}
+.grid{display:grid;gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;transition:.25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.1);border-color:var(--primary)}
+.ico{width:52px;height:52px;border-radius:15px;background:var(--accent);display:grid;place-items:center;margin-bottom:12px}
+.ico svg{width:28px;height:28px;fill:none;stroke:var(--primary);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card h3{margin:0 0 4px;font-size:19px}
+.card p{margin:0;color:var(--muted);font-size:15.5px}
+.price{display:inline-block;margin-top:10px;background:var(--accent);color:var(--primary-dark);font-weight:800;border-radius:999px;padding:4px 14px;font-size:15px}
+.book{display:grid;gap:28px}
+form{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:0 20px 40px rgba(0,0,0,.08)}
+label{display:block;font-weight:700;margin-bottom:6px;font-size:15px}
+.f{margin-bottom:16px}
+input,select{width:100%;font:inherit;padding:13px 14px;border:1.5px solid #c9c9c4;border-radius:12px;background:#fff;color:var(--ink);min-height:50px}
+input:focus,select:focus{outline:3px solid var(--accent);border-color:var(--primary)}
+input.bad,select.bad{border-color:#c0392b;background:#fff6f5}
+.err{color:#b3261e;font-size:13.5px;display:none;margin-top:4px}
+.f.has-err .err{display:block}
+.row2{display:grid;gap:0 14px}
+.note{font-size:13.5px;color:var(--muted);margin:10px 0 0}
+.ok{display:none;text-align:center;padding:30px 10px}
+.ok.show{display:block}
+.ok .check{width:76px;height:76px;border-radius:50%;background:#e3f6ea;margin:0 auto 14px;display:grid;place-items:center}
+.ok .check svg{width:38px;stroke:var(--wa);fill:none;stroke-width:3}
+.ok h3{margin:0 0 6px;font-size:22px}
+.ok p{color:var(--muted);margin:0 0 16px}
+.ok:focus{outline:none}
+.hcard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px 24px}
+.hcard h3{margin:0 0 4px}
+.hcard p{margin:0;color:var(--muted);white-space:pre-line}
+.loc{display:grid;gap:20px}
+footer{background:var(--ink);color:#d5d5d0;padding:32px 0 18px;font-size:15px}
+footer .cols{display:grid;gap:20px;margin-bottom:18px}
+footer h4{color:#fff;margin:0 0 6px}
+footer a{color:#fff}
+footer .copy{border-top:1px solid #3d3d38;padding-top:14px;font-size:13px;text-align:center;line-height:1.9}
+.fixed{position:fixed;inset-inline:0;bottom:0;z-index:40;display:flex;gap:8px;padding:10px 12px;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.08)}
+.fixed .btn{flex:1;padding:10px}
+@media(min-width:700px){.grid.c3{grid-template-columns:repeat(2,1fr)}.row2{grid-template-columns:1fr 1fr}footer .cols{grid-template-columns:2fr 1fr 1fr}}
+@media(min-width:960px){
+  body{padding-bottom:0}
+  nav.links{display:flex}
+  .hero .wrap{grid-template-columns:1.1fr .9fr}
+  .grid.c3{grid-template-columns:repeat(3,1fr)}
+  .book,.loc{grid-template-columns:1fr 1.1fr}
+  .fixed{inset-inline:auto;bottom:20px;inset-inline-start:20px;flex-direction:column;background:none;border:0;box-shadow:none;padding:0}
+  .fixed .btn{box-shadow:0 8px 20px rgba(0,0,0,.2)}
+  .fixed .callbtn{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-type="auto">
+<div class="demo-bar" id="demoBar" hidden>صفحة تجريبية ببيانات أمثلة، اتعملت بمنشئ صفحات الحجز من TITAN Digital</div>
+<header class="top"><div class="wrap nav">
+  <a class="brand" href="#top"><span class="logo" data-logo></span><bdi data-name></bdi></a>
+  <nav class="links" aria-label="التنقل"><a href="#services">الخدمات والأسعار</a><a href="#booking">احجز</a><a href="#hours">المواعيد والمكان</a></nav>
+  <a class="btn sm" href="#booking">احجز الآن</a>
+</div></header>
+<main id="top">
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="pill" data-pill></span>
+    <h1><bdi data-name></bdi></h1>
+    <p class="lead" data-lead></p>
+    <div class="cta"><a class="btn" href="#booking">احجز موعدك الآن</a><a class="btn ghost" data-wa href="#" target="_blank" rel="noopener">كلمنا واتساب</a></div>
+  </div>
+  <div class="art" role="img" aria-label="رسم توضيحي"><div data-hero-art></div><small>مكان صورة النشاط</small></div>
+</div></section>
+
+<section id="services"><div class="wrap">
+  <div class="sec-h"><h2>الخدمات والأسعار</h2><p>اختار الخدمة اللي محتاجها واحجز في دقيقة</p></div>
+  <div class="grid c3" id="services-grid"></div>
+</div></section>
+
+<section id="booking" class="alt"><div class="wrap book">
+  <div>
+    <div class="sec-h" style="text-align:start"><h2>احجز موعدك</h2><p>املأ البيانات وهتفتح رسالة واتساب جاهزة على رقم النشاط. من غير حساب ولا تسجيل.</p></div>
+  </div>
+  <form id="bookForm" novalidate>
+    <div class="fields">
+      <div class="f"><label for="fname">الاسم</label><input id="fname" autocomplete="name" placeholder="اسمك الكامل"><div class="err" role="alert"></div></div>
+      <div class="f"><label for="fphone">رقم الموبايل</label><input id="fphone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01012345678" dir="ltr" style="text-align:right"><div class="err" role="alert"></div></div>
+      <div class="f"><label for="service">الخدمة</label><select id="service"></select><div class="err" role="alert"></div></div>
+      <div class="row2">
+        <div class="f"><label for="date">اليوم المناسب</label><input id="date" type="date"><div class="err" role="alert"></div></div>
+        <div class="f"><label for="time">الوقت المناسب</label><select id="time"><option value="">اختر الوقت</option><option>صباحًا</option><option>ظهرًا</option><option>عصرًا</option><option>مساءً</option></select><div class="err" role="alert"></div></div>
+      </div>
+      <button class="btn wa" type="submit" style="width:100%">ابعت الحجز على واتساب</button>
+      <p class="note">بالضغط على الإرسال هتنتقل لواتساب عشان تكمل الرسالة.</p>
+    </div>
+    <div class="ok" id="ok" tabindex="-1" role="status">
+      <div class="check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div>
+      <h3>طلب الحجز اتجهّز</h3>
+      <p id="sumText"></p>
+      <p>كمّل الإرسال من واتساب والنشاط هيرد عليك هناك.</p>
+      <a class="btn wa" id="waLink" href="#" target="_blank" rel="noopener">لو واتساب مفتحش، دوس هنا</a>
+      <p><button type="button" class="btn ghost sm" id="again" style="margin-top:12px">حجز تاني</button></p>
+    </div>
+  </form>
+</div></section>
+
+<section id="hours"><div class="wrap loc">
+  <div class="hcard"><h3>مواعيد العمل</h3><p data-hours></p></div>
+  <div class="hcard"><h3>المكان</h3><p data-address></p></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="cols">
+    <div><h4><bdi data-name></bdi></h4><span data-lead></span></div>
+    <div><h4>تواصل</h4><a data-wa href="#" target="_blank" rel="noopener">واتساب</a></div>
+    <div><h4>المنطقة</h4><span data-address></span></div>
+  </div>
+  <div class="copy">الصفحة دي اتعملت بمنشئ صفحات الحجز من <strong>TITAN Digital</strong> (نموذج أولي). الحجز بيوصل رسالة واتساب على رقم النشاط مباشرة.</div>
+</div></footer>
+
+<div class="fixed">
+  <a class="btn callbtn" href="#booking">احجز الآن</a>
+  <a class="btn wa" data-wa href="#" target="_blank" rel="noopener">واتساب</a>
+</div>
+<noscript><p style="text-align:center;padding:20px">فعّل JavaScript عشان تشوف الصفحة كاملة.</p></noscript>
+<script>
+//__INJECT_BIZ__
+(function(){
+var SAMPLE={
+ name:"ورشة النور للسيارات",type:"auto",lead:"احجز موعد صيانة أو فحص عربيتك في أقل من دقيقة، ورسالتك توصلنا على واتساب جاهزة.",
+ whatsapp:"201000000000",address:"مدينة نصر، القاهرة",hours:"السبت - الخميس: 10 ص - 10 م\nالجمعة: أجازة",
+ services:[
+  {name:"صيانة دورية",price:"450",desc:"تغيير زيت وفلاتر وفحص عام."},
+  {name:"فحص بالكمبيوتر",price:"300",desc:"قراءة الأعطال وتقرير واضح."},
+  {name:"فرامل وتعليق",price:"600",desc:"فحص وإصلاح منظومة الفرامل."}
+ ]
+};
+function decodeHash(){
+ try{
+  var m=location.hash.match(/#c=([A-Za-z0-9\-_]+)/);
+  if(!m)return null;
+  var s=m[1].replace(/-/g,"+").replace(/_/g,"/");
+  while(s.length%4)s+="=";
+  return JSON.parse(decodeURIComponent(escape(atob(s))));
+ }catch(e){return null}
+}
+var C=window.BIZ||decodeHash()||SAMPLE;
+var isSample=!window.BIZ&&!decodeHash();
+if(isSample)document.getElementById("demoBar").hidden=false;
+document.body.dataset.type=C.type||"other";
+var $=function(s){return document.querySelector(s)};
+var PILLS={auto:"ورشة ومركز صيانة سيارات",clinic:"عيادة ومركز طبي",salon:"سنتر تجميل وعناية",trainer:"تدريب وكوتشينج",other:"خدمات وحجز مواعيد"};
+var ICONS={
+ auto:'<svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>',
+ clinic:'<svg viewBox="0 0 24 24"><path d="M7.5 2.5C4.5 2.5 3 5 3 7.5c0 2 1 3.2 1.5 5.2.5 2.3.6 8.8 3 8.8 2 0 1.8-5 4.5-5s2.5 5 4.5 5c2.4 0 2.5-6.5 3-8.8.5-2 1.5-3.2 1.5-5.2 0-2.5-1.5-5-4.5-5-1.8 0-2.8 1-4.5 1s-2.7-1-4.5-1z"/></svg>',
+ salon:'<svg viewBox="0 0 24 24"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg>',
+ trainer:'<svg viewBox="0 0 24 24"><path d="M13 2L5 14h6l-1 8 8-12h-6z"/></svg>',
+ other:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>'
+};
+var MARK=ICONS[C.type]||ICONS.other;
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function wa(t){return "https://wa.me/"+C.whatsapp+"?text="+encodeURIComponent(t)}
+function all(s,f){document.querySelectorAll(s).forEach(f)}
+document.title=C.name+" | احجز موعدك";
+all("[data-name]",function(e){e.textContent=C.name});
+all("[data-lead]",function(e){e.textContent=C.lead||""});
+all("[data-pill]",function(e){e.textContent=PILLS[C.type]||PILLS.other});
+all("[data-address]",function(e){e.textContent=C.address||"العنوان يُضاف قريبًا"});
+all("[data-hours]",function(e){e.textContent=C.hours||"المواعيد تُضاف قريبًا"});
+all("[data-wa]",function(e){e.href=wa("أهلًا "+C.name+"، عندي استفسار.")});
+all("[data-logo]",function(e){e.innerHTML=MARK});
+all("[data-hero-art]",function(e){e.innerHTML=MARK.replace("<svg",'<svg class="big"')});
+$("#services-grid").innerHTML=(C.services||[]).map(function(s){
+ return '<article class="card"><div class="ico">'+MARK+'</div><h3>'+esc(s.name)+'</h3><p>'+esc(s.desc||"")+'</p>'+(s.price?'<span class="price">'+esc(s.price)+' جنيه</span>':"")+'</article>'
+}).join("");
+$("#service").innerHTML='<option value="">اختر الخدمة</option>'+(C.services||[]).map(function(s){
+ return '<option>'+esc(s.name)+(s.price?" ("+esc(s.price)+" جنيه)":"")+'</option>'
+}).join("");
+var d=new Date(),p=function(n){return String(n).padStart(2,"0")};
+$("#date").min=d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());
+var form=$("#bookForm");
+function setErr(el,msg){var f=el.closest(".f");f.classList.toggle("has-err",!!msg);el.classList.toggle("bad",!!msg);f.querySelector(".err").textContent=msg||"";el.setAttribute("aria-invalid",!!msg)}
+form.addEventListener("submit",function(e){
+ e.preventDefault();
+ var n=$("#fname"),ph=$("#fphone"),s=$("#service"),dt=$("#date"),tm=$("#time");
+ var digits=ph.value.replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632}).replace(/\D/g,"");
+ setErr(n,n.value.trim().length<2?"اكتب اسمك من فضلك":"");
+ setErr(ph,!/^(01[0125]\d{8}|\d{8,12})$/.test(digits)?"اكتب رقم موبايل صحيح (زي 01012345678)":"");
+ setErr(s,!s.value?"اختار خدمة من القايمة":"");
+ setErr(dt,!dt.value?"اختار اليوم المناسب":"");
+ setErr(tm,!tm.value?"اختار الوقت المناسب":"");
+ var bad=form.querySelector(".has-err");
+ if(bad){bad.querySelector("input,select").focus();return}
+ var msg="طلب حجز من صفحة "+C.name+":\nالاسم: "+n.value.trim()+"\nالموبايل: "+digits+"\nالخدمة: "+s.value+"\nاليوم: "+dt.value+"\nالوقت: "+tm.value;
+ var url=wa(msg);
+ $("#waLink").href=url;
+ $("#sumText").textContent=n.value.trim()+" - "+s.value+" - "+dt.value;
+ form.querySelector(".fields").style.display="none";
+ $("#ok").classList.add("show");$("#ok").focus();
+ window.open(url,"_blank","noopener");
+});
+$("#again").addEventListener("click",function(){form.reset();form.querySelector(".fields").style.display="";$("#ok").classList.remove("show")});
+})();
+</script>
+</body>
+</html>
