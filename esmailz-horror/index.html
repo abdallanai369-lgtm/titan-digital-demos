@@ -479,6 +479,7 @@ function scareUpdate(dt){
 /* ============ المطاردة ============ */
 function startChase(){
   G.mode = "chase";
+  G.dist = 0;
   G.runHold = 0; G.runNeed = 0;
   G.figure = { alpha: 1, kind: "chase", gap: 220 };
   $("btn-walk").classList.add("hidden");
