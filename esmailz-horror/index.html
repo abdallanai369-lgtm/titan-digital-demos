@@ -28,7 +28,7 @@
   .stage{position:relative; border-radius:16px; overflow:hidden; border:1px solid var(--line); background:#000;}
   canvas{display:block; width:100%; height:auto; touch-action:none;}
   .chat{background:rgba(10,10,16,.92); border:1px solid var(--line); border-radius:14px; padding:10px;
-    height:132px; overflow-y:auto; display:flex; flex-direction:column; gap:5px; margin-top:10px;}
+    height:126px; overflow-y:auto; display:flex; flex-direction:column; gap:5px; margin-top:10px;}
   .chat .hd{font-size:12px; color:var(--muted); font-weight:700;}
   .msg{font-size:13.5px; line-height:1.6; animation:pop .2s ease-out;}
   @keyframes pop{from{opacity:0; transform:translateY(6px)}}
@@ -39,6 +39,8 @@
   .btn:active{transform:scale(.96);}
   .btn.walk{background:#232338; border:1px solid #34344a; user-select:none; -webkit-user-select:none;}
   .btn.walk.holding{background:var(--purple);}
+  .btn.run{background:#3a1428; border:1px solid #6e2547;}
+  .btn.run.holding{background:#a1125b;}
   .choices{display:grid; gap:8px;}
   .choice{display:flex; gap:10px; align-items:center; text-align:right; cursor:pointer;
     background:var(--card2); border:2px solid var(--line); color:var(--text);
@@ -56,7 +58,7 @@
   .overlay h1{font-size:25px; margin:0;}
   .overlay p{line-height:1.9; margin:0; font-size:15px;}
   .overlay .muted{color:var(--muted); font-size:13.5px;}
-  .score-big{font-size:44px; font-weight:900; color:var(--purple2);}
+  .score-big{font-size:40px; font-weight:900; color:var(--purple2);}
   .tw{display:inline-block; background:var(--purple); color:#fff !important; text-decoration:none;
     padding:11px 20px; border-radius:12px; font-size:15px; font-weight:700;}
   .hidden{display:none !important;}
@@ -72,24 +74,18 @@
     <div class="brand">إسماعيل والبيت المهجور <span>👻</span></div>
     <div class="live"><i></i>لايف</div>
   </header>
-
   <main>
     <div class="sanity">الأعصاب: <div class="bar"><i id="sanity-bar"></i></div> <b id="sanity-num">100</b></div>
-
     <div class="stage">
       <canvas id="game" width="420" height="560"></canvas>
       <div class="hint" id="hint"></div>
-
-      <!-- شاشة البداية -->
       <div class="overlay" id="screen-start">
         <h1>إسماعيل والبيت المهجور 👻</h1>
-        <p>تحدي من الشات: إسماعيل داخل بيت مهجور نص الليل، ومعاه بس كشاف موبايله. المشاهدين بيصوّتوا على كل قرار، وكل قرار ليه ثمن.</p>
-        <p class="muted">امسك زرار المشي عشان تتحرك. وصل إسماعيل لأوضة البث في آخر البيت. الصوت مهم 🔊</p>
+        <p>تحدي من الشات: إسماعيل داخل بيت مهجور نص الليل والمطر بيضرب، ومعاه بس كشاف موبايله. المشاهدين بيصوّتوا على كل قرار، وكل قرار بيغيّر النهاية.</p>
+        <p class="muted">٣ أدوار: الممر، الصالة، والبدروم… وبعدين أوضة البث. امسك زرار المشي عشان تتحرك. الصوت مهم 🔊</p>
         <button class="btn" id="btn-start">ادخل البيت 🚪</button>
         <p class="muted">مين إسماعيل؟ <a href="https://www.twitch.tv/esmailz" target="_blank" rel="noopener" style="color:var(--purple2); font-weight:700;">ستريمر تويتش</a> ملك ألعاب الرعب الغريبة.</p>
       </div>
-
-      <!-- شاشة النهاية -->
       <div class="overlay hidden" id="screen-end">
         <h1 id="end-rank"></h1>
         <div class="score-big" id="end-score"></div>
@@ -98,11 +94,10 @@
         <a class="tw" href="https://www.twitch.tv/esmailz" target="_blank" rel="noopener">تابع إسماعيل على تويتش 💜</a>
       </div>
     </div>
-
     <div class="chat" id="chat"><div class="hd">شات البث 📺</div></div>
-
     <div class="controls">
       <button class="btn walk" id="btn-walk">امسك عشان تمشي 👣</button>
+      <button class="btn run hidden" id="btn-run">اجرررري! 🏃‍♂️💨</button>
       <div id="vote-box" class="hidden">
         <div class="timerline"><i id="timerbar"></i></div>
         <div class="choices" style="margin:8px 0;">
@@ -113,51 +108,51 @@
       </div>
     </div>
   </main>
-
   <footer>
     لعبة معمولة مخصوص لبث إسماعيل · <a href="https://www.twitch.tv/esmailz" target="_blank" rel="noopener">twitch.tv/esmailz</a><br>
     اتبرمجت بواسطة <a href="https://abdallanai369-lgtm.github.io/abdullah-cv/" target="_blank" rel="noopener">TITAN Digital</a>
   </footer>
 </div>
-
 <script>
 "use strict";
-
-/* ================= أدوات ================= */
 function $(id){ return document.getElementById(id); }
 function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
 function shuffle(arr){
   var a = arr.slice();
   for (var i = a.length - 1; i > 0; i--){
-    var j = Math.floor(Math.random()*(i+1));
-    var t = a[i]; a[i] = a[j]; a[j] = t;
+    var j = Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t;
   }
   return a;
 }
 function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
 
-/* ================= الصوت (WebAudio من غير ملفات) ================= */
+/* ============ الصوت: كل حاجة متولدة برمجيًا ============ */
 var AudioBox = {
-  ctx:null, ambientGain:null, heartTimer:null, heartRate:1.15,
+  ctx:null, heartTimer:null, heartRate:1.1, rainGain:null, chaseOsc:null,
   init:function(){
     if (this.ctx) return;
     var AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
     this.ctx = new AC();
-    // طنين جو رعب: ذبذبتين منخفضتين متداخلتين
-    var g = this.ctx.createGain(); g.gain.value = 0.0; g.connect(this.ctx.destination);
+    // طنين جو
+    var g = this.ctx.createGain(); g.gain.value = 0; g.connect(this.ctx.destination);
     var f = this.ctx.createBiquadFilter(); f.type="lowpass"; f.frequency.value=220; f.connect(g);
-    var o1 = this.ctx.createOscillator(); o1.type="sine"; o1.frequency.value=52;
-    var o2 = this.ctx.createOscillator(); o2.type="sine"; o2.frequency.value=52.7;
-    var o3 = this.ctx.createOscillator(); o3.type="triangle"; o3.frequency.value=104;
-    var g3 = this.ctx.createGain(); g3.gain.value=0.25; o3.connect(g3); g3.connect(f);
-    o1.connect(f); o2.connect(f); o1.start(); o2.start(); o3.start();
-    // LFO على شدّة الطنين
-    var lfo = this.ctx.createOscillator(); lfo.frequency.value=0.13;
-    var lg = this.ctx.createGain(); lg.gain.value=0.012;
+    [52, 52.7, 104.3].forEach(function(fr, i){
+      var o = AudioBox.ctx.createOscillator(); o.type = i<2 ? "sine" : "triangle"; o.frequency.value = fr;
+      var og = AudioBox.ctx.createGain(); og.gain.value = i<2 ? 1 : 0.22;
+      o.connect(og); og.connect(f); o.start();
+    });
+    var lfo = this.ctx.createOscillator(); lfo.frequency.value=0.11;
+    var lg = this.ctx.createGain(); lg.gain.value=0.014;
     lfo.connect(lg); lg.connect(g.gain); lfo.start();
     g.gain.linearRampToValueAtTime(0.05, this.ctx.currentTime+2.5);
-    this.ambientGain = g;
+    // مطر مستمر
+    var rain = this.noise(2.0); rain.loop = true;
+    var rf = this.ctx.createBiquadFilter(); rf.type="highpass"; rf.frequency.value=1400;
+    var rg = this.ctx.createGain(); rg.gain.value=0.012;
+    rain.connect(rf); rf.connect(rg); rg.connect(this.ctx.destination);
+    rain.start();
+    this.rainGain = rg;
   },
   noise:function(dur){
     var n = this.ctx.sampleRate * dur;
@@ -166,15 +161,41 @@ var AudioBox = {
     for (var i=0;i<n;i++) d[i] = Math.random()*2-1;
     var src = this.ctx.createBufferSource(); src.buffer = buf; return src;
   },
-  step:function(){
+  step:function(running){
     if (!this.ctx) return;
     var t = this.ctx.currentTime;
     var src = this.noise(0.07);
-    var f = this.ctx.createBiquadFilter(); f.type="bandpass"; f.frequency.value=320; f.Q.value=1.2;
+    var f = this.ctx.createBiquadFilter(); f.type="bandpass"; f.frequency.value = running?420:320; f.Q.value=1.2;
     var g = this.ctx.createGain();
-    g.gain.setValueAtTime(0.10, t); g.gain.exponentialRampToValueAtTime(0.001, t+0.08);
+    g.gain.setValueAtTime(running?0.14:0.10, t); g.gain.exponentialRampToValueAtTime(0.001, t+0.08);
     src.connect(f); f.connect(g); g.connect(this.ctx.destination);
     src.start(t); src.stop(t+0.09);
+  },
+  creak:function(){
+    if (!this.ctx) return;
+    var t = this.ctx.currentTime;
+    var o = this.ctx.createOscillator(); o.type="sawtooth";
+    o.frequency.setValueAtTime(180, t);
+    o.frequency.linearRampToValueAtTime(120, t+0.7);
+    var f = this.ctx.createBiquadFilter(); f.type="bandpass"; f.frequency.value=300; f.Q.value=8;
+    var g = this.ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.07, t+0.15);
+    g.gain.exponentialRampToValueAtTime(0.0001, t+0.75);
+    o.connect(f); f.connect(g); g.connect(this.ctx.destination);
+    o.start(t); o.stop(t+0.8);
+  },
+  thunder:function(){
+    if (!this.ctx) return;
+    var t = this.ctx.currentTime;
+    var src = this.noise(1.6);
+    var f = this.ctx.createBiquadFilter(); f.type="lowpass"; f.frequency.value=160;
+    var g = this.ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.35, t+0.06);
+    g.gain.exponentialRampToValueAtTime(0.0001, t+1.6);
+    src.connect(f); f.connect(g); g.connect(this.ctx.destination);
+    src.start(t); src.stop(t+1.7);
   },
   heart:function(){
     if (!this.ctx) return;
@@ -191,10 +212,7 @@ var AudioBox = {
   },
   startHeart:function(){
     var self = this;
-    function beat(){
-      self.heart();
-      self.heartTimer = setTimeout(beat, 1000/self.heartRate);
-    }
+    function beat(){ self.heart(); self.heartTimer = setTimeout(beat, 1000/self.heartRate); }
     if (!this.heartTimer) beat();
   },
   stopHeart:function(){ if (this.heartTimer){ clearTimeout(this.heartTimer); this.heartTimer=null; } },
@@ -215,14 +233,12 @@ var AudioBox = {
   sting:function(){
     if (!this.ctx) return;
     var t = this.ctx.currentTime;
-    // انفجار ضوضاء
     var src = this.noise(0.5);
     var f = this.ctx.createBiquadFilter(); f.type="highpass"; f.frequency.value=900;
     var g = this.ctx.createGain();
     g.gain.setValueAtTime(0.4, t); g.gain.exponentialRampToValueAtTime(0.001, t+0.5);
     src.connect(f); f.connect(g); g.connect(this.ctx.destination);
     src.start(t); src.stop(t+0.55);
-    // صرخة نازلة
     var o = this.ctx.createOscillator(); o.type="sawtooth";
     o.frequency.setValueAtTime(950, t);
     o.frequency.exponentialRampToValueAtTime(90, t+0.45);
@@ -230,6 +246,37 @@ var AudioBox = {
     g2.gain.setValueAtTime(0.22, t); g2.gain.exponentialRampToValueAtTime(0.001, t+0.5);
     o.connect(g2); g2.connect(this.ctx.destination);
     o.start(t); o.stop(t+0.55);
+  },
+  whoosh:function(){
+    if (!this.ctx) return;
+    var t = this.ctx.currentTime;
+    var src = this.noise(0.6);
+    var f = this.ctx.createBiquadFilter(); f.type="bandpass"; f.Q.value=2;
+    f.frequency.setValueAtTime(400, t);
+    f.frequency.exponentialRampToValueAtTime(2400, t+0.5);
+    var g = this.ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.14, t+0.2);
+    g.gain.exponentialRampToValueAtTime(0.0001, t+0.6);
+    src.connect(f); f.connect(g); g.connect(this.ctx.destination);
+    src.start(t); src.stop(t+0.65);
+  },
+  chaseStart:function(){
+    if (!this.ctx || this.chaseOsc) return;
+    var o = this.ctx.createOscillator(); o.type="square"; o.frequency.value=110;
+    var trem = this.ctx.createOscillator(); trem.frequency.value=8;
+    var tg = this.ctx.createGain(); tg.gain.value=0.05;
+    var g = this.ctx.createGain(); g.gain.value=0.05;
+    trem.connect(tg); tg.connect(g.gain);
+    var f = this.ctx.createBiquadFilter(); f.type="lowpass"; f.frequency.value=500;
+    o.connect(f); f.connect(g); g.connect(this.ctx.destination);
+    o.start(); trem.start();
+    this.chaseOsc = {o:o, trem:trem, g:g};
+  },
+  chaseStop:function(){
+    if (!this.chaseOsc) return;
+    try{ this.chaseOsc.o.stop(); this.chaseOsc.trem.stop(); }catch(e){}
+    this.chaseOsc = null;
   },
   win:function(){
     if (!this.ctx) return;
@@ -246,54 +293,46 @@ var AudioBox = {
   }
 };
 
-/* ================= بيانات اللعبة ================= */
+/* ============ البيانات ============ */
 var NAMES = ["كابتن_فيصل","مود_الرعب","جنى_جيمر","عمو_صابر","نينجا_العباسية","لوز","مستر_بيبو","دودو_جيمنج","شادو","تيتو","رعب_و_ضحك","فارس_البث","ميمي_تويتش","زومبي_مصري","كينج_مود","بلاير_٩٩"];
-var CHILL_CHAT = ["وراك وراك 👀","الكشاف بيرمش ليه؟","سمعت حاجة ولا بتوهق؟","يا إسماعيل ارجع!","البيت ده مسكون أكيد","مش قادر أبص للشاشة","النور رمش! شفتوه؟","ادعوا له بالسلامة 🙏","الصوت ده جاي منين؟","إسماعيل جامد والله"];
+var CHILL_CHAT = ["وراك وراك 👀","الكشاف بيرمش ليه؟","سمعت حاجة ولا بتوهق؟","يا إسماعيل ارجع!","البيت ده مسكون أكيد","مش قادر أبص للشاشة","النور رمش! شفتوه؟","ادعوا له بالسلامة 🙏","الصوت ده جاي منين؟","إسماعيل جامد والله","المطر ده بيخوف أكتر 🌧️","شباك الصالة اتفتح!"];
 var VOTE_A_PHRASES = ["أ أ أ","أ يا إسماعيل","اختار أ","أكيد أ"];
 var VOTE_B_PHRASES = ["ب ب ب","ب يا صاحبي","اختار ب ومتفكرش","ب هي الصح"];
 
-var GRAFFITI = ["اخرج","الشات شايفك","متبصلش وراك","مكان البث ⬅","وراك","اصحى","١٣"];
-var CORRIDOR_LEN = 3400;
-var VOTE_POINTS = [1150, 2350];
-var SCARE_POINTS = [1750];
-var END_AT = 3200;
-
-var VOTES = [
-  {
-    q: "بابين قدام إسماعيل. واحد مكتوب عليه \"البث\" والتاني \"المطبخ\". الشات بيصوّت:",
-    a: "يفتح باب البث 🎮", b: "يفتح باب المطبخ 🍳",
-    scareOn: "b",
-    safeText: "الشات اختار صح! باب البث: أوضة فيها كرسي جيمنج قديم وبوستر بث إسماعيل الأول. الأعصاب ارتاحت شوية.",
-    scareText: "باب المطبخ كان غلط… في حاجة كانت مستنياه ورا الباب."
-  },
-  {
-    q: "في صوت خطوات جاي من تحت السلم. الشات بيصوّت:",
-    a: "ينزل يشوف الصوت 👇", b: "يكمّل لأوضة البث 🏃",
-    scareOn: "a",
-    safeText: "الشات قرر: نكمّل لأوضة البث. قرار حكيم، الصوت ابتعد.",
-    scareText: "نزل على السلم… والصوت كان فوقه مش تحته."
-  }
+var ROOMS = [
+  { name:"الممر", len:2400, graffiti:["اخرج","الشات شايفك","متبصلش وراك"], tint:"#131320" },
+  { name:"الصالة", len:2600, graffiti:["البث ⬅","١٣","اصحى","هي هنا"], tint:"#18141f" },
+  { name:"البدروم", len:2300, graffiti:["انزل","آخر دور","أوضة البث قريبة"], tint:"#0f1418" }
 ];
 
-/* ================= حالة اللعبة ================= */
+var VOTES = [
+  { q:"بابين في الممر. واحد مكتوب عليه \"البث\" والتاني \"المطبخ\". الشات بيصوّت:",
+    a:"يفتح باب البث 🎮", b:"يفتح باب المطبخ 🍳", scareOn:"b", kind:"door",
+    safeText:"باب البث: أوضة فيها كرسي جيمنج قديم وبوستر من أول بث لإسماعيل. الأعصاب ارتاحت.",
+    scareText:"باب المطبخ كان غلط… في حاجة كانت مستنياه ورا الباب." },
+  { q:"الصالة واسعة وضلمة. في كشكول قديم على التربيزة. الشات بيصوّت:",
+    a:"يقرأ الكشكول 📖", b:"يسيبه ويكمّل 🚶", scareOn:"a", kind:"window",
+    safeText:"ساب الكشكول ومشي. الكشكول اتقفل لوحده وراه، بس هو بعيد خلاص.",
+    scareText:"فتح الكشكول… والصفحات بتتقلب لوحدها، والشباك وراه اتفتح." },
+  { q:"في صوت خطوات تحت في البدروم. الشات بيصوّت:",
+    a:"ينزل يشوف الصوت 👇", b:"يكمّل لأوضة البث 🏃", scareOn:"a", kind:"hand",
+    safeText:"الشات قرر: نكمّل لأوضة البث. قرار حكيم، الصوت ابتعد.",
+    scareText:"نزل على السلم… وفي إيد طلعت من الضلمة مسكت رجله." }
+];
+
+/* ============ الحالة ============ */
 var G = {
-  mode:"menu",        // menu | walk | vote | scare | finale | end
-  dist:0,
-  speed:0,
-  sanity:100,
-  holding:false,
-  voteIndex:0,
-  scareIndex:0,
-  shake:0,
-  flash:0,            // فلاش أبيض/أحمر بعد الخضة
-  scare:null,         // {phase, t, kind}
-  figure:null,        // شكل الظل في الممر {x, alpha}
-  finaleT:0,
-  stepAcc:0,
-  flick:0,
-  chatTimer:0,
-  vote:null,
-  timers:[]
+  mode:"menu",   // menu | walk | vote | scare | chase | finale | end
+  room:0, dist:0, sanity:100,
+  holding:false, runHold:0, runNeed:0,
+  voteIndex:0, scaresDone:0,
+  chatFollows:0, chatDefies:0,
+  shake:0, flash:0, flick:0,
+  scare:null, figure:null,
+  lightning:0, lightningT:2+Math.random()*4,
+  finaleT:0, stepAcc:0, chatTimer:0,
+  walkT:0,
+  vote:null, timers:[]
 };
 var cv = $("game"), ctx = cv.getContext("2d");
 var W = 420, H = 560;
@@ -301,11 +340,11 @@ var dpr = Math.min(window.devicePixelRatio||1, 2);
 cv.width = W*dpr; cv.height = H*dpr;
 ctx.setTransform(dpr,0,0,dpr,0,0);
 var PLAYER_X = 120;
+var CHASE_LEN = 1500;
 
 function later(fn, ms){ G.timers.push(setTimeout(fn, ms)); }
 function clearTimers(){ G.timers.forEach(clearTimeout); G.timers=[]; }
 
-/* ================= الشات ================= */
 function addChat(user, text, color){
   var chat = $("chat");
   var div = document.createElement("div");
@@ -319,19 +358,17 @@ function addChat(user, text, color){
   chat.scrollTop = chat.scrollHeight;
 }
 function chatAmbient(){
-  if (G.mode === "walk" && Math.random() < 0.012){
+  if (G.mode === "walk" && Math.random() < 0.011){
     addChat(pick(NAMES), pick(CHILL_CHAT));
   }
 }
-
-/* ================= المشي والصوت ================= */
 function setSanity(v){
   G.sanity = clamp(Math.round(v), 0, 100);
   $("sanity-bar").style.width = G.sanity + "%";
   $("sanity-num").textContent = G.sanity;
 }
 
-/* ================= التصويت ================= */
+/* ============ التصويت ============ */
 function startVote(idx){
   G.mode = "vote";
   G.holding = false;
@@ -344,13 +381,11 @@ function startVote(idx){
   $("votes-a").textContent = "0"; $("votes-b").textContent = "0";
   $("choice-a").className = "choice a"; $("choice-b").className = "choice b";
   addChat("النظام", "🗳️ " + v.q, "#ffd166");
-
   var secs = 9;
   var bar = $("timerbar");
   bar.style.transition = "none"; bar.style.width = "100%";
   void bar.offsetWidth;
   bar.style.transition = "width " + secs + "s linear"; bar.style.width = "0%";
-
   var names = shuffle(NAMES);
   var total = 12 + Math.floor(Math.random()*6);
   for (var i=0;i<total;i++){
@@ -379,6 +414,7 @@ function resolveVote(side, auto){
   clearTimers();
   var v = VOTES[G.vote.idx];
   var majority = G.vote.a >= G.vote.b ? "a" : "b";
+  if (side === majority) G.chatFollows++; else G.chatDefies++;
   (side==="a" ? $("choice-a") : $("choice-b")).classList.add("winner");
   addChat("النظام", (auto ? "الوقت خلص! الشات قرر: " : "الشات قرر: ") + (side==="a" ? v.a : v.b), "#ffd166");
   AudioBox.whisper();
@@ -388,7 +424,7 @@ function resolveVote(side, auto){
     if (side === v.scareOn){
       addChat("النظام", v.scareText, "#ff8080");
       G.mode = "walk";
-      triggerScare(true);
+      triggerScare(v.kind);
     } else {
       addChat("النظام", v.safeText, "#8affc1");
       setSanity(G.sanity + 8);
@@ -400,49 +436,92 @@ function resolveVote(side, auto){
 $("choice-a").addEventListener("click", function(){ resolveVote("a", false); });
 $("choice-b").addEventListener("click", function(){ resolveVote("b", false); });
 
-/* ================= الخضّة ================= */
-function triggerScare(fromVote){
+/* ============ الخضّات (٣ أنواع) ============ */
+function triggerScare(kind){
   G.mode = "scare";
   G.holding = false;
-  G.scare = { phase:"approach", t:0 };
-  AudioBox.heartRate = 1.6;
+  G.scare = { phase:"approach", t:0, kind:kind || "figure" };
+  AudioBox.heartRate = 1.7;
   AudioBox.startHeart();
-  if (!fromVote){
-    addChat("النظام", "⚠️ في حاجة واقفة في آخر الممر…", "#ff8080");
-  }
+  if (kind === "window") addChat("النظام", "⚠️ الشباك… في حاجة عدّت من الشباك!", "#ff8080");
+  else if (kind === "hand") addChat("النظام", "⚠️ رجله… في حاجة ماسكة رجله!", "#ff8080");
+  else addChat("النظام", "⚠️ في حاجة واقفة في آخر الضلمة…", "#ff8080");
 }
 function scareUpdate(dt){
   var s = G.scare; if (!s) return;
   s.t += dt;
   if (s.phase === "approach"){
-    G.figure = { alpha: clamp(s.t/1.4, 0, 1) };
-    AudioBox.heartRate = 1.6 + clamp(s.t/1.4,0,1)*1.3;
+    G.figure = { alpha: clamp(s.t/1.4, 0, 1), kind: s.kind };
+    AudioBox.heartRate = 1.7 + clamp(s.t/1.4,0,1)*1.4;
+    if (s.kind === "window" && s.t > 0.7 && s.t < 0.8) AudioBox.whoosh();
     if (s.t > 1.7){
       s.phase = "lunge"; s.t = 0;
       AudioBox.sting();
       AudioBox.stopHeart();
       G.shake = 22;
       G.flash = 1;
-      setSanity(G.sanity - 18);
+      G.scaresDone++;
+      setSanity(G.sanity - 15);
       addChat(pick(NAMES), "يااااارب 😱😱", "#ff8080");
       addChat(pick(NAMES), "خدت نفسي معاه والله", "#ff8080");
     }
   } else if (s.phase === "lunge"){
-    if (s.t > 0.85){
-      s.phase = "after"; s.t = 0;
-      G.figure = null;
-    }
+    if (s.t > 0.85){ s.phase = "after"; s.t = 0; G.figure = null; }
   } else if (s.phase === "after"){
-    if (s.t > 1.2){
+    if (s.t > 1.1){
       G.scare = null;
       G.mode = "walk";
-      AudioBox.heartRate = 1.15;
-      if (G.voteIndex < VOTES.length || G.dist < END_AT) {}
+      AudioBox.heartRate = 1.1;
     }
   }
 }
 
-/* ================= النهاية ================= */
+/* ============ المطاردة ============ */
+function startChase(){
+  G.mode = "chase";
+  G.runHold = 0; G.runNeed = 0;
+  G.figure = { alpha: 1, kind: "chase", gap: 220 };
+  $("btn-walk").classList.add("hidden");
+  $("btn-run").classList.remove("hidden");
+  addChat("النظام", "🚨 هي وراك! امسك زرار الجري وماوسهوش!", "#ff5b5b");
+  addChat(pick(NAMES), "اجري يا إسماعيلللل 🏃‍♂️💨", "#ff8080");
+  AudioBox.heartRate = 2.4;
+  AudioBox.startHeart();
+  AudioBox.chaseStart();
+}
+function chaseUpdate(dt){
+  var f = G.figure; if (!f) return;
+  G.dist += dt * 210; // الجري بيحرك الخلفية أسرع
+  G.stepAcc += dt * 210;
+  if (G.stepAcc > 70){ G.stepAcc = 0; AudioBox.step(true); }
+  if (G.holding){
+    G.runHold += dt;
+    f.gap = Math.min(f.gap + dt*26, 260);
+  } else {
+    f.gap -= dt*55;
+  }
+  if (Math.random() < 0.02) addChat(pick(NAMES), pick(["اجريييي","وصلت ليه!","بسرررعة","متبصلش وراااا","ربنا يستر 😱"]));
+  if (f.gap <= 26){
+    // مسكته: خضة إضافية وتكمّل
+    f.gap = 200;
+    G.shake = 24; G.flash = 1;
+    AudioBox.sting();
+    setSanity(G.sanity - 12);
+    G.chatDefies++; // محاولة فاشلة بتأثر في النهاية
+    addChat("النظام", "😱 مسكت هدومه! إسماعيل فلت بأعجوبة وكمّل جري", "#ff8080");
+  }
+  if (G.dist >= CHASE_LEN){
+    AudioBox.chaseStop();
+    AudioBox.stopHeart();
+    AudioBox.heartRate = 1.1;
+    G.figure = null;
+    G.holding = false;
+    $("btn-run").classList.add("hidden");
+    startFinale();
+  }
+}
+
+/* ============ النهايات المتعددة ============ */
 function startFinale(){
   G.mode = "finale";
   G.finaleT = 0;
@@ -453,41 +532,69 @@ function startFinale(){
 function endGame(){
   G.mode = "end";
   AudioBox.stopHeart();
-  AudioBox.win();
-  var s = G.sanity, rank, text;
-  if (s >= 80){ rank="🧊 أعصاب من تيتانيوم"; text="إسماعيل عدّى البيت كله وكأنه رايح يجيب عيش. الشات مصدوم من ثباته."; }
-  else if (s >= 55){ rank="💪 رعب ونص"; text="اتخضّ كام مرة بس كمّل لحد الآخر. ده اللي بيخلي الناس بتحب بثه."; }
-  else if (s >= 30){ rank="😰 ناجي بالكاد"; text="وصل لأوضة البث وهو بيلهث. الكليبات جاهزة للنشر."; }
-  else { rank="🏃 روح يا إسماعيل!"; text="أعصابه خلصت في نص البيت، بس لحسن الحظ المونتاج هيصلّح كل حاجة."; }
+  AudioBox.chaseStop();
+  var s = G.sanity, f = G.chatFollows, d = G.chatDefies;
+  var rank, text;
+  if (s <= 20){
+    rank = "🏃 هروب أسطوري";
+    text = "أعصاب إسماعيل خلصت تمامًا، فمشتش لأوضة البث… طلع يجري من البيت كله والشات بيموت من الضحك. أشهر ليلة في تاريخ القناة.";
+    AudioBox.sting();
+  } else if (s >= 75 && f >= 2){
+    rank = "👑 ملك البيت والشات";
+    text = "سمع كلام الشات صح، وعدّى البيت بأعصاب ثابتة. وصل لأوضة البث وفتح اللايف من جوه البيت المهجور نفسه.";
+    AudioBox.win();
+  } else if (d >= 2){
+    rank = "🃏 عنيد ضد الشات";
+    text = "عكس الشات مرة واتنين ودفع التمن، بس وصل لأوضة البث في الآخر. الشات بيعترف: إسماعيل عنده مزاجه الخاص.";
+    AudioBox.win();
+  } else {
+    rank = "👻 ناجي من المهجور";
+    text = "اتخضّ واتسرق منه شوية أعصاب، بس وصل لأوضة البث وقعد على الكرسي. حلقة هتتفتح بيها القناة كل أسبوع.";
+    AudioBox.win();
+  }
   $("end-rank").textContent = rank;
   $("end-score").textContent = "الأعصاب: " + s + "/100";
-  $("end-text").textContent = text;
+  $("end-text").textContent = text + " (خضّات: " + G.scaresDone + " · مع الشات: " + f + " · ضده: " + d + ")";
   $("screen-end").classList.remove("hidden");
 }
 
-/* ================= الرسم ================= */
-function drawCorridor(scroll){
-  // أرضية وسقف
+/* ============ الرسم ============ */
+function roomScroll(){ var s = 0; for (var i=0;i<G.room;i++) s += ROOMS[i].len; return s + G.dist; }
+
+function drawRain(){
+  ctx.save();
+  ctx.strokeStyle = "rgba(140,160,200,.25)";
+  ctx.lineWidth = 1;
+  var off = (G.walkT*900) % 40;
+  for (var i=0;i<26;i++){
+    var x = (i*53 + 17) % W;
+    var y = (i*97 + off*3) % H;
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x-4, y+14); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawRoom(scroll){
+  var room = ROOMS[G.room];
   var grd = ctx.createLinearGradient(0,0,0,H);
   grd.addColorStop(0, "#0b0b12");
-  grd.addColorStop(0.45, "#131320");
+  grd.addColorStop(0.45, room.tint);
   grd.addColorStop(0.62, "#1a1a26");
   grd.addColorStop(1, "#050508");
   ctx.fillStyle = grd;
   ctx.fillRect(0,0,W,H);
 
-  // منظور: ممر (خطوط جانبية)
-  ctx.strokeStyle = "rgba(70,70,95,.35)";
+  // خطوط منظور الممر
+  ctx.strokeStyle = "rgba(70,70,95,.3)";
   ctx.lineWidth = 2;
-  var cx = W/2, cy = H*0.42;
+  var cx = W/2;
   for (var i=0;i<7;i++){
     var z = ((i*220 - (scroll % 220)) + 220) % 1540;
-    var k = 1 - z/1540;            // 1 قريب .. 0 بعيد
+    var k = 1 - z/1540;
     if (k<=0.02) continue;
     var halfW = 40 + k*(W*0.75);
-    var yTop = cy - 60*k, yBot = H - (H-cy)*k*0.9 + 40;
-    ctx.globalAlpha = 0.12 + k*0.30;
-    ctx.strokeRect(cx-halfW/2, cy + (H-cy)*(1-k)*0.0 - 40*k, halfW, 30+120*k);
+    ctx.globalAlpha = 0.10 + k*0.26;
+    ctx.strokeRect(cx-halfW/2, 180 - 40*k, halfW, 30+120*k);
   }
   ctx.globalAlpha = 1;
 
@@ -495,63 +602,101 @@ function drawCorridor(scroll){
   ctx.save();
   ctx.font = "bold 15px Tahoma";
   ctx.textAlign = "center";
-  for (var g=0; g<GRAFFITI.length; g++){
+  for (var g=0; g<room.graffiti.length; g++){
     var gx = g*640 + 300 - scroll;
     if (gx < -60 || gx > W+60) continue;
     ctx.fillStyle = "rgba(140,40,40,.5)";
-    ctx.fillText(GRAFFITI[g], gx, 120 + (g%3)*130);
+    ctx.fillText(room.graffiti[g], gx, 120 + (g%3)*130);
   }
   ctx.restore();
 
-  // أبواب على الجناب
+  // أبواب + شبابيك حسب الدور
   ctx.save();
   for (var d=0; d<6; d++){
     var dx = d*760 + 420 - scroll;
-    if (dx < -80 || dx > W+80) continue;
-    ctx.fillStyle = "#0e0c14";
-    ctx.fillRect(dx, 150, 54, 210);
-    ctx.strokeStyle = "rgba(90,90,120,.4)";
-    ctx.strokeRect(dx, 150, 54, 210);
-    ctx.fillStyle = "rgba(200,200,60,.35)";
-    ctx.fillRect(dx+42, 255, 5, 5);
+    if (dx < -90 || dx > W+90) continue;
+    if (G.room === 1 && d % 2 === 1){
+      // شباك فيه مطر وبرق
+      ctx.fillStyle = "#0a0d16";
+      ctx.fillRect(dx, 130, 70, 110);
+      ctx.strokeStyle = "rgba(90,90,120,.4)";
+      ctx.strokeRect(dx, 130, 70, 110);
+      ctx.beginPath(); ctx.moveTo(dx+35,130); ctx.lineTo(dx+35,240); ctx.moveTo(dx,185); ctx.lineTo(dx+70,185); ctx.stroke();
+      ctx.strokeStyle = "rgba(140,170,220,.35)";
+      for (var r=0;r<4;r++){
+        ctx.beginPath(); ctx.moveTo(dx+8+r*16, 140); ctx.lineTo(dx+4+r*16, 230); ctx.stroke();
+      }
+    } else {
+      ctx.fillStyle = "#0e0c14";
+      ctx.fillRect(dx, 150, 54, 210);
+      ctx.strokeStyle = "rgba(90,90,120,.4)";
+      ctx.strokeRect(dx, 150, 54, 210);
+      ctx.fillStyle = "rgba(200,200,60,.35)";
+      ctx.fillRect(dx+42, 255, 5, 5);
+    }
   }
   ctx.restore();
+
+  if (G.lightning > 0){
+    ctx.fillStyle = "rgba(190,200,255," + (G.lightning*0.22) + ")";
+    ctx.fillRect(0,0,W,H);
+  }
+  drawRain();
 }
 
-function drawPlayer(){
+function drawPlayer(running){
   var px = PLAYER_X, py = 430;
+  var bob = running ? Math.sin(G.walkT*22)*4 : Math.sin(G.walkT*9)*2.5;
+  var sway = running ? Math.sin(G.walkT*22)*6 : Math.sin(G.walkT*9)*2;
   ctx.save();
+  ctx.translate(px, py + bob);
+  // رجلين متحركة
+  ctx.strokeStyle = "#15151f"; ctx.lineWidth = 8; ctx.lineCap = "round";
+  ctx.beginPath(); ctx.moveTo(-6, 50); ctx.lineTo(-6 - sway, 84); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(6, 50); ctx.lineTo(6 + sway, 84); ctx.stroke();
   // جسم
   ctx.fillStyle = "#1c1c28";
-  ctx.beginPath(); ctx.ellipse(px, py+34, 20, 34, 0, 0, Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(0, 34, 20, 34, 0, 0, Math.PI*2); ctx.fill();
+  // دراع بالموبايل
+  ctx.strokeStyle = "#1c1c28"; ctx.lineWidth = 7;
+  ctx.beginPath(); ctx.moveTo(-8, 22); ctx.lineTo(-28, 34 + sway*0.5); ctx.stroke();
   // راس
   ctx.fillStyle = "#c9a37e";
-  ctx.beginPath(); ctx.arc(px, py-8, 15, 0, Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(0, -8, 15, 0, Math.PI*2); ctx.fill();
   // شعر
   ctx.fillStyle = "#181310";
-  ctx.beginPath(); ctx.arc(px, py-13, 15, Math.PI, Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(0, -13, 15, Math.PI, Math.PI*2); ctx.fill();
   // سماعة
   ctx.strokeStyle = "#9147ff"; ctx.lineWidth = 3;
-  ctx.beginPath(); ctx.arc(px, py-8, 18, Math.PI*0.9, Math.PI*2.1); ctx.stroke();
+  ctx.beginPath(); ctx.arc(0, -8, 18, Math.PI*0.9, Math.PI*2.1); ctx.stroke();
   // موبايل بكشاف
   ctx.fillStyle = "#2a2a3a";
-  ctx.fillRect(px-34, py+22, 10, 16);
-  ctx.fillStyle = "rgba(255,255,220,.9)";
-  ctx.fillRect(px-34, py+22, 10, 3);
+  ctx.fillRect(-38, 26 + sway*0.5, 10, 16);
+  ctx.fillStyle = "rgba(255,255,220,.95)";
+  ctx.fillRect(-38, 26 + sway*0.5, 10, 3);
   ctx.restore();
 }
 
 function drawLight(){
-  // ظلام + مخروط نور من الكشاف
-  var px = PLAYER_X - 28, py = 452;
+  var px = PLAYER_X - 30, py = 452;
   ctx.save();
+  // مخروط الكشاف للشمال
+  var cone = ctx.createRadialGradient(px, py, 8, px, py, 210);
+  cone.addColorStop(0, "rgba(255,250,220,.20)");
+  cone.addColorStop(1, "rgba(255,250,220,0)");
+  ctx.fillStyle = cone;
+  ctx.beginPath();
+  ctx.moveTo(px, py);
+  ctx.arc(px, py, 210, Math.PI*0.55, Math.PI*1.45);
+  ctx.closePath();
+  ctx.fill();
+  // الضلمة العامة
   var grd = ctx.createRadialGradient(px, py, 30, px, py, 300);
   grd.addColorStop(0, "rgba(0,0,0,0)");
-  grd.addColorStop(0.45, "rgba(0,0,0,.25)");
+  grd.addColorStop(0.45, "rgba(0,0,0,.28)");
   grd.addColorStop(1, "rgba(0,0,0,.96)");
   ctx.fillStyle = grd;
   ctx.fillRect(0,0,W,H);
-  // وميض الكشاف
   if (G.flick > 0){
     ctx.fillStyle = "rgba(0,0,0," + (G.flick*0.85) + ")";
     ctx.fillRect(0,0,W,H);
@@ -560,45 +705,79 @@ function drawLight(){
 }
 
 function drawFigure(){
-  if (!G.figure) return;
-  var a = G.figure.alpha;
-  var fx = W*0.62, fy = 400;
+  var f = G.figure; if (!f) return;
   ctx.save();
-  ctx.globalAlpha = a;
-  // جسم الظل
-  ctx.fillStyle = "rgba(5,5,8,1)";
-  ctx.beginPath(); ctx.ellipse(fx, fy, 30, 80, 0, 0, Math.PI*2); ctx.fill();
-  // عيون
-  ctx.fillStyle = "rgba(255,240,240,.95)";
-  ctx.beginPath(); ctx.arc(fx-9, fy-58, 3.2, 0, Math.PI*2); ctx.fill();
-  ctx.beginPath(); ctx.arc(fx+9, fy-58, 3.2, 0, Math.PI*2); ctx.fill();
+  ctx.globalAlpha = f.alpha;
+  if (f.kind === "chase"){
+    // طيف بيجري ورا اللاعب على اليمين
+    var fx = PLAYER_X + f.gap, fy = 425;
+    var bob = Math.sin(G.walkT*20)*5;
+    ctx.fillStyle = "rgba(4,4,8,1)";
+    ctx.beginPath(); ctx.ellipse(fx, fy+bob, 34, 85, 0, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = "rgba(255,240,240,.95)";
+    ctx.beginPath(); ctx.arc(fx-10, fy-58+bob, 3.4, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(fx+10, fy-58+bob, 3.4, 0, Math.PI*2); ctx.fill();
+    // إيد ممدودة
+    ctx.strokeStyle = "rgba(4,4,8,1)"; ctx.lineWidth = 9; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(fx-20, fy-10+bob); ctx.lineTo(fx-52, fy+4+bob); ctx.stroke();
+  } else if (f.kind === "window"){
+    // ظل بيعدي في الشباك
+    var wx = W*0.55 + Math.sin(G.scare ? G.scare.t*3 : 0)*30;
+    ctx.fillStyle = "rgba(3,3,6,.95)";
+    ctx.beginPath(); ctx.ellipse(wx, 190, 22, 55, 0, 0, Math.PI*2); ctx.fill();
+  } else if (f.kind === "hand"){
+    // إيد طالعة من الأرض
+    var hx = W*0.6, hy = 470;
+    ctx.strokeStyle = "#d8cfc0"; ctx.lineWidth = 8; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(hx, hy+40); ctx.lineTo(hx, hy-10); ctx.stroke();
+    for (var i=0;i<4;i++){
+      ctx.beginPath(); ctx.moveTo(hx, hy-10); ctx.lineTo(hx-12+i*8, hy-30-Math.abs(1.5-i)*6); ctx.stroke();
+    }
+  } else {
+    var fx = W*0.62, fy = 400;
+    ctx.fillStyle = "rgba(5,5,8,1)";
+    ctx.beginPath(); ctx.ellipse(fx, fy, 30, 80, 0, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = "rgba(255,240,240,.95)";
+    ctx.beginPath(); ctx.arc(fx-9, fy-58, 3.2, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(fx+9, fy-58, 3.2, 0, Math.PI*2); ctx.fill();
+  }
   ctx.restore();
 }
 
-function drawScareFace(k){
-  // وش الخضة بيكبّر على الشاشة
+function drawScareFace(k, kind){
   ctx.save();
   var cx = W/2, cy = H/2;
   ctx.translate(cx + (Math.random()-.5)*G.shake, cy + (Math.random()-.5)*G.shake);
   ctx.scale(k, k);
-  ctx.fillStyle = "#d8d8e2";
-  ctx.beginPath(); ctx.ellipse(0, 0, 90, 120, 0, 0, Math.PI*2); ctx.fill();
-  // عيون سودا
-  ctx.fillStyle = "#000";
-  ctx.beginPath(); ctx.ellipse(-34, -30, 16, 26, 0, 0, Math.PI*2); ctx.fill();
-  ctx.beginPath(); ctx.ellipse(34, -30, 16, 26, 0, 0, Math.PI*2); ctx.fill();
-  // بؤبؤ أحمر
-  ctx.fillStyle = "#ff2222";
-  ctx.beginPath(); ctx.arc(-34, -30, 5, 0, Math.PI*2); ctx.fill();
-  ctx.beginPath(); ctx.arc(34, -30, 5, 0, Math.PI*2); ctx.fill();
-  // بق مشوّه
-  ctx.fillStyle = "#000";
-  ctx.beginPath(); ctx.ellipse(0, 55, 22, 42, 0, 0, Math.PI*2); ctx.fill();
+  if (kind === "hand"){
+    // إيد عملاقة بتغطي الشاشة
+    ctx.strokeStyle = "#d8cfc0"; ctx.lineWidth = 30; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(0, 220); ctx.lineTo(0, -40); ctx.stroke();
+    for (var i=0;i<5;i++){
+      ctx.beginPath(); ctx.moveTo(0, -40);
+      ctx.lineTo(-110+i*55, -140 - (i===2?40:0)); ctx.stroke();
+    }
+  } else {
+    ctx.fillStyle = kind === "window" ? "#b9c4d8" : "#d8d8e2";
+    ctx.beginPath(); ctx.ellipse(0, 0, 90, 120, 0, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = "#000";
+    ctx.beginPath(); ctx.ellipse(-34, -30, 16, 26, 0, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(34, -30, 16, 26, 0, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = "#ff2222";
+    ctx.beginPath(); ctx.arc(-34, -30, 5, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(34, -30, 5, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = "#000";
+    ctx.beginPath(); ctx.ellipse(0, 55, 22, 42, 0, 0, Math.PI*2); ctx.fill();
+    if (kind === "window"){
+      // شعر طويل
+      ctx.fillStyle = "#0a0a10";
+      ctx.beginPath(); ctx.ellipse(0, -95, 95, 55, 0, 0, Math.PI*2); ctx.fill();
+    }
+  }
   ctx.restore();
 }
 
 function drawFinale(){
-  // أوضة البث: كمبيوتر شغال في الضلمة
   ctx.fillStyle = "#06060c"; ctx.fillRect(0,0,W,H);
   ctx.save();
   var gx = W/2, gy = H/2 - 40;
@@ -606,15 +785,13 @@ function drawFinale(){
   glow.addColorStop(0, "rgba(145,71,255,.55)");
   glow.addColorStop(1, "rgba(0,0,0,0)");
   ctx.fillStyle = glow; ctx.fillRect(0,0,W,H);
-  // شاشة
   ctx.fillStyle = "#0c0c18"; ctx.fillRect(gx-110, gy-70, 220, 130);
   ctx.strokeStyle = "#9147ff"; ctx.lineWidth = 3; ctx.strokeRect(gx-110, gy-70, 220, 130);
   ctx.fillStyle = "#a970ff"; ctx.font = "bold 22px Tahoma"; ctx.textAlign = "center";
   ctx.fillText("🔴 لايف", gx, gy-20);
   ctx.font = "15px Tahoma"; ctx.fillStyle = "#cfcfe0";
-  ctx.fillText("بث إسماعيل بدأ", gx, gy+10);
+  ctx.fillText("بث إسماعيل بدأ من البيت المهجور", gx, gy+10);
   ctx.fillText("المشاهدين: ٣٥,٠٠٠", gx, gy+34);
-  // كيبورد
   ctx.fillStyle = "#14141f"; ctx.fillRect(gx-90, gy+80, 180, 22);
   ctx.restore();
 }
@@ -628,18 +805,18 @@ function render(){
   if (G.mode === "finale" || G.mode === "end"){
     drawFinale();
   } else {
-    drawCorridor(G.dist*0.5);
+    drawRoom(roomScroll()*0.5);
+    var running = (G.mode === "chase");
     if (G.mode === "scare" && G.scare && G.scare.phase === "lunge"){
       var k = 0.4 + (G.scare.t/0.85)*2.2;
-      drawScareFace(k);
+      drawScareFace(k, G.scare.kind);
     } else {
-      drawPlayer();
+      drawPlayer(running);
       drawFigure();
     }
     drawLight();
   }
   ctx.restore();
-
   if (G.flash > 0){
     ctx.fillStyle = "rgba(255,30,30," + (G.flash*0.28) + ")";
     ctx.fillRect(0,0,W,H);
@@ -647,76 +824,106 @@ function render(){
   }
 }
 
-/* ================= الحلقة الرئيسية ================= */
+/* ============ الحلقة الرئيسية ============ */
 var lastT = 0;
 function loop(t){
   var dt = Math.min((t - lastT)/1000 || 0, 0.05);
   lastT = t;
+  G.walkT += dt;
+
+  // برق عشوائي
+  G.lightningT -= dt;
+  if (G.lightningT <= 0){
+    G.lightning = 0.8 + Math.random()*0.2;
+    G.lightningT = 4 + Math.random()*6;
+    AudioBox.thunder();
+  }
+  if (G.lightning > 0) G.lightning *= 0.90;
 
   if (G.mode === "walk" && G.holding){
-    G.dist += dt * 130;
-    G.stepAcc += dt * 130;
-    if (G.stepAcc > 95){ G.stepAcc = 0; AudioBox.step(); }
-    // وميض عشوائي للكشاف
+    var room = ROOMS[G.room];
+    G.dist += dt * 135;
+    G.stepAcc += dt * 135;
+    if (G.stepAcc > 95){ G.stepAcc = 0; AudioBox.step(false); }
     if (Math.random() < 0.008) G.flick = 0.5 + Math.random()*0.4;
     if (G.flick > 0) G.flick *= 0.85;
     chatAmbient();
 
-    // نقاط الأحداث
-    if (G.voteIndex < VOTES.length && G.dist >= VOTE_POINTS[G.voteIndex]){
+    // التصويت الحالي في نص الدور
+    if (G.voteIndex < VOTES.length && G.room === G.voteIndex && G.dist >= room.len * 0.5){
       startVote(G.voteIndex);
     }
-    if (G.scareIndex < SCARE_POINTS.length && G.dist >= SCARE_POINTS[G.scareIndex]){
-      G.scareIndex++;
-      triggerScare(false);
+    // خضة مفاجئة في أول الصالة
+    if (G.room === 1 && !G.midScareDone && G.dist > room.len*0.25){
+      G.midScareDone = true;
+      triggerScare("figure");
     }
-    if (G.dist >= END_AT){
-      startFinale();
+    // آخر الدور
+    if (G.dist >= room.len){
+      if (G.room < ROOMS.length - 1){
+        G.room++; G.dist = 0;
+        AudioBox.creak();
+        addChat("النظام", "🚪 إسماعيل دخل " + ROOMS[G.room].name + "…", "#ffd166");
+        if (G.room === ROOMS.length - 1) addChat(pick(NAMES), "البدروم؟! لأ لأ لأ ارجع 😭");
+      } else {
+        startChase();
+      }
     }
-    $("hint").textContent = "امشي… أوضة البث في آخر البيت";
+    $("hint").textContent = ROOMS[G.room].name + " · امشي لآخر " + ROOMS[G.room].name;
   } else if (G.mode === "scare"){
     scareUpdate(dt);
+  } else if (G.mode === "chase"){
+    chaseUpdate(dt);
+    $("hint").textContent = "امسك الجري! 🏃‍♂️";
   } else if (G.mode === "finale"){
     G.finaleT += dt;
     if (G.finaleT > 2.6) endGame();
   } else {
-    $("hint").textContent = "";
+    if (G.mode !== "walk") $("hint").textContent = "";
   }
-
   render();
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
 
-/* ================= التحكم ================= */
-function holdStart(e){
-  if (G.mode !== "walk") return;
-  e.preventDefault();
-  G.holding = true;
-  $("btn-walk").classList.add("holding");
+/* ============ التحكم ============ */
+function holdStart(btn){
+  return function(e){
+    if (G.mode !== "walk" && G.mode !== "chase") return;
+    e.preventDefault();
+    G.holding = true;
+    btn.classList.add("holding");
+  };
 }
 function holdEnd(){
   G.holding = false;
   $("btn-walk").classList.remove("holding");
+  $("btn-run").classList.remove("holding");
 }
-$("btn-walk").addEventListener("pointerdown", holdStart);
+$("btn-walk").addEventListener("pointerdown", holdStart($("btn-walk")));
+$("btn-run").addEventListener("pointerdown", holdStart($("btn-run")));
 window.addEventListener("pointerup", holdEnd);
 window.addEventListener("pointercancel", holdEnd);
-cv.addEventListener("pointerdown", holdStart);
+cv.addEventListener("pointerdown", function(e){
+  if (G.mode === "walk"){ e.preventDefault(); G.holding = true; $("btn-walk").classList.add("holding"); }
+  else if (G.mode === "chase"){ e.preventDefault(); G.holding = true; $("btn-run").classList.add("holding"); }
+});
 
 function startGame(){
   AudioBox.init();
   if (AudioBox.ctx && AudioBox.ctx.state === "suspended") AudioBox.ctx.resume();
   AudioBox.startHeart();
-  G.mode = "walk";
-  G.dist = 0; setSanity(100);
-  G.voteIndex = 0; G.scareIndex = 0; G.figure = null; G.scare = null;
+  G.mode = "walk"; G.room = 0; G.dist = 0; setSanity(100);
+  G.voteIndex = 0; G.scaresDone = 0; G.chatFollows = 0; G.chatDefies = 0;
+  G.midScareDone = false;
+  G.figure = null; G.scare = null; G.flash = 0; G.shake = 0;
   $("screen-start").classList.add("hidden");
   $("screen-end").classList.add("hidden");
   $("btn-walk").classList.remove("hidden");
+  $("btn-run").classList.add("hidden");
   $("vote-box").classList.add("hidden");
   $("chat").innerHTML = '<div class="hd">شات البث 📺</div>';
-  addChat("النظام", "البث بدأ! إسماعيل دخل البيت المهجور 🏚️", "#ffd166");
+  addChat("النظام", "البث بدأ! إسماعيل دخل البيت المهجور والمطر شديد 🏚️🌧️", "#ffd166");
   addChat(pick(NAMES), "بالتوفيق يا وحش 💜");
   addChat(pick(NAMES), "أنا منور النور كله في أوضتي 😭");
 }
