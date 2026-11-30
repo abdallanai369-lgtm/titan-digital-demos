@@ -143,6 +143,11 @@ h2 { color: #6d28d9; font-size: 1.3rem; margin-bottom: 8px; }
 }
 @keyframes blink { 50% { opacity: 0; } }
 
+.term-banner {
+  text-align: center; color: #7dd3fc; font-weight: bold;
+  border: 1px solid #1f2a37; border-radius: 8px; padding: 4px 8px; margin-bottom: 4px;
+}
+
 /* ناتج مصغّر بشكل الترمينال داخل المشاهد */
 .mini-term {
   width: 100%; background: #0b0f14; color: #4ade80; border-radius: 12px;
@@ -307,9 +312,8 @@ function termReset() {
   term.history = [];
   term.hIndex = -1;
   term.bodyEl.innerHTML = "";
-  termPrint("┌─────────────────────────────┐", "info");
-  termPrint("│   TITAN Security Lab  🛡️    │", "info");
-  termPrint("└─────────────────────────────┘", "info");
+  var banner = el("div", "term-line term-banner", "🛡️ TITAN Security Lab 🛡️");
+  term.bodyEl.appendChild(banner);
   termPrint("اهلا بيك في معمل الحماية! انت هنا مدافع عن الشبكة.", "good");
   termPrint("اكتب help عشان تشوف الأوامر المتاحة.", "");
 }
