@@ -1,0 +1,91 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TITAN Hub | لوحة أتمتة واتساب للأنشطة المصرية</title>
+<style>
+:root{--bg:#0d1117;--p:#151b24;--p2:#1c2430;--b:#2a3441;--t:#e8eaed;--m:#8f9aa8;--y:#f5c542;--g:#3fb36b;--r:#e5534b}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--t);line-height:1.6}
+header{padding:16px 24px;background:var(--p);border-bottom:1px solid var(--b);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+h1{margin:0;font-size:22px;color:var(--y)}h1 small{font-size:12px;color:var(--m);font-weight:400}
+.badge{border-radius:6px;padding:3px 10px;font-size:12px;background:#3a2f0b;color:var(--y)}
+.stats{display:flex;gap:10px;margin-inline-start:auto}.stat{background:var(--p2);border-radius:8px;padding:4px 14px;text-align:center;font-size:12px;color:var(--m)}.stat b{display:block;font-size:20px;color:var(--y)}
+main{padding:20px 24px;max-width:1200px;margin:auto}
+.note{background:var(--p);border:1px solid var(--b);border-inline-start:4px solid var(--y);border-radius:8px;padding:10px 14px;font-size:13px;color:#cfd3d8;margin-bottom:16px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+input,textarea{background:var(--p2);border:1px solid var(--b);color:var(--t);border-radius:6px;padding:8px 10px;font:inherit}input:focus,textarea:focus{outline:2px solid var(--y)}
+button{background:var(--y);color:#111;border:0;border-radius:6px;padding:8px 14px;font:inherit;cursor:pointer;font-weight:700}button:hover{filter:brightness(1.08)}button:disabled{opacity:.4;cursor:not-allowed}
+button.g{background:var(--p2);color:var(--t);border:1px solid var(--b)}a.btn{display:inline-block;background:var(--g);color:#fff;border-radius:6px;padding:8px 14px;text-decoration:none;font-weight:700}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.tabs button{background:var(--p2);color:#cfd3d8;font-weight:400;border:1px solid var(--b)}.tabs button.on{background:var(--y);color:#111;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.card{background:var(--p);border:1px solid var(--b);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px}.card.act{border-color:var(--g)}
+.card h3{margin:0;font-size:15px}.row{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.pill{font-size:11px;color:var(--m)}
+.sw{width:44px;height:24px;background:#444;border-radius:12px;position:relative;cursor:pointer;flex:none;border:0;padding:0}.sw::after{content:"";position:absolute;top:3px;right:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}.sw.on{background:var(--g)}.sw.on::after{right:23px}
+dialog{background:var(--p);color:var(--t);border:1px solid var(--b);border-radius:12px;width:min(640px,94vw);max-height:92vh}dialog::backdrop{background:#000b}dialog input,dialog textarea{width:100%}
+label{display:block;margin:10px 0 3px;font-size:13px;color:var(--m)}
+pre{white-space:pre-wrap;background:var(--bg);border-radius:8px;padding:12px;font:inherit;border:1px solid var(--b);margin:10px 0}
+h2{font-size:16px;margin:28px 0 10px}.h{background:var(--p);border-radius:8px;padding:10px 12px;margin-bottom:8px;font-size:13px;border:1px solid var(--b)}
+.err{color:var(--r);font-size:13px;margin-top:6px}.empty{color:var(--m);font-size:13px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#111;border:1px solid var(--y);padding:8px 16px;border-radius:8px;display:none;z-index:9}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px;border-bottom:1px solid var(--b);text-align:right;vertical-align:top}
+footer{padding:24px;text-align:center;color:var(--m);font-size:12px}
+@media(max-width:600px){main{padding:14px}.stats{margin:0}}
+</style></head><body>
+<header><h1>TITAN Hub <small id="ver"></small></h1><span class="badge" id="mode">…</span>
+<div class="stats"><div class="stat"><b id="sTotal">0</b>أتمتة</div><div class="stat"><b id="sAct">0</b>مفعّلة</div><div class="stat"><b id="sRuns">0</b>تشغيلات</div></div></header>
+<main>
+<div class="note"><b>إيه الحقيقي وإيه الديمو؟</b> الحقيقي: اللوحة، التفعيل، تعبئة الرسائل من بياناتك، رابط واتساب (wa.me) جاهز بالرسالة، التشغيل على دفعات، تصدير السجل. الديمو: الرسائل من قوالب ثابتة (مش ذكاء اصطناعي)، ومفيش إرسال تلقائي ولا ربط بواتساب Business، انت اللي بتدوس «إرسال» بنفسك.</div>
+<div class="bar"><input id="biz" placeholder="اسم نشاطك (يتعبى تلقائي)" maxlength="80"><input id="owner" placeholder="اسمك" maxlength="80"><button onclick="saveProfile()">حفظ</button>
+<input id="q" type="search" placeholder="ابحث في الأتمتات…" oninput="render()" style="min-width:180px">
+<button class="g" onclick="setAll(true)">تفعيل الكل</button><button class="g" onclick="setAll(false)">إيقاف الكل</button></div>
+<div class="tabs" id="tabs"></div><div class="grid" id="grid"></div>
+<h2>آخر الرسائل المجهّزة</h2><div id="hist"></div>
+<div class="bar"><button class="g" onclick="exportCsv()">تصدير السجل CSV</button><button class="g" onclick="clearH()">مسح السجل</button></div>
+</main>
+<footer>TITAN Hub · ديمو تعليمي · MIT · TITAN Digital</footer>
+<dialog id="dlg"><h3 id="dt"></h3><div id="df"></div>
+<label>رقم الموبايل (اختياري، لعمل رابط واتساب)</label><input id="ph" inputmode="tel" placeholder="01012345678" dir="ltr">
+<div class="bar" style="margin-top:12px"><button id="rb" onclick="doRun()">جهّز الرسالة</button><button class="g" onclick="openBatch()">دفعة من عملاء</button><button class="g" onclick="dlg.close()">إغلاق</button></div>
+<div class="err" id="de" hidden></div><pre id="out" hidden></pre><div class="bar"><a class="btn" id="wa" hidden target="_blank" rel="noopener">افتح واتساب بالرسالة</a><button class="g" id="cp" hidden onclick="copy($('out').textContent)">نسخ الرسالة</button></div></dialog>
+<dialog id="bd"><h3 id="bt"></h3><div class="pill">كل سطر عميل. الترتيب: <b id="bo" dir="ltr"></b> (افصل بفاصلة أو Tab). الحد 200 سطر. مفيش حاجة بتتبعت: بتدوس على كل رابط وتبعت بنفسك.</div>
+<textarea id="bx" rows="6" dir="auto" placeholder="01012345678, أحمد, د. سارة, الثلاثاء, 6 مساء"></textarea>
+<div class="bar" style="margin-top:10px"><button onclick="doBatch()">جهّز الروابط</button><button class="g" onclick="bd.close()">إغلاق</button></div>
+<div class="err" id="be" hidden></div><div id="br"></div></dialog>
+<div id="toast"></div>
+<script>
+let D,cur,sec='all',API;const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2200)}
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+async function initApi(){
+  try{const r=await fetch('api/health');if(r.ok&&(await r.json()).ok){API={local:false,async call(p,b){const r=await fetch(p.replace(/^\//,''),b===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});return{s:r.status,j:await r.json()}},csv:null};$('mode').textContent='ديمو محلي: سيرفر على جهازك، مبتبعتش رسائل';return}}catch(e){}
+  await loadScript('hub-data.js');await loadScript('local-backend.js');API=window.LOCAL_API;
+  $('mode').textContent='ديمو على المتصفح: بيشتغل عندك ومفيش بيانات بتخرج من جهازك';API.warm();
+}
+const call=(p,b)=>API.call(p,b);
+async function load(){const r=await call('/api/automations');D=r.j;$('ver').textContent='v'+D.version;$('biz').value=D.profile.business;$('owner').value=D.profile.owner;
+$('sTotal').textContent=D.stats.total;$('sAct').textContent=D.stats.active;$('sRuns').textContent=D.stats.runs;render();hist()}
+function render(){const q=$('q').value.trim();
+$('tabs').innerHTML=[['all','الكل'],...Object.entries(D.sectors)].map(([k,v])=>`<button class="${k==sec?'on':''}" onclick="sec='${k}';render()">${esc(v)}</button>`).join('');
+const list=D.automations.filter(a=>(sec=='all'||a.sector==sec)&&(!q||a.title.includes(q)));
+$('grid').innerHTML=list.map(a=>`<div class="card ${a.active?'act':''}"><div class="row"><h3>${esc(a.title)}</h3><button class="sw ${a.active?'on':''}" aria-label="${a.active?'إيقاف':'تفعيل'} ${esc(a.title)}" onclick="tog('${a.id}',${!a.active})"></button></div><div class="pill">${esc(D.sectors[a.sector])} · ${a.active?'مفعّلة':'متوقفة'} · ديمو</div><div><button ${a.active?'':'disabled'} onclick="openRun('${a.id}')">جرّب</button></div></div>`).join('')||'<div class="empty">مفيش نتائج</div>'}
+async function hist(){const h=(await call('/api/history')).j;$('hist').innerHTML=h.slice(0,5).map(x=>`<div class="h"><b>${esc(x.title)}</b> <span class="pill">${esc(x.ts)}</span><div style="white-space:pre-wrap;margin-top:6px">${esc(x.text)}</div></div>`).join('')||'<div class="empty">لسه مفيش تشغيلات. فعّل أتمتة وجرّبها.</div>'}
+async function tog(id,on){await call(`/api/automations/${id}/toggle`,{on});load()}
+async function setAll(on){await call('/api/activate-all',{on});load()}
+async function saveProfile(){await call('/api/profile',{business:$('biz').value,owner:$('owner').value});toast('اتحفظ');load()}
+async function clearH(){await call('/api/history/clear',{});load()}
+function copy(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('اتنسخت'),()=>toast('انسخ يدويًا'))}
+function exportCsv(){if(API.local){const u=URL.createObjectURL(new Blob([API.csv()],{type:'text/csv'}));const a=document.createElement('a');a.href=u;a.download='titan-hub-history.csv';a.click();URL.revokeObjectURL(u)}else location.href='api/history.csv'}
+function openRun(id){cur=D.automations.find(a=>a.id==id);$('dt').textContent=cur.title;$('out').hidden=$('cp').hidden=$('wa').hidden=$('de').hidden=true;$('ph').value='';
+$('df').innerHTML=cur.fields.map(f=>`<label>${esc(f.label)}</label><input data-k="${esc(f.key)}" placeholder="${esc(f.sample)}" maxlength="300">`).join('');dlg.showModal()}
+async function doRun(){const v={};document.querySelectorAll('#df input').forEach(i=>v[i.dataset.k]=i.value);$('rb').disabled=true;$('rb').textContent='ثانية…';
+try{const r=await call(`/api/automations/${cur.id}/run`,{values:v,phone:$('ph').value});
+if(r.s!=200){$('de').textContent=r.j.error;$('de').hidden=false;$('out').hidden=$('cp').hidden=$('wa').hidden=true}
+else{$('de').hidden=true;$('out').textContent=r.j.text;$('out').hidden=$('cp').hidden=false;const w=$('wa');w.hidden=!r.j.wa_link;if(r.j.wa_link)w.href=r.j.wa_link;load()}}
+finally{$('rb').disabled=false;$('rb').textContent='جهّز الرسالة'}}
+function openBatch(){$('bt').textContent='دفعة: '+cur.title;$('bo').textContent=['phone',...cur.fields.map(f=>f.key)].join(', ');$('br').innerHTML='';$('be').hidden=true;$('bx').value='';dlg.close();bd.showModal()}
+async function doBatch(){const rows=$('bx').value.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const p=l.split(/\t|,|،/).map(x=>x.trim());const r={phone:p[0]};cur.fields.forEach((f,i)=>r[f.key]=p[i+1]||'');return r});
+const r=await call(`/api/automations/${cur.id}/batch`,{rows});if(r.s!=200){$('be').textContent=r.j.error;$('be').hidden=false;return}$('be').hidden=true;
+$('br').innerHTML=`<div class="pill" style="margin:8px 0">${r.j.valid} من ${r.j.total} أرقام صحيحة</div><table>`+r.j.results.map((x,i)=>`<tr><td>${i+1}</td><td style="white-space:pre-wrap">${esc(x.text.slice(0,90))}…</td><td>${x.ok?`<a class="btn" target="_blank" rel="noopener" href="${esc(x.wa_link)}">واتساب</a>`:`<span class="err">${esc(x.error)}</span>`}</td></tr>`).join('')+'</table>';load()}
+const dlg=$('dlg'),bd=$('bd');
+async function deepLink(){const m=location.hash.match(/^#try=(\w+)(&run)?(&batch)?/);if(!m||!D.automations.find(a=>a.id==m[1]))return;
+await call(`/api/automations/${m[1]}/toggle`,{on:true});await load();openRun(m[1]);if(m[2]){$('ph').value='01012345678';await doRun()}if(m[3]){openBatch();$('bx').value='01012345678, أحمد, د. سارة, الثلاثاء 3 ديسمبر, 6 مساء\n01198765432, منى, د. سارة, الأربعاء 4 ديسمبر, 5 مساء\n12345, خالد';await doBatch()}}
+initApi().then(load).then(deepLink).catch(e=>{document.body.insertAdjacentHTML('afterbegin','<div class="note">تعذر التحميل: '+esc(e.message||e)+'</div>')});
+</script></body></html>
