@@ -1,0 +1,113 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ديمو: نظام إدارة ورشة صيانة ولف مواتير | TITAN Digital</title>
+<style>
+:root{--bg:#0d1117;--p:#151b24;--p2:#1c2430;--b:#2a3441;--t:#e8eaed;--m:#8f9aa8;--y:#f5c542;--g:#3fb36b;--r:#e5534b;--bl:#4aa3ff}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--t);line-height:1.6;padding-bottom:70px}
+.demo{background:var(--y);color:#2a1b06;text-align:center;font-size:13px;font-weight:700;padding:6px 10px}
+header{padding:12px 16px;background:var(--p);border-bottom:1px solid var(--b)}h1{margin:0;font-size:19px;color:var(--y)}h1 small{display:block;font-size:12px;color:var(--m);font-weight:400}
+main{padding:14px 16px;max-width:1000px;margin:auto}
+nav{position:fixed;bottom:0;inset-inline:0;background:var(--p);border-top:1px solid var(--b);display:flex;z-index:5}
+nav button{flex:1;background:none;border:0;color:var(--m);padding:12px 4px;font:inherit;font-size:13px;cursor:pointer}nav button.on{color:var(--y);font-weight:700;border-top:2px solid var(--y)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px}@media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}}
+.st{background:var(--p2);border-radius:10px;padding:10px;text-align:center;font-size:12px;color:var(--m)}.st b{display:block;font-size:22px;color:var(--y)}
+.card{background:var(--p);border:1px solid var(--b);border-radius:10px;padding:12px;margin-bottom:10px}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;flex-wrap:wrap}
+.pill{font-size:11px;padding:2px 9px;border-radius:20px;background:var(--p2);color:var(--m)}.s-new{background:#1b2a44;color:var(--bl)}.s-work{background:#3a2f0b;color:var(--y)}.s-done{background:#12301f;color:var(--g)}.s-paid{background:#222;color:#aaa}
+input,select,textarea{background:var(--p2);border:1px solid var(--b);color:var(--t);border-radius:6px;padding:9px 10px;font:inherit;width:100%}input:focus,select:focus{outline:2px solid var(--y)}
+label{display:block;margin:9px 0 3px;font-size:13px;color:var(--m)}
+button.b{background:var(--y);color:#111;border:0;border-radius:6px;padding:9px 14px;font:inherit;cursor:pointer;font-weight:700}button.g2{background:var(--p2);color:var(--t);border:1px solid var(--b);font-weight:400}button.b.s{padding:5px 10px;font-size:12px}
+.tools{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.tools input,.tools select{width:auto;flex:1;min-width:120px}
+dialog{background:var(--p);color:var(--t);border:1px solid var(--b);border-radius:12px;width:min(560px,94vw)}dialog::backdrop{background:#000b}
+.empty{color:var(--m);text-align:center;padding:26px 10px;font-size:14px}.low{color:var(--r)}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:7px 6px;border-bottom:1px solid var(--b);text-align:start}
+.note{font-size:12px;color:var(--m);margin:10px 0}
+</style></head><body>
+<div class="demo">ديمو: نظام تجريبي من TITAN Digital. البيانات بتتخزن في متصفحك بس ومفيش حاجة بتتبعت لأي سيرفر.</div>
+<header><h1>إدارة ورشة صيانة ولف مواتير<small>أوامر الشغل · المخزون · الحسابات</small></h1></header>
+<main id="app"></main>
+<nav><button data-t="orders" class="on">أوامر الشغل</button><button data-t="stock">المخزون</button><button data-t="acc">الحسابات</button></nav>
+<dialog id="dlg"></dialog>
+<script>
+const K='titan_motor_demo_v1';
+let S=JSON.parse(localStorage.getItem(K)||'null')||{orders:[],stock:[],seq:1};
+let tab='orders',q='',fs='all';
+const save=()=>localStorage.setItem(K,JSON.stringify(S));
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ST={new:['جديد','s-new'],work:['تحت الشغل','s-work'],done:['جاهز للتسليم','s-done'],paid:['اتسلّم واتدفع','s-paid']};
+const NEXT={new:'work',work:'done',done:'paid'};
+const NL={new:'ابدأ الشغل',work:'خلّص الشغل',done:'سجّل التسليم والدفع'};
+const money=n=>(+n||0).toLocaleString('ar-EG')+' ج.م';
+const partsCost=o=>o.parts.reduce((a,p)=>a+p.qty*p.price,0);
+const total=o=>(+o.labor||0)+partsCost(o);
+function render(){
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+ ({orders:rOrders,stock:rStock,acc:rAcc})[tab]();
+}
+function rOrders(){
+ const open=S.orders.filter(o=>o.status!=='paid').length;
+ let list=S.orders.filter(o=>(fs==='all'||o.status===fs)&&(!q||(o.customer+o.device+o.job+o.id).includes(q)));
+ $('#app').innerHTML=`<div class="stats"><div class="st"><b>${S.orders.length}</b>كل الأوامر</div><div class="st"><b>${open}</b>مفتوحة</div><div class="st"><b>${S.orders.filter(o=>o.status==='done').length}</b>جاهزة للتسليم</div><div class="st"><b>${S.stock.filter(s=>s.qty<=s.min).length}</b>أصناف قربت تخلص</div></div>
+ <div class="tools"><input id="q" placeholder="ابحث باسم العميل أو الجهاز أو رقم الأمر" value="${esc(q)}"><select id="fs"><option value="all">كل الحالات</option>${Object.entries(ST).map(([k,v])=>`<option value="${k}" ${fs===k?'selected':''}>${v[0]}</option>`).join('')}</select><button class="b" id="addO">+ أمر شغل جديد</button></div>
+ ${list.length?list.map(oCard).join(''):`<div class="empty">${S.orders.length?'مفيش نتائج للبحث ده.':'لسه مفيش أوامر شغل. اضغط "أمر شغل جديد" أو حمّل بيانات تجريبية.'}<br><br><button class="b g2" id="seed">حمّل بيانات تجريبية</button></div>`}
+ <p class="note">الأرقام والأسماء المحمّلة بالزر مجرد أمثلة عامة للتجربة، مش بيانات ورشة حقيقية.</p>`;
+ $('#q').oninput=e=>{q=e.target.value;rOrders();const i=$('#q');i.focus();i.setSelectionRange(q.length,q.length)};
+ $('#fs').onchange=e=>{fs=e.target.value;rOrders()};
+ $('#addO').onclick=()=>oForm();
+ const sd=$('#seed');if(sd)sd.onclick=seed;
+}
+function oCard(o){const [l,c]=ST[o.status];return `<div class="card"><div class="row"><div><b>#${o.id} · ${esc(o.customer)}</b><br><span class="pill">${esc(o.kind)}</span> ${esc(o.device)}</div><span class="pill ${c}">${l}</span></div>
+ <div style="margin:6px 0;font-size:14px">${esc(o.job)}</div>
+ ${o.parts.length?`<div class="note">قطع: ${o.parts.map(p=>esc(p.name)+' × '+p.qty).join('، ')}</div>`:''}
+ <div class="row"><b style="color:var(--y)">الإجمالي: ${money(total(o))}</b><span>${NEXT[o.status]?`<button class="b s" data-adv="${o.id}">${NL[o.status]}</button> `:''}<button class="b s g2" data-ed="${o.id}">تعديل</button> <button class="b s g2" data-del="${o.id}">حذف</button></span></div></div>`}
+function oForm(o){
+ const e=o||{customer:'',kind:'صيانة',device:'',job:'',labor:0,parts:[],status:'new'};
+ const d=$('#dlg');d.innerHTML=`<form method="dialog" id="f"><h3 style="margin:0 0 6px;color:var(--y)">${o?'تعديل أمر #'+o.id:'أمر شغل جديد'}</h3>
+ <label>اسم العميل</label><input name="customer" required value="${esc(e.customer)}">
+ <label>نوع الشغل</label><select name="kind">${['صيانة','لف موتور','تغيير قطع','فحص'].map(k=>`<option ${e.kind===k?'selected':''}>${k}</option>`).join('')}</select>
+ <label>الجهاز أو العربية</label><input name="device" required value="${esc(e.device)}">
+ <label>وصف الشغل المطلوب</label><textarea name="job" rows="2" required>${esc(e.job)}</textarea>
+ <label>المصنعية (ج.م)</label><input name="labor" type="number" min="0" value="${e.labor}">
+ <label>قطع غيار من المخزون</label><div id="pp"></div>
+ <div class="row" style="margin-top:14px"><button class="b" type="submit">حفظ</button><button class="b g2" type="button" onclick="dlg.close()">إلغاء</button></div></form>`;
+ let parts=e.parts.map(p=>({...p}));
+ const pp=()=>{$('#pp').innerHTML=parts.map((p,i)=>`<div class="row" style="margin:3px 0"><span>${esc(p.name)} × ${p.qty} (${money(p.price)})</span><button type="button" class="b s g2" data-rm="${i}">شيل</button></div>`).join('')+(S.stock.length?`<div class="tools" style="margin-top:6px"><select id="ps">${S.stock.map(s=>`<option value="${s.id}">${esc(s.name)} (متاح ${s.qty})</option>`).join('')}</select><input id="pq" type="number" min="1" value="1" style="max-width:70px"><button type="button" class="b s" id="pa">أضف</button></div>`:'<div class="note">أضف أصناف في تبويب المخزون الأول.</div>');
+  document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{parts.splice(+b.dataset.rm,1);pp()});
+  const a=$('#pa');if(a)a.onclick=()=>{const s=S.stock.find(x=>x.id==$('#ps').value),n=+$('#pq').value||1;if(!s)return;const used=parts.filter(x=>x.sid===s.id).reduce((t,x)=>t+x.qty,0);if(used+n>s.qty+(o?(o.parts.filter(x=>x.sid===s.id).reduce((t,x)=>t+x.qty,0)):0)){alert('الكمية المتاحة في المخزون مش كفاية.');return}parts.push({sid:s.id,name:s.name,qty:n,price:s.price});pp()}};
+ pp();d.showModal();
+ $('#f').onsubmit=ev=>{const f=new FormData(ev.target);
+  if(o)o.parts.forEach(p=>{const s=S.stock.find(x=>x.id===p.sid);if(s)s.qty+=p.qty});
+  parts.forEach(p=>{const s=S.stock.find(x=>x.id===p.sid);if(s)s.qty=Math.max(0,s.qty-p.qty)});
+  const data={customer:f.get('customer'),kind:f.get('kind'),device:f.get('device'),job:f.get('job'),labor:+f.get('labor')||0,parts};
+  if(o)Object.assign(o,data);else S.orders.unshift({id:S.seq++,status:'new',date:new Date().toISOString(),...data});
+  save();render()};
+}
+function rStock(){
+ $('#app').innerHTML=`<div class="tools"><button class="b" id="addS">+ صنف جديد</button></div>
+ ${S.stock.length?`<div class="card"><table><tr><th>الصنف</th><th>المتاح</th><th>الحد الأدنى</th><th>السعر</th><th></th></tr>${S.stock.map(s=>`<tr><td>${esc(s.name)}</td><td class="${s.qty<=s.min?'low':''}"><b>${s.qty}</b>${s.qty<=s.min?' ⚠':''}</td><td>${s.min}</td><td>${money(s.price)}</td><td><button class="b s g2" data-in="${s.id}">+ توريد</button> <button class="b s g2" data-ds="${s.id}">حذف</button></td></tr>`).join('')}</table></div>`:'<div class="empty">المخزون فاضي. أضف أول صنف.</div>'}
+ <p class="note">لما تضيف قطعة لأمر شغل الكمية بتنقص من هنا تلقائي، ولو الكمية وصلت للحد الأدنى بتظهر بالأحمر.</p>`;
+ $('#addS').onclick=()=>{const d=$('#dlg');d.innerHTML=`<form method="dialog" id="f"><h3 style="margin:0;color:var(--y)">صنف جديد</h3><label>الاسم</label><input name="name" required><label>الكمية</label><input name="qty" type="number" min="0" required><label>الحد الأدنى للتنبيه</label><input name="min" type="number" min="0" value="2"><label>سعر البيع للعميل (ج.م)</label><input name="price" type="number" min="0" required><div class="row" style="margin-top:14px"><button class="b">حفظ</button><button type="button" class="b g2" onclick="dlg.close()">إلغاء</button></div></form>`;d.showModal();$('#f').onsubmit=ev=>{const f=new FormData(ev.target);S.stock.push({id:Date.now(),name:f.get('name'),qty:+f.get('qty'),min:+f.get('min')||0,price:+f.get('price')});save();render()}};
+}
+function rAcc(){
+ const paid=S.orders.filter(o=>o.status==='paid'),pend=S.orders.filter(o=>o.status==='done'),wip=S.orders.filter(o=>o.status==='new'||o.status==='work');
+ const sum=a=>a.reduce((t,o)=>t+total(o),0);
+ $('#app').innerHTML=`<div class="stats"><div class="st"><b>${money(sum(paid))}</b>اتحصّل</div><div class="st"><b>${money(sum(pend))}</b>مستني التحصيل</div><div class="st"><b>${money(sum(wip))}</b>تحت الشغل</div><div class="st"><b>${money(paid.reduce((t,o)=>t+(+o.labor||0),0))}</b>مصنعيات متحصّلة</div></div>
+ ${S.orders.length?`<div class="card"><table><tr><th>أمر</th><th>العميل</th><th>الحالة</th><th>المبلغ</th></tr>${S.orders.map(o=>`<tr><td>#${o.id}</td><td>${esc(o.customer)}</td><td>${ST[o.status][0]}</td><td>${money(total(o))}</td></tr>`).join('')}</table></div><button class="b g2" id="csv">تصدير CSV</button> <button class="b g2" id="rst">مسح كل البيانات</button>`:'<div class="empty">الحسابات بتتحسب من أوامر الشغل. أضف أمر الأول.</div>'}`;
+ const c=$('#csv');if(c)c.onclick=()=>{const rows=[['رقم','عميل','حالة','مصنعية','قطع','إجمالي'],...S.orders.map(o=>[o.id,o.customer,ST[o.status][0],o.labor,partsCost(o),total(o)])];const b=new Blob(['\ufeff'+rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n')],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='orders.csv';a.click()};
+ const r=$('#rst');if(r)r.onclick=()=>{if(confirm('مسح كل البيانات من المتصفح؟')){S={orders:[],stock:[],seq:1};save();render()}};
+}
+function seed(){
+ S.stock=[{id:1,name:'سلك نحاس للف (كجم)',qty:12,min:3,price:300},{id:2,name:'رولمان بلي',qty:6,min:4,price:80},{id:3,name:'كابستور تشغيل',qty:3,min:3,price:120}];
+ S.orders=[{id:1,status:'work',customer:'عميل (مثال 1)',kind:'لف موتور',device:'موتور مضخة',job:'إعادة لف ملفات وتغيير رولمان',labor:500,parts:[{sid:2,name:'رولمان بلي',qty:2,price:80}],date:''},{id:2,status:'new',customer:'عميل (مثال 2)',kind:'صيانة',device:'عربية ملاكي',job:'فحص كهرباء وتغيير كابستور',labor:200,parts:[],date:''},{id:3,status:'done',customer:'عميل (مثال 3)',kind:'فحص',device:'موتور كمبروسر',job:'فحص وتنظيف',labor:150,parts:[],date:''}];
+ S.stock[1].qty-=2;S.seq=4;save();render();
+}
+document.addEventListener('click',e=>{const t=e.target;
+ if(t.dataset.t){tab=t.dataset.t;render()}
+ if(t.dataset.adv){const o=S.orders.find(x=>x.id==t.dataset.adv);o.status=NEXT[o.status];save();render()}
+ if(t.dataset.ed)oForm(S.orders.find(x=>x.id==t.dataset.ed));
+ if(t.dataset.del&&confirm('حذف الأمر؟ القطع هترجع للمخزون.')){const i=S.orders.findIndex(x=>x.id==t.dataset.del);S.orders[i].parts.forEach(p=>{const s=S.stock.find(x=>x.id===p.sid);if(s)s.qty+=p.qty});S.orders.splice(i,1);save();render()}
+ if(t.dataset.in){const n=+prompt('الكمية الموردة؟','1');if(n>0){S.stock.find(x=>x.id==t.dataset.in).qty+=n;save();render()}}
+ if(t.dataset.ds&&confirm('حذف الصنف؟')){S.stock=S.stock.filter(x=>x.id!=t.dataset.ds);save();render()}
+});
+render();
+</script></body></html>
