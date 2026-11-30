@@ -1,0 +1,73 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ديمو: موقع مطعم أمواج بقائمة وطلب أونلاين | TITAN Digital</title>
+<style>
+:root{--bg:#0b1a22;--p:#12262f;--p2:#193541;--b:#25485a;--t:#eef4f6;--m:#92aab5;--a:#2ec4b6;--y:#f5c542;--r:#e5534b}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--t);line-height:1.65;padding-bottom:84px}
+.demo{background:var(--y);color:#2a1b06;text-align:center;font-size:13px;font-weight:700;padding:6px 10px}
+header{padding:22px 16px;background:linear-gradient(160deg,#0f3a46,#0b1a22);text-align:center;border-bottom:1px solid var(--b)}
+h1{margin:0;font-size:28px;color:var(--a)}header p{margin:4px 0 0;color:var(--m);font-size:14px}
+main{max-width:760px;margin:auto;padding:14px}
+.cats{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;position:sticky;top:0;background:var(--bg);z-index:4}
+.cats button{white-space:nowrap;background:var(--p2);color:var(--t);border:1px solid var(--b);border-radius:20px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer}.cats button.on{background:var(--a);color:#06231f;font-weight:700;border-color:var(--a)}
+.item{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--p);border:1px solid var(--b);border-radius:12px;padding:12px;margin-bottom:9px}.item.off{opacity:.45}
+.item h3{margin:0;font-size:16px}.item small{color:var(--m)}.pr{color:var(--y);font-weight:700;font-size:15px}
+.qty{display:flex;align-items:center;gap:8px}.qty button,.add{background:var(--a);color:#06231f;border:0;border-radius:8px;font:inherit;font-weight:700;cursor:pointer}.qty button{width:34px;height:34px;font-size:18px}.add{padding:8px 14px}
+.bar{position:fixed;inset-inline:0;bottom:0;background:var(--p);border-top:1px solid var(--b);padding:10px 14px;display:flex;justify-content:space-between;align-items:center;z-index:6}
+.bar button{background:var(--y);color:#111;border:0;border-radius:10px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer}.bar button:disabled{opacity:.4}
+.top{display:flex;gap:6px;margin-bottom:8px}.top button{flex:1;background:var(--p2);color:var(--m);border:1px solid var(--b);padding:9px;border-radius:8px;font:inherit;cursor:pointer}.top button.on{color:var(--t);border-color:var(--a)}
+input,select,textarea{background:var(--p2);border:1px solid var(--b);color:var(--t);border-radius:8px;padding:10px;font:inherit;width:100%}input:focus,select:focus,textarea:focus{outline:2px solid var(--a)}
+label{display:block;margin:10px 0 3px;font-size:13px;color:var(--m)}
+dialog{background:var(--p);color:var(--t);border:1px solid var(--b);border-radius:14px;width:min(520px,94vw);max-height:92vh}dialog::backdrop{background:#000b}
+.btn{background:var(--a);color:#06231f;border:0;border-radius:8px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}.btn.g{background:var(--p2);color:var(--t);border:1px solid var(--b)}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:center}.note{font-size:12px;color:var(--m)}.empty{text-align:center;color:var(--m);padding:24px}
+.ord{background:var(--p);border:1px solid var(--b);border-radius:10px;padding:10px;margin-bottom:8px;font-size:14px}
+</style></head><body>
+<div class="demo">ديمو: موقع تجريبي من TITAN Digital، مش الموقع الرسمي لأي مطعم. الأصناف والأسعار أمثلة عامة وبتتعدل من تبويب "لوحة المطعم".</div>
+<header><h1>مطعم أمواج</h1><p>اطلب من القائمة · استلام من المطعم أو توصيل</p></header>
+<main><div class="top"><button id="tm" class="on">القائمة والطلب</button><button id="ta">لوحة المطعم</button></div><div id="v"></div></main>
+<div class="bar" id="bar"></div><dialog id="dlg"></dialog>
+<script>
+const K='titan_amwaj_demo_v1';
+const D={menu:[
+{id:1,c:'مشويات',n:'ربع فراخ مشوية',d:'مع أرز وسلطة',p:120,on:1},{id:2,c:'مشويات',n:'كفتة مشوية',d:'نصف كيلو مع عيش',p:150,on:1},
+{id:3,c:'مقبلات',n:'سلطة خضراء',d:'خضار طازجة',p:30,on:1},{id:4,c:'مقبلات',n:'حمص بالطحينة',d:'طبق صغير',p:35,on:1},
+{id:5,c:'مشروبات',n:'عصير ليمون',d:'كوب كبير',p:25,on:1},{id:6,c:'مشروبات',n:'مياه معدنية',d:'زجاجة',p:10,on:1},
+{id:7,c:'حلويات',n:'أم علي',d:'طبق فردي',p:45,on:1}],orders:[],seq:1};
+let S=JSON.parse(localStorage.getItem(K)||'null')||D,cart={},cat='الكل',view='m';
+const save=()=>localStorage.setItem(K,JSON.stringify(S)),$=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cnt=()=>Object.values(cart).reduce((a,b)=>a+b,0),sub=()=>Object.entries(cart).reduce((t,[id,q])=>t+q*S.menu.find(m=>m.id==id).p,0);
+function render(){
+ $('#tm').classList.toggle('on',view==='m');$('#ta').classList.toggle('on',view==='a');
+ if(view==='m'){const cats=['الكل',...new Set(S.menu.map(m=>m.c))];
+  $('#v').innerHTML=`<div class="cats">${cats.map(c=>`<button class="${c===cat?'on':''}" data-c="${c}">${c}</button>`).join('')}</div>`+(S.menu.filter(m=>cat==='الكل'||m.c===cat).map(m=>`<div class="item ${m.on?'':'off'}"><div><h3>${esc(m.n)}</h3><small>${esc(m.d)}</small><div class="pr">${m.p} ج.م</div></div>${m.on?(cart[m.id]?`<div class="qty"><button data-m="${m.id}">−</button><b>${cart[m.id]}</b><button data-p="${m.id}">+</button></div>`:`<button class="add" data-p="${m.id}">أضف</button>`):'<small>مش متاح دلوقتي</small>'}</div>`).join('')||'<div class="empty">مفيش أصناف.</div>');
+  $('#bar').style.display='flex';$('#bar').innerHTML=`<div><b>${cnt()} صنف</b><div class="pr">${sub()} ج.م</div></div><button id="co" ${cnt()?'':'disabled'}>راجع الطلب</button>`;
+  $('#co').onclick=checkout;
+ }else{$('#bar').style.display='none';
+  $('#v').innerHTML=`<div class="row"><h3 style="margin:6px 0">الطلبات (${S.orders.length})</h3><button class="btn g" id="clr">مسح الطلبات</button></div>${S.orders.map(o=>`<div class="ord"><div class="row"><b>#${o.id} · ${esc(o.name)}</b><span class="note">${o.type}</span></div><div>${o.lines.map(l=>esc(l.n)+' × '+l.q).join('، ')}</div><div class="row"><b class="pr">${o.total} ج.م</b><select data-os="${o.id}" style="width:auto"><option ${o.st==='جديد'?'selected':''}>جديد</option><option ${o.st==='بيتحضّر'?'selected':''}>بيتحضّر</option><option ${o.st==='اتسلّم'?'selected':''}>اتسلّم</option></select></div></div>`).join('')||'<div class="empty">لسه مفيش طلبات. اطلب من تبويب القائمة وهتظهر هنا.</div>'}
+  <h3>إدارة القائمة</h3>${S.menu.map(m=>`<div class="item"><div><b>${esc(m.n)}</b> <small>${esc(m.c)}</small><br><input data-pe="${m.id}" type="number" min="0" value="${m.p}" style="width:100px;display:inline-block"> ج.م</div><span><button class="btn g" data-t="${m.id}">${m.on?'إيقاف':'تشغيل'}</button> <button class="btn g" data-x="${m.id}">حذف</button></span></div>`).join('')}
+  <h3>صنف جديد</h3><form id="nf"><label>الاسم</label><input name="n" required><label>التصنيف</label><input name="c" required placeholder="مثال: مشويات"><label>وصف قصير</label><input name="d"><label>السعر</label><input name="p" type="number" min="0" required><br><br><button class="btn">أضف للقائمة</button></form>`;
+  $('#clr').onclick=()=>{S.orders=[];save();render()};
+  $('#nf').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);S.menu.push({id:Date.now(),c:f.get('c'),n:f.get('n'),d:f.get('d'),p:+f.get('p'),on:1});save();render()};
+ }
+}
+function checkout(){
+ const lines=Object.entries(cart).map(([id,q])=>{const m=S.menu.find(x=>x.id==id);return{n:m.n,q,p:m.p}});
+ const d=$('#dlg');d.innerHTML=`<form id="f"><h3 style="margin:0;color:var(--a)">مراجعة الطلب</h3>${lines.map(l=>`<div class="row"><span>${esc(l.n)} × ${l.q}</span><b>${l.q*l.p} ج.م</b></div>`).join('')}
+ <label>الاسم</label><input name="name" required><label>رقم الموبايل</label><input name="ph" type="tel" required pattern="01[0-9]{9}" title="رقم موبايل مصري من 11 رقم"><label>طريقة الاستلام</label><select name="type" id="ty"><option>استلام من المطعم</option><option>توصيل</option></select><div id="ad"></div><label>ملاحظات</label><textarea name="nt" rows="2"></textarea>
+ <div class="row" style="margin-top:12px"><b>الإجمالي (قبل التوصيل)</b><b class="pr">${sub()} ج.م</b></div><div class="row" style="margin-top:12px"><button class="btn">تأكيد الطلب</button><button type="button" class="btn g" onclick="dlg.close()">رجوع</button></div></form>`;
+ d.showModal();$('#ty').onchange=e=>{$('#ad').innerHTML=e.target.value==='توصيل'?'<label>العنوان</label><input name="ad" required>':''};
+ $('#f').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const o={id:S.seq++,name:f.get('name'),ph:f.get('ph'),type:f.get('type'),ad:f.get('ad')||'',nt:f.get('nt'),lines,total:sub(),st:'جديد'};S.orders.unshift(o);save();cart={};
+  const msg=`طلب جديد #${o.id}\n${lines.map(l=>l.n+' × '+l.q).join('\n')}\nالإجمالي: ${o.total} ج.م\n${o.type}${o.ad?' - '+o.ad:''}\nالاسم: ${o.name} - ${o.ph}`;
+  d.innerHTML=`<h3 style="color:var(--a);margin:0">اتسجّل الطلب #${o.id} ✔</h3><p>ده ديمو: الطلب اتحفظ في المتصفح ويظهر في "لوحة المطعم". ولو عايز ترسله على واتساب المطعم اضغط تحت.</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/201055365106?text=${encodeURIComponent(msg)}">ابعته على واتساب</a> <button class="btn g" onclick="dlg.close()">تمام</button>`;render()};
+}
+document.addEventListener('click',e=>{const t=e.target;
+ if(t.dataset.c){cat=t.dataset.c;render()}
+ if(t.dataset.p){cart[t.dataset.p]=(cart[t.dataset.p]||0)+1;render()}
+ if(t.dataset.m){if(--cart[t.dataset.m]<=0)delete cart[t.dataset.m];render()}
+ if(t.dataset.t){const m=S.menu.find(x=>x.id==t.dataset.t);m.on=m.on?0:1;save();render()}
+ if(t.dataset.x){S.menu=S.menu.filter(x=>x.id!=t.dataset.x);delete cart[t.dataset.x];save();render()}
+});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.os){S.orders.find(o=>o.id==t.dataset.os).st=t.value;save()}if(t.dataset.pe){S.menu.find(m=>m.id==t.dataset.pe).p=+t.value||0;save()}});
+$('#tm').onclick=()=>{view='m';render()};$('#ta').onclick=()=>{view='a';render()};render();
+</script></body></html>
