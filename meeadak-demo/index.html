@@ -4,8 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ميعادك — تذكير المواعيد للعيادات والورش</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0b1220; --panel:#111a2e; --panel2:#16223c; --line:#24314f;
@@ -406,5 +404,6 @@ $('filters').addEventListener('click', e => {
 const sess = localStorage.getItem(LS.session);
 if(sess && getUsers()[sess]) enterApp(sess);
 </script>
+<script src="boost.js"></script>
 </body>
 </html>
