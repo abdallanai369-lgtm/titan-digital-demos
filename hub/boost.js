@@ -23,9 +23,10 @@ window.render=function(){
   const grid=document.getElementById('grid');const pins=getPins();
   const cards=[...grid.querySelectorAll('.card')];
   let shown=0;
-  cards.forEach(c=>{const t=c.querySelector('h3').textContent;const ok=matchTitle(t,q);c.hidden=!ok;if(ok)shown++;
+  cards.forEach(c=>{const t=c.querySelector('h3').textContent;
     const btn=[...c.querySelectorAll('button')].find(b=>b.getAttribute('onclick')&&/openRun\(/.test(b.getAttribute('onclick')));
     const m=btn&&/openRun\(['"]?(\w+)['"]?\)/.exec(btn.getAttribute('onclick'));const id=m&&m[1];
+    const a=id&&D.automations.find(x=>x.id===id);const ok=matchTitle(t,q)||!!(a&&(matchTitle(D.sectors[a.sector]||'',q)||(a.fields||[]).some(f=>matchTitle(f.label,q))));c.hidden=!ok;if(ok)shown++;
     if(id&&!c.querySelector('.pin')){const p=document.createElement('button');p.className='pin g';p.type='button';p.dataset.id=id;p.textContent=pins.includes(id)?'★':'☆';p.setAttribute('aria-label',pins.includes(id)?'إلغاء التثبيت':'تثبيت');p.setAttribute('aria-pressed',pins.includes(id));p.onclick=()=>togglePin(id);c.querySelector('.row').appendChild(p);c.dataset.id=id;if(pins.includes(id))c.dataset.pinned='1'}});
   cards.filter(c=>c.dataset.pinned).reverse().forEach(c=>grid.prepend(c));
   let e=document.getElementById('emptyMsg');if(!e){e=document.createElement('div');e.id='emptyMsg';e.className='empty';e.setAttribute('role','status');grid.after(e)}
