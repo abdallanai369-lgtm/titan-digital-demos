@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ميعادك — تذكير المواعيد للعيادات والورش</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b1220; --panel:#111a2e; --panel2:#16223c; --line:#24314f;
+  --txt:#eaf0ff; --mut:#8fa1c4; --acc:#22c55e; --acc2:#16a34a;
+  --wa:#25d366; --danger:#ef4444; --warn:#f59e0b;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Cairo',system-ui,sans-serif;background:radial-gradient(1200px 600px at 80% -10%,#14294a 0%,var(--bg) 55%);color:var(--txt);min-height:100vh}
+.wrap{max-width:920px;margin:0 auto;padding:20px 16px 60px}
+.hidden{display:none!important}
+button{font-family:inherit;cursor:pointer;border:none;border-radius:10px;font-weight:700}
+input,select,textarea{font-family:inherit;width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:#0d1526;color:var(--txt);font-size:15px}
+input:focus,select:focus,textarea:focus{outline:2px solid #2f6df6;border-color:transparent}
+label{display:block;font-size:13px;color:var(--mut);margin:12px 0 5px;font-weight:600}
+.card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:16px;padding:20px}
+.demo-bar{background:#3b2f0b;border:1px solid #6b5510;color:#fcd34d;font-size:13px;border-radius:10px;padding:8px 12px;margin-bottom:16px;text-align:center}
+/* auth */
+.auth-box{max-width:420px;margin:8vh auto 0}
+.brand{text-align:center;margin-bottom:18px}
+.brand h1{font-size:34px;font-weight:900}
+.brand h1 span{color:var(--acc)}
+.brand p{color:var(--mut);font-size:14px;margin-top:4px}
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+.tabs button{flex:1;padding:10px;background:transparent;color:var(--mut);border:1px solid var(--line)}
+.tabs button.on{background:var(--acc);color:#04120a}
+.btn-main{width:100%;padding:13px;background:var(--acc);color:#04120a;font-size:16px;margin-top:18px}
+.btn-main:hover{background:var(--acc2)}
+.err{color:#f87171;font-size:13px;margin-top:10px;min-height:18px;text-align:center}
+.feat{display:flex;gap:10px;margin-top:22px}
+.feat div{flex:1;text-align:center;background:#0d1526;border:1px solid var(--line);border-radius:12px;padding:12px 6px;font-size:12px;color:var(--mut)}
+.feat b{display:block;color:var(--txt);font-size:14px;margin-bottom:2px}
+/* app */
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.top h2{font-size:22px;font-weight:900}
+.top h2 span{color:var(--acc)}
+.biz{color:var(--mut);font-size:13px}
+.badge{background:#123f27;color:#4ade80;border:1px solid #1d5c3a;font-size:12px;border-radius:999px;padding:4px 12px;font-weight:700}
+.btn-ghost{background:transparent;border:1px solid var(--line);color:var(--mut);padding:8px 14px;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.stat{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.stat b{font-size:26px;display:block}
+.stat span{font-size:12px;color:var(--mut)}
+.stat.today b{color:#60a5fa}.stat.next b{color:var(--acc)}.stat.rem b{color:var(--warn)}
+.grid{display:grid;grid-template-columns:1fr 1.4fr;gap:16px;align-items:start}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+h3.sec{font-size:16px;margin-bottom:4px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.filters{display:flex;gap:6px;margin:10px 0 14px;flex-wrap:wrap}
+.filters button{padding:6px 14px;font-size:12px;background:#0d1526;color:var(--mut);border:1px solid var(--line);border-radius:999px}
+.filters button.on{background:#1e3a8a;color:#bfdbfe;border-color:#1e40af}
+.appt{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#0d1526}
+.appt .head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.appt .nm{font-weight:700}
+.appt .when{color:var(--mut);font-size:13px;margin-top:2px}
+.appt .svc{font-size:13px;color:#93c5fd}
+.pill{font-size:11px;border-radius:999px;padding:2px 10px;font-weight:700}
+.pill.up{background:#1e3a8a;color:#bfdbfe}.pill.done{background:#123f27;color:#4ade80}.pill.cancel{background:#3f1d1d;color:#f87171}.pill.past{background:#2a2f3a;color:#9aa4b8}
+.acts{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.acts button{font-size:12px;padding:7px 12px}
+.b-wa{background:var(--wa);color:#04160b}
+.b-done{background:transparent;border:1px solid #1d5c3a;color:#4ade80}
+.b-cancel{background:transparent;border:1px solid #5c1d1d;color:#f87171}
+.b-del{background:transparent;color:#64748b;border:1px dashed var(--line)}
+.empty{text-align:center;color:var(--mut);padding:30px 10px;font-size:14px}
+/* modal */
+.overlay{position:fixed;inset:0;background:rgba(2,6,16,.75);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal{background:var(--panel);border:1px solid var(--line);border-radius:16px;max-width:480px;width:100%;padding:20px}
+.modal h3{margin-bottom:10px}
+.modal textarea{min-height:130px;font-size:15px;line-height:1.8}
+.modal .mrow{display:flex;gap:8px;margin-top:14px}
+.modal .mrow button{flex:1;padding:12px}
+.foot{margin-top:34px;text-align:center;color:#5b6b8c;font-size:12px;line-height:2}
+</style>
+</head>
+<body>
+<div data-testid="demo-banner" style="background:#fff3bf;color:#5c4400;text-align:center;padding:6px 10px;font:600 13px system-ui,sans-serif;border-bottom:1px solid #e6c84a;direction:rtl">نسخة تجريبية للعرض فقط، مش خدمة شغالة. البيانات محفوظة في متصفحك بس.</div>
+
+<!-- ============ AUTH ============ -->
+<div id="authView" class="wrap">
+  <div class="auth-box">
+    <div class="brand">
+      <h1>ميعاد<span>ك</span></h1>
+      <p>تذكير مواعيد عملائك على واتساب — للعيادات والورش والمراكز</p>
+    </div>
+    <div class="demo-bar">نسخة تجريبية: حسابك وبياناتك متسجلة على جهازك بس. مفيش إرسال تلقائي لأي حد.</div>
+    <div class="card">
+      <div class="tabs">
+        <button id="tabLogin" class="on" onclick="switchTab('login')">تسجيل دخول</button>
+        <button id="tabSignup" onclick="switchTab('signup')">حساب جديد</button>
+      </div>
+      <div id="signupFields" class="hidden">
+        <label>اسمك</label>
+        <input id="suName" placeholder="مثال: د. أحمد">
+        <label>اسم النشاط (العيادة / الورشة)</label>
+        <input id="suBiz" placeholder="مثال: عيادة سمايل">
+      </div>
+      <label>البريد الإلكتروني</label>
+      <input id="email" type="email" dir="ltr" placeholder="you@example.com">
+      <label>كلمة السر</label>
+      <input id="pass" type="password" dir="ltr" placeholder="••••••••">
+      <button class="btn-main" id="authBtn" onclick="doAuth()">دخول</button>
+      <div class="err" id="authErr"></div>
+    </div>
+    <div class="feat">
+      <div><b>سجّل المواعيد</b>كل عملائك في مكان واحد</div>
+      <div><b>رسالة جاهزة</b>تذكير مهني باسم العميل وميعاده</div>
+      <div><b>إرسال واتساب</b>بضغطة واحدة من رقمك</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ APP ============ -->
+<div id="appView" class="wrap hidden">
+  <div class="demo-bar">نسخة تجريبية — البيانات على جهازك فقط، والإرسال بيتم يدوي من واتساب بتاعك. مفيش رسايل بتتبعت لوحدها.</div>
+  <div class="top">
+    <div>
+      <h2>ميعاد<span>ك</span> <span class="badge" id="trialBadge"></span></h2>
+      <div class="biz" id="bizLine"></div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn-ghost" onclick="openSettings()">الإعدادات</button>
+      <button class="btn-ghost" onclick="logout()">خروج</button>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat today"><b id="stToday">0</b><span>مواعيد النهاردة</span></div>
+    <div class="stat next"><b id="stNext">0</b><span>مواعيد جاية</span></div>
+    <div class="stat rem"><b id="stRem">0</b><span>اتجهّز تذكيرها</span></div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3 class="sec">موعد جديد</h3>
+      <label>اسم العميل</label>
+      <input id="aName" placeholder="مثال: محمود سامي">
+      <label>رقم الموبايل (واتساب)</label>
+      <input id="aPhone" dir="ltr" placeholder="01xxxxxxxxx" inputmode="tel">
+      <label>الخدمة</label>
+      <input id="aSvc" placeholder="مثال: كشف أسنان / تغيير زيت">
+      <div class="row2">
+        <div><label>التاريخ</label><input id="aDate" type="date"></div>
+        <div><label>الساعة</label><input id="aTime" type="time"></div>
+      </div>
+      <label>ملاحظات (اختياري)</label>
+      <input id="aNote" placeholder="مثال: بيفضل يتأخر ١٠ دقايق">
+      <button class="btn-main" onclick="addAppt()">إضافة الموعد</button>
+      <div class="err" id="addErr"></div>
+    </div>
+
+    <div class="card">
+      <h3 class="sec">المواعيد</h3>
+      <div class="filters" id="filters">
+        <button data-f="all" class="on">الكل</button>
+        <button data-f="today">النهاردة</button>
+        <button data-f="upcoming">الجاية</button>
+        <button data-f="past">السابقة</button>
+      </div>
+      <div id="list"></div>
+    </div>
+  </div>
+
+  <div class="foot">
+    ميعادك — نسخة تجريبية أولى. المزود بتاع الرسايل الآلية (WhatsApp Business API) والدفع الإلكتروني لسه مش متوصلين.<br>
+    صنع بواسطة TITAN Digital
+  </div>
+</div>
+
+<!-- ============ REMINDER MODAL ============ -->
+<div id="modal" class="overlay hidden">
+  <div class="modal">
+    <h3>تجهيز التذكير</h3>
+    <div class="biz" id="mFor" style="margin-bottom:8px"></div>
+    <textarea id="mText"></textarea>
+    <div class="mrow">
+      <button class="b-wa" id="mWa">فتح واتساب وإرسال</button>
+      <button class="btn-ghost" onclick="closeModal()">قفل</button>
+    </div>
+    <div style="font-size:12px;color:var(--mut);margin-top:10px">هيفتح واتساب عندك بالرسالة جاهزة — الإرسال بإيدك، مفيش حاجة بتتبعت لوحدها.</div>
+  </div>
+</div>
+
+<!-- ============ SETTINGS MODAL ============ -->
+<div id="setModal" class="overlay hidden">
+  <div class="modal">
+    <h3>الإعدادات</h3>
+    <label>اسم النشاط</label>
+    <input id="setBiz">
+    <label>قالب رسالة التذكير</label>
+    <textarea id="setTpl" style="min-height:150px"></textarea>
+    <div style="font-size:12px;color:var(--mut);margin-top:6px">المتغيرات: {الاسم} {الخدمة} {اليوم} {التاريخ} {الساعة} {النشاط}</div>
+    <div class="mrow">
+      <button class="btn-main" style="margin-top:0" onclick="saveSettings()">حفظ</button>
+      <button class="btn-ghost" onclick="document.getElementById('setModal').classList.add('hidden')">قفل</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const LS = {
+  users: 'meeadak_users',
+  session: 'meeadak_session',
+  appts: e => 'meeadak_appts_' + e,
+  settings: e => 'meeadak_settings_' + e
+};
+const DEFAULT_TPL = 'أهلاً {الاسم} 👋\nمعاك {النشاط}.\nبنفتكرك بميعادك: {الخدمة} يوم {اليوم} {التاريخ} الساعة {الساعة}.\nلو الميعاد مش مناسب رد علينا ونظبطهولك. 🌹';
+let me = null, filter = 'all', currentId = null;
+
+const $ = id => document.getElementById(id);
+const safeJSON = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
+const getUsers = () => { const u = safeJSON(LS.users, {}); return u && typeof u === 'object' && !Array.isArray(u) ? u : {}; };
+async function hashPass(pass, salt){
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey('raw', enc.encode(pass), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits({name:'PBKDF2', salt: enc.encode(salt), iterations: 100000, hash:'SHA-256'}, key, 256);
+  return Array.from(new Uint8Array(bits)).map(b => b.toString(16).padStart(2,'0')).join('');
+}
+const newSalt = () => Array.from(crypto.getRandomValues(new Uint8Array(12))).map(b => b.toString(16).padStart(2,'0')).join('');
+const setUsers = u => localStorage.setItem(LS.users, JSON.stringify(u));
+const getAppts = () => { const a = safeJSON(LS.appts(me), []); return Array.isArray(a) ? a : []; };
+const setAppts = a => localStorage.setItem(LS.appts(me), JSON.stringify(a));
+const getSettings = () => safeJSON(LS.settings(me), null);
+const setSettings = s => localStorage.setItem(LS.settings(me), JSON.stringify(s));
+
+/* ---------- auth ---------- */
+function switchTab(t){
+  $('tabLogin').classList.toggle('on', t==='login');
+  $('tabSignup').classList.toggle('on', t==='signup');
+  $('signupFields').classList.toggle('hidden', t==='login');
+  $('authBtn').textContent = t==='login' ? 'دخول' : 'إنشاء الحساب';
+  $('authBtn').dataset.mode = t;
+  $('authErr').textContent = '';
+}
+async function doAuth(){
+  const mode = $('authBtn').dataset.mode || 'login';
+  const email = $('email').value.trim().toLowerCase();
+  const pass = $('pass').value;
+  const err = m => $('authErr').textContent = m;
+  if(!email || !email.includes('@')) return err('اكتب بريد إلكتروني صحيح');
+  if(pass.length < 4) return err('كلمة السر قصيرة');
+  const users = getUsers();
+  if(mode === 'signup'){
+    const name = $('suName').value.trim(), biz = $('suBiz').value.trim();
+    if(!name || !biz) return err('اكتب اسمك واسم النشاط');
+    if(users[email]) return err('البريد ده مسجل قبل كده — سجّل دخول');
+    const salt = newSalt();
+    users[email] = {name, biz, salt, hash: await hashPass(pass, salt), createdAt: Date.now()};
+    setUsers(users);
+  } else {
+    const u = users[email];
+    let okLogin = false;
+    if(u && u.hash) okLogin = (await hashPass(pass, u.salt)) === u.hash;
+    else if(u && u.pass !== undefined && u.pass === pass){ // حساب قديم: نحوّله لهاش ونمسح كلمة السر الصريحة
+      okLogin = true; const salt = newSalt(); u.salt = salt; u.hash = await hashPass(pass, salt); delete u.pass; setUsers(users);
+    }
+    if(!okLogin) return err('البريد أو كلمة السر غلط');
+  }
+  localStorage.setItem(LS.session, email);
+  enterApp(email);
+}
+function logout(){ localStorage.removeItem(LS.session); location.reload(); }
+
+function enterApp(email){
+  me = email;
+  const u = getUsers()[email];
+  if(!getSettings()) setSettings({biz: u.biz, tpl: DEFAULT_TPL});
+  $('authView').classList.add('hidden');
+  $('appView').classList.remove('hidden');
+  $('bizLine').textContent = 'أهلاً ' + u.name + ' — ' + getSettings().biz;
+  const days = 14 - Math.floor((Date.now() - u.createdAt) / 86400000);
+  $('trialBadge').textContent = days > 0 ? 'تجربة مجانية: فاضل ' + days + ' يوم' : 'التجربة خلصت';
+  render();
+}
+
+/* ---------- appointments ---------- */
+function normPhone(p){
+  let d = p.replace(/\D/g,'');
+  if(d.startsWith('0020')) d = d.slice(2);
+  if(d.startsWith('0')) d = '2' + d;
+  if(d.length === 10 && d.startsWith('1')) d = '20' + d;
+  return d;
+}
+function addAppt(){
+  const name = $('aName').value.trim(), phone = normPhone($('aPhone').value),
+        svc = $('aSvc').value.trim(), date = $('aDate').value, time = $('aTime').value,
+        note = $('aNote').value.trim();
+  const err = m => $('addErr').textContent = m;
+  if(!name) return err('اكتب اسم العميل');
+  if(!/^20(10|11|12|15)\d{8}$/.test(phone)) return err('رقم الموبايل مش مظبوط — لازم رقم مصري 01xxxxxxxxx');
+  if(!svc) return err('اكتب الخدمة');
+  if(!date || !time) return err('حدد التاريخ والساعة');
+  const a = getAppts();
+  if(a.some(x => x.phone === phone && x.date === date && x.time === time && x.status === 'up')) return err('فيه موعد قادم لنفس الرقم في نفس اليوم والساعة');
+  a.push({id: Date.now().toString(36), name, phone, svc, date, time, note, status:'up', reminded:false, createdAt: Date.now()});
+  setAppts(a);
+  ['aName','aPhone','aSvc','aNote'].forEach(i => $(i).value = '');
+  $('addErr').textContent = '';
+  render();
+}
+function setStatus(id, st){
+  const a = getAppts().map(x => x.id === id ? {...x, status: st} : x);
+  setAppts(a); render();
+}
+function delAppt(id){
+  if(!confirm('تمسح الموعد ده؟')) return;
+  setAppts(getAppts().filter(x => x.id !== id)); render();
+}
+const dayKey = d => d; // yyyy-mm-dd
+function todayStr(){ const t = new Date(); return t.getFullYear() + '-' + String(t.getMonth()+1).padStart(2,'0') + '-' + String(t.getDate()).padStart(2,'0'); }
+function fmtDate(dateStr, timeStr){
+  const d = new Date(dateStr + 'T' + (timeStr || '00:00'));
+  const day = new Intl.DateTimeFormat('ar-EG',{weekday:'long'}).format(d);
+  const date = new Intl.DateTimeFormat('ar-EG',{day:'numeric',month:'long'}).format(d);
+  const time = new Intl.DateTimeFormat('ar-EG',{hour:'numeric',minute:'2-digit'}).format(d);
+  return {day, date, time};
+}
+
+/* ---------- reminder ---------- */
+function buildMsg(a){
+  const s = getSettings(), f = fmtDate(a.date, a.time);
+  const vals = {'الاسم': a.name, 'الخدمة': a.svc, 'اليوم': f.day, 'التاريخ': f.date, 'الساعة': f.time, 'النشاط': s.biz};
+  return (s.tpl || DEFAULT_TPL).replace(/\{(الاسم|الخدمة|اليوم|التاريخ|الساعة|النشاط)\}/g, (m, k) => vals[k]);
+}
+function openReminder(id){
+  const a = getAppts().find(x => x.id === id);
+  if(!a) return;
+  currentId = id;
+  const f = fmtDate(a.date, a.time);
+  $('mFor').textContent = 'لـ ' + a.name + ' — ' + f.day + ' ' + f.date + ' ' + f.time;
+  $('mText').value = buildMsg(a);
+  $('modal').classList.remove('hidden');
+  $('mWa').onclick = () => {
+    const txt = $('mText').value;
+    window.open('https://wa.me/' + a.phone + '?text=' + encodeURIComponent(txt), '_blank');
+    const all = getAppts().map(x => x.id === id ? {...x, reminded:true} : x);
+    setAppts(all); render();
+  };
+}
+function closeModal(){ $('modal').classList.add('hidden'); }
+
+/* ---------- settings ---------- */
+function openSettings(){
+  const s = getSettings();
+  $('setBiz').value = s.biz; $('setTpl').value = s.tpl;
+  $('setModal').classList.remove('hidden');
+}
+function saveSettings(){
+  setSettings({biz: $('setBiz').value.trim() || getSettings().biz, tpl: $('setTpl').value});
+  $('bizLine').textContent = 'أهلاً ' + getUsers()[me].name + ' — ' + getSettings().biz;
+  $('setModal').classList.add('hidden'); render();
+}
+
+/* ---------- render ---------- */
+function render(){
+  const all = getAppts().sort((a,b) => (a.date+a.time).localeCompare(b.date+b.time));
+  const today = todayStr();
+  $('stToday').textContent = all.filter(a => a.date === today && a.status === 'up').length;
+  $('stNext').textContent = all.filter(a => a.date > today && a.status === 'up').length;
+  $('stRem').textContent = all.filter(a => a.reminded).length;
+  let list = all.filter(a => {
+    if(filter === 'today') return a.date === today;
+    if(filter === 'upcoming') return a.date >= today && a.status === 'up';
+    if(filter === 'past') return a.date < today || a.status !== 'up';
+    return true;
+  });
+  if(!list.length){ $('list').innerHTML = '<div class="empty">مفيش مواعيد هنا — ضيف أول موعد من الفورم 👈</div>'; return; }
+  $('list').innerHTML = list.map(a => {
+    const f = fmtDate(a.date, a.time);
+    const past = a.date < today;
+    const pill = a.status === 'done' ? '<span class="pill done">تم</span>'
+      : a.status === 'cancel' ? '<span class="pill cancel">ملغي</span>'
+      : past ? '<span class="pill past">فات</span>'
+      : '<span class="pill up">قادم</span>';
+    const rem = a.reminded ? ' · ✅ اتجهّز التذكير' : '';
+    return `<div class="appt">
+      <div class="head"><div><span class="nm">${esc(a.name)}</span> ${pill}</div><span class="svc">${esc(a.svc)}</span></div>
+      <div class="when">${f.day} ${f.date} — ${f.time}${rem}${a.note ? '<br>📝 ' + esc(a.note) : ''}</div>
+      <div class="acts">
+        ${a.status === 'up' ? `<button class="b-wa" onclick="openReminder('${a.id}')">تجهيز تذكير واتساب</button>
+        <button class="b-done" onclick="setStatus('${a.id}','done')">تم</button>
+        <button class="b-cancel" onclick="setStatus('${a.id}','cancel')">إلغاء</button>` : ''}
+        <button class="b-del" onclick="delAppt('${a.id}')">مسح</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+$('filters').addEventListener('click', e => {
+  if(e.target.dataset.f){
+    filter = e.target.dataset.f;
+    document.querySelectorAll('#filters button').forEach(b => b.classList.toggle('on', b.dataset.f === filter));
+    render();
+  }
+});
+['modal','setModal'].forEach(id => $(id).addEventListener('click', e => { if(e.target.id === id) $(id).classList.add('hidden'); }));
+
+const sess = localStorage.getItem(LS.session);
+if(sess && getUsers()[sess]) enterApp(sess);
+</script>
+</body>
+</html>
