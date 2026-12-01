@@ -1,5 +1,5 @@
-const V='titan-flow-v2';
-const FILES=['./','index.html','app.js','boost.js','style.css','manifest.webmanifest','icon.svg'];
+const V='titan-flow-v3';
+const FILES=['./','index.html','app.js','boost.js','boost2.js','style.css','manifest.webmanifest','icon.svg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
