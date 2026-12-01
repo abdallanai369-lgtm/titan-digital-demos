@@ -88,4 +88,5 @@ const dlg=$('dlg'),bd=$('bd');
 async function deepLink(){const m=location.hash.match(/^#try=(\w+)(&run)?(&batch)?/);if(!m||!D.automations.find(a=>a.id==m[1]))return;
 await call(`/api/automations/${m[1]}/toggle`,{on:true});await load();openRun(m[1]);if(m[2]){$('ph').value='01012345678';await doRun()}if(m[3]){openBatch();$('bx').value='01012345678, أحمد, د. سارة, الثلاثاء 3 ديسمبر, 6 مساء\n01198765432, منى, د. سارة, الأربعاء 4 ديسمبر, 5 مساء\n12345, خالد';await doBatch()}}
 initApi().then(load).then(deepLink).catch(e=>{document.body.insertAdjacentHTML('afterbegin','<div class="note">تعذر التحميل: '+esc(e.message||e)+'</div>')});
-</script></body></html>
+</script>
+<script src="boost.js"></script></body></html>
