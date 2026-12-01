@@ -103,6 +103,7 @@ input.bad,select.bad{border-color:#c0392b;background:#fff6f5}
     <div class="row2">
       <div class="f"><label for="bWa">رقم واتساب النشاط *</label><input id="bWa" dir="ltr" style="text-align:right" inputmode="tel" placeholder="01012345678"><div class="hint">هنا توصل رسايل الحجز.</div><div class="err" role="alert"></div></div>
       <div class="f"><label for="bAddr">المنطقة / العنوان</label><input id="bAddr" placeholder="مثال: مدينة نصر، القاهرة"></div>
+      <div class="f"><label for="bMap">لينك الموقع على الخريطة (اختياري)</label><input id="bMap" type="url" inputmode="url" dir="ltr" placeholder="https://maps.google.com/..."><div class="err" role="alert"></div></div>
     </div>
     <div class="f"><label for="bHours">مواعيد العمل</label><textarea id="bHours" placeholder="السبت - الخميس: 10 ص - 10 م&#10;الجمعة: أجازة"></textarea></div>
 
@@ -194,19 +195,25 @@ function normWa(v){
 function setErr(el,msg){var f=el.closest(".f");f.classList.toggle("has-err",!!msg);el.classList.toggle("bad",!!msg);f.querySelector(".err").textContent=msg||""}
 function toast(t){var e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove("show")},2200)}
 
+function mapOk(v){
+ if(!v)return "";
+ try{var u=new URL(v);if(u.protocol==="https:"&&/(^|\.)(google\.[a-z.]+|goo\.gl|maps\.app\.goo\.gl|bing\.com|openstreetmap\.org)$/.test(u.hostname))return u.href}catch(e){}
+ return "";
+}
 function collect(){
  var name=$("#bName").value.trim();
  var lead=$("#bLead").value.trim();
  var wa=normWa($("#bWa").value);
  setErr($("#bName"),name.length<2?"اكتب اسم النشاط":"");
  setErr($("#bLead"),lead?"":"اكتب جملة تعريفية قصيرة");
+ setErr($("#bMap"),$("#bMap").value.trim()&&!mapOk($("#bMap").value.trim())?"اللينك لازم يكون لينك خريطة (جوجل ماب مثلًا) يبدأ بـ https://":"");
  setErr($("#bWa"),wa?"":"اكتب رقم موبايل مصري صحيح (زي 01012345678)");
  var services=[].slice.call(document.querySelectorAll(".svc-row")).map(function(r){
   return {name:r.querySelector(".s-name").value.trim(),price:digits(r.querySelector(".s-price").value),desc:r.querySelector(".s-desc").value.trim()}
  }).filter(function(s){return s.name});
  if(!services.length)services=[{name:"خدمة",price:"",desc:""}];
  if(document.querySelector(".panel .has-err")){document.querySelector(".panel .has-err input").focus();return null}
- return {name:name,type:$("#bType").value,lead:lead,whatsapp:wa,address:$("#bAddr").value.trim(),hours:$("#bHours").value.trim(),services:services};
+ return {name:name,type:$("#bType").value,lead:lead,whatsapp:wa,address:$("#bAddr").value.trim(),maps:mapOk($("#bMap").value.trim()),hours:$("#bHours").value.trim(),services:services};
 }
 function enc(o){
  var j=unescape(encodeURIComponent(JSON.stringify(o)));

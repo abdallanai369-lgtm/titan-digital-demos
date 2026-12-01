@@ -156,7 +156,7 @@ footer .copy{border-top:1px solid #3d3d38;padding-top:14px;font-size:13px;text-a
 
 <section id="hours"><div class="wrap loc">
   <div class="hcard"><h3>مواعيد العمل</h3><p data-hours></p></div>
-  <div class="hcard"><h3>المكان</h3><p data-address></p></div>
+  <div class="hcard"><h3>المكان</h3><p data-address></p><p><a class="btn ghost sm" id="mapLink" href="#" target="_blank" rel="noopener" hidden>افتح الموقع على الخريطة</a></p></div>
 </div></section>
 </main>
 
@@ -227,6 +227,15 @@ $("#services-grid").innerHTML=(C.services||[]).map(function(s){
 $("#service").innerHTML='<option value="">اختر الخدمة</option>'+(C.services||[]).map(function(s){
  return '<option>'+esc(s.name)+(s.price?" ("+esc(s.price)+" جنيه)":"")+'</option>'
 }).join("");
+(function(){var m=$("#mapLink");if(m&&C.maps){try{var u=new URL(C.maps);if(u.protocol==="https:"){m.href=u.href;m.hidden=false}}catch(e){}}})();
+var DAYS=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+var CLOSED=(function(){
+ var out=[];String(C.hours||"").split(/\n/).forEach(function(l){
+  if(!/أجازة|إجازة|اجازة|مغلق/.test(l))return;
+  var head=l.split(":")[0];
+  DAYS.forEach(function(n,i){if(head.indexOf(n)>-1&&out.indexOf(i)<0)out.push(i)});
+ });return out;
+})();
 var d=new Date(),p=function(n){return String(n).padStart(2,"0")};
 $("#date").min=d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());
 var form=$("#bookForm");
@@ -238,7 +247,8 @@ form.addEventListener("submit",function(e){
  setErr(n,n.value.trim().length<2?"اكتب اسمك من فضلك":"");
  setErr(ph,!/^(01[0125]\d{8}|\d{8,12})$/.test(digits)?"اكتب رقم موبايل صحيح (زي 01012345678)":"");
  setErr(s,!s.value?"اختار خدمة من القايمة":"");
- setErr(dt,!dt.value?"اختار اليوم المناسب":"");
+ var dd=dt.value?new Date(dt.value+"T12:00:00"):null;
+ setErr(dt,!dt.value?"اختار اليوم المناسب":(dd&&CLOSED.indexOf(dd.getDay())>-1?"النشاط مغلق يوم "+DAYS[dd.getDay()]+"، اختار يوم تاني":""));
  setErr(tm,!tm.value?"اختار الوقت المناسب":"");
  var bad=form.querySelector(".has-err");
  if(bad){bad.querySelector("input,select").focus();return}
