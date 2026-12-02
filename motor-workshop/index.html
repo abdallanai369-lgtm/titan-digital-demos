@@ -38,6 +38,8 @@ const ST={new:['جديد','s-new'],work:['تحت الشغل','s-work'],done:['ج
 const NEXT={new:'work',work:'done',done:'paid'};
 const NL={new:'ابدأ الشغل',work:'خلّص الشغل',done:'سجّل التسليم والدفع'};
 const money=n=>(+n||0).toLocaleString('ar-EG')+' ج.م';
+const norm=p=>{let d=String(p||'').replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/\D/g,'');if(d.startsWith('0020'))d=d.slice(2);if(d.startsWith('20')&&d.length===12)d=d.slice(2);if(d.length===10&&d[0]==='1')d='0'+d;return /^01[0125]\d{8}$/.test(d)?d:''};
+const WAMSG={new:o=>`أهلاً ${o.customer}، استلمنا ${o.device} في الورشة (أمر شغل #${o.id}) وهنبدأ عليه قريب.`,work:o=>`أهلاً ${o.customer}، ${o.device} (أمر #${o.id}) تحت الشغل دلوقتي.`,done:o=>`أهلاً ${o.customer}، ${o.device} (أمر #${o.id}) جاهز للتسليم. الإجمالي ${money(total(o))}.`,paid:o=>`شكراً ${o.customer}، اتسلّم ${o.device} (أمر #${o.id}). في خدمتك دايماً.`};
 const partsCost=o=>o.parts.reduce((a,p)=>a+p.qty*p.price,0);
 const total=o=>(+o.labor||0)+partsCost(o);
 function render(){
@@ -46,7 +48,7 @@ function render(){
 }
 function rOrders(){
  const open=S.orders.filter(o=>o.status!=='paid').length;
- let list=S.orders.filter(o=>(fs==='all'||o.status===fs)&&(!q||(o.customer+o.device+o.job+o.id).includes(q)));
+ let list=S.orders.filter(o=>(fs==='all'||o.status===fs)&&(!q||(o.customer+o.device+o.job+o.id+(o.phone||'')).includes(q)));
  $('#app').innerHTML=`<div class="stats"><div class="st"><b>${S.orders.length}</b>كل الأوامر</div><div class="st"><b>${open}</b>مفتوحة</div><div class="st"><b>${S.orders.filter(o=>o.status==='done').length}</b>جاهزة للتسليم</div><div class="st"><b>${S.stock.filter(s=>s.qty<=s.min).length}</b>أصناف قربت تخلص</div></div>
  <div class="tools"><input id="q" placeholder="ابحث باسم العميل أو الجهاز أو رقم الأمر" value="${esc(q)}"><select id="fs"><option value="all">كل الحالات</option>${Object.entries(ST).map(([k,v])=>`<option value="${k}" ${fs===k?'selected':''}>${v[0]}</option>`).join('')}</select><button class="b" id="addO">+ أمر شغل جديد</button></div>
  ${list.length?list.map(oCard).join(''):`<div class="empty">${S.orders.length?'مفيش نتائج للبحث ده.':'لسه مفيش أوامر شغل. اضغط "أمر شغل جديد" أو حمّل بيانات تجريبية.'}<br><br><button class="b g2" id="seed">حمّل بيانات تجريبية</button></div>`}
@@ -56,14 +58,16 @@ function rOrders(){
  $('#addO').onclick=()=>oForm();
  const sd=$('#seed');if(sd)sd.onclick=seed;
 }
-function oCard(o){const [l,c]=ST[o.status];return `<div class="card"><div class="row"><div><b>#${o.id} · ${esc(o.customer)}</b><br><span class="pill">${esc(o.kind)}</span> ${esc(o.device)}</div><span class="pill ${c}">${l}</span></div>
+function oCard(o){const [l,c]=ST[o.status];return `<div class="card"><div class="row"><div><b>#${o.id} · ${esc(o.customer)}</b>${o.phone?` <span class="note">${esc(o.phone)}</span>`:''}<br><span class="pill">${esc(o.kind)}</span> ${esc(o.device)}${o.date?` <span class="note">· ${new Date(o.date).toLocaleDateString('ar-EG')}</span>`:''}</div><span class="pill ${c}">${l}</span></div>
  <div style="margin:6px 0;font-size:14px">${esc(o.job)}</div>
  ${o.parts.length?`<div class="note">قطع: ${o.parts.map(p=>esc(p.name)+' × '+p.qty).join('، ')}</div>`:''}
- <div class="row"><b style="color:var(--y)">الإجمالي: ${money(total(o))}</b><span>${NEXT[o.status]?`<button class="b s" data-adv="${o.id}">${NL[o.status]}</button> `:''}<button class="b s g2" data-ed="${o.id}">تعديل</button> <button class="b s g2" data-del="${o.id}">حذف</button></span></div></div>`}
+ <div class="row"><b style="color:var(--y)">الإجمالي: ${money(total(o))}</b><span>${NEXT[o.status]?`<button class="b s" data-adv="${o.id}">${NL[o.status]}</button> `:''}<button class="b s g2" data-ed="${o.id}">تعديل</button> <button class="b s g2" data-pr="${o.id}">طباعة إيصال</button> <button class="b s g2" data-del="${o.id}">حذف</button></span></div>
+ ${o.phone?`<a href="https://wa.me/2${o.phone}?text=${encodeURIComponent(WAMSG[o.status](o))}" target="_blank" rel="noopener"><button class="b s">ابعت تحديث للعميل واتساب</button></a>`:''}</div>`}
 function oForm(o){
  const e=o||{customer:'',kind:'صيانة',device:'',job:'',labor:0,parts:[],status:'new'};
  const d=$('#dlg');d.innerHTML=`<form method="dialog" id="f"><h3 style="margin:0 0 6px;color:var(--y)">${o?'تعديل أمر #'+o.id:'أمر شغل جديد'}</h3>
  <label>اسم العميل</label><input name="customer" required value="${esc(e.customer)}">
+ <label>موبايل العميل (اختياري، عشان تبعتله تحديث واتساب)</label><input name="phone" value="${esc(e.phone||'')}" placeholder="01xxxxxxxxx">
  <label>نوع الشغل</label><select name="kind">${['صيانة','لف موتور','تغيير قطع','فحص'].map(k=>`<option ${e.kind===k?'selected':''}>${k}</option>`).join('')}</select>
  <label>الجهاز أو العربية</label><input name="device" required value="${esc(e.device)}">
  <label>وصف الشغل المطلوب</label><textarea name="job" rows="2" required>${esc(e.job)}</textarea>
@@ -78,7 +82,8 @@ function oForm(o){
  $('#f').onsubmit=ev=>{const f=new FormData(ev.target);
   if(o)o.parts.forEach(p=>{const s=S.stock.find(x=>x.id===p.sid);if(s)s.qty+=p.qty});
   parts.forEach(p=>{const s=S.stock.find(x=>x.id===p.sid);if(s)s.qty=Math.max(0,s.qty-p.qty)});
-  const data={customer:f.get('customer'),kind:f.get('kind'),device:f.get('device'),job:f.get('job'),labor:+f.get('labor')||0,parts};
+  const ph=f.get('phone');if(ph&&norm(ph)===''){alert('رقم الموبايل مش صحيح. سيبه فاضي أو اكتب موبايل مصري زي 01012345678');return}
+  const data={customer:f.get('customer'),kind:f.get('kind'),device:f.get('device'),job:f.get('job'),labor:+f.get('labor')||0,phone:norm(ph),parts};
   if(o)Object.assign(o,data);else S.orders.unshift({id:S.seq++,status:'new',date:new Date().toISOString(),...data});
   save();render()};
 }
@@ -92,9 +97,11 @@ function rAcc(){
  const paid=S.orders.filter(o=>o.status==='paid'),pend=S.orders.filter(o=>o.status==='done'),wip=S.orders.filter(o=>o.status==='new'||o.status==='work');
  const sum=a=>a.reduce((t,o)=>t+total(o),0);
  $('#app').innerHTML=`<div class="stats"><div class="st"><b>${money(sum(paid))}</b>اتحصّل</div><div class="st"><b>${money(sum(pend))}</b>مستني التحصيل</div><div class="st"><b>${money(sum(wip))}</b>تحت الشغل</div><div class="st"><b>${money(paid.reduce((t,o)=>t+(+o.labor||0),0))}</b>مصنعيات متحصّلة</div></div>
- ${S.orders.length?`<div class="card"><table><tr><th>أمر</th><th>العميل</th><th>الحالة</th><th>المبلغ</th></tr>${S.orders.map(o=>`<tr><td>#${o.id}</td><td>${esc(o.customer)}</td><td>${ST[o.status][0]}</td><td>${money(total(o))}</td></tr>`).join('')}</table></div><button class="b g2" id="csv">تصدير CSV</button> <button class="b g2" id="rst">مسح كل البيانات</button>`:'<div class="empty">الحسابات بتتحسب من أوامر الشغل. أضف أمر الأول.</div>'}`;
+ ${S.orders.length?`<div class="card"><table><tr><th>أمر</th><th>العميل</th><th>الحالة</th><th>المبلغ</th></tr>${S.orders.map(o=>`<tr><td>#${o.id}</td><td>${esc(o.customer)}</td><td>${ST[o.status][0]}</td><td>${money(total(o))}</td></tr>`).join('')}</table></div><button class="b g2" id="csv">تصدير CSV</button> <button class="b g2" id="bk">تنزيل نسخة احتياطية</button> <button class="b g2" id="rs">استيراد نسخة</button><input type="file" id="rsf" accept="application/json" style="display:none"> <button class="b g2" id="rst">مسح كل البيانات</button>`:'<div class="empty">الحسابات بتتحسب من أوامر الشغل. أضف أمر الأول.</div>'}`;
  const c=$('#csv');if(c)c.onclick=()=>{const rows=[['رقم','عميل','حالة','مصنعية','قطع','إجمالي'],...S.orders.map(o=>[o.id,o.customer,ST[o.status][0],o.labor,partsCost(o),total(o)])];const b=new Blob(['\ufeff'+rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n')],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='orders.csv';a.click()};
  const r=$('#rst');if(r)r.onclick=()=>{if(confirm('مسح كل البيانات من المتصفح؟')){S={orders:[],stock:[],seq:1};save();render()}};
+ const bk=$('#bk');if(bk)bk.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='workshop-backup.json';a.click()};
+ const rs=$('#rs');if(rs){rs.onclick=()=>$('#rsf').click();$('#rsf').onchange=e=>{const fl=e.target.files[0];if(!fl)return;const rd=new FileReader();rd.onload=()=>{try{const d2=JSON.parse(rd.result);if(!Array.isArray(d2.orders)||!Array.isArray(d2.stock))throw 0;S={orders:d2.orders,stock:d2.stock,seq:d2.seq||d2.orders.length+1};save();render();alert('اتسورت النسخة: '+S.orders.length+' أمر و '+S.stock.length+' صنف')}catch(_){alert('الملف مش نسخة احتياطية صحيحة')}e.target.value=''};rd.readAsText(fl)}}
 }
 function seed(){
  S.stock=[{id:1,name:'سلك نحاس للف (كجم)',qty:12,min:3,price:300},{id:2,name:'رولمان بلي',qty:6,min:4,price:80},{id:3,name:'كابستور تشغيل',qty:3,min:3,price:120}];
@@ -108,6 +115,13 @@ document.addEventListener('click',e=>{const t=e.target;
  if(t.dataset.del&&confirm('حذف الأمر؟ القطع هترجع للمخزون.')){const i=S.orders.findIndex(x=>x.id==t.dataset.del);S.orders[i].parts.forEach(p=>{const s=S.stock.find(x=>x.id===p.sid);if(s)s.qty+=p.qty});S.orders.splice(i,1);save();render()}
  if(t.dataset.in){const n=+prompt('الكمية الموردة؟','1');if(n>0){S.stock.find(x=>x.id==t.dataset.in).qty+=n;save();render()}}
  if(t.dataset.ds&&confirm('حذف الصنف؟')){S.stock=S.stock.filter(x=>x.id!=t.dataset.ds);save();render()}
+ if(t.dataset.pr){const o=S.orders.find(x=>x.id==t.dataset.pr);if(o)printReceipt(o)}
 });
+function printReceipt(o){const w=open('','_blank','width=420,height=640');if(!w){alert('المتصفح منع النافذة المنبثقة. اسمح بيها وجرّب تاني.');return}
+ w.document.write(`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>إيصال أمر #${o.id}</title><style>body{font-family:Tahoma,Arial,sans-serif;padding:18px;color:#111;max-width:360px;margin:auto}h2{margin:0 0 2px}table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}td,th{border-bottom:1px dashed #999;padding:5px 3px;text-align:start}.tot{font-size:17px;font-weight:700}.m{color:#555;font-size:12px}</style></head><body>
+ <h2>ورشة صيانة ولف مواتير</h2><div class="m">إيصال أمر شغل #${o.id} · ${o.date?new Date(o.date).toLocaleDateString('ar-EG'):''}</div>
+ <p><b>${esc(o.customer)}</b>${o.phone?' · '+esc(o.phone):''}<br>${esc(o.kind)} · ${esc(o.device)}<br>${esc(o.job)}</p>
+ <table><tr><th>البيان</th><th>المبلغ</th></tr><tr><td>مصنعية</td><td>${money(o.labor)}</td></tr>${o.parts.map(p=>`<tr><td>${esc(p.name)} × ${p.qty}</td><td>${money(p.qty*p.price)}</td></tr>`).join('')}<tr class="tot"><td>الإجمالي</td><td>${money(total(o))}</td></tr></table>
+ <p class="m">الحالة: ${ST[o.status][0]}</p><script>onload=()=>print()<\/script></body></html>`);w.document.close()}
 render();
 </script></body></html>
