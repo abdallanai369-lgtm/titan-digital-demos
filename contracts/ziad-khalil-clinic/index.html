@@ -7,7 +7,7 @@
 <title>عقد موقع عيادة د. زياد خليل - TITAN Digital</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Aref+Ruqaa:wght@400;700&family=Reem+Kufi:wght@500&family=Dancing+Script:wght@600&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#0c1f33;--navy2:#14304d;--gold:#c9a227;--gold-soft:#f6ecd4;--ink:#1d2a38;--grey:#66727f;--line:#e3e8ee;--bg:#eceff3;--card:#fff}
 *{box-sizing:border-box}
@@ -49,7 +49,7 @@ h2.sig-head{margin-top:30px}
 .sig h3{margin:0 0 8px;font-size:15.5px;color:var(--navy);font-weight:800}
 .sig .who{font-size:13.5px;color:var(--grey);margin-bottom:8px}
 .padwrap{position:relative}
-canvas{width:100%;height:150px;border:2px dashed #b9c2cc;border-radius:10px;background:repeating-linear-gradient(0deg,#fff,#fff 34px,#f2f5f8 35px);touch-action:none;display:block}
+canvas{width:100%;height:210px;border:2px dashed #b9c2cc;border-radius:10px;background:repeating-linear-gradient(0deg,#fff,#fff 34px,#f2f5f8 35px);touch-action:none;display:block}
 .hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#9aa7b4;font-size:15px;pointer-events:none;font-weight:500}
 .sig input{width:100%;border:0;border-bottom:2px solid #b9c2cc;font:inherit;font-size:15px;padding:6px 4px;background:#fdfaf0;border-radius:6px 6px 0 0;margin:10px 0 4px}
 .sig input:focus{outline:0;border-bottom-color:var(--gold)}
@@ -65,6 +65,12 @@ canvas{width:100%;height:150px;border:2px dashed #b9c2cc;border-radius:10px;back
 .pdfmode canvas{display:none}.pdfmode .sigimg{display:block}
 .pdfmode input{border-bottom:1.5px solid #555;background:#fff}
 @media(max-width:640px){body{font-size:15px}.wrap{padding:10px 10px 110px}.sum{grid-template-columns:1fr 1fr}.sigs{grid-template-columns:1fr}.body{padding:6px 16px 24px}h1{font-size:21px}.top{padding:18px 18px 22px}.fld label{flex-basis:100%}}
+.lbl{display:block;font-size:13px;color:var(--grey);margin-top:4px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chip{border:1.5px solid #ccd3da;background:#fff;border-radius:20px;padding:2px 12px;font-size:18px;line-height:1.7;cursor:pointer}
+.chip.on{border-color:var(--gold);background:var(--gold-soft)}
+.sig.typed canvas{pointer-events:none}
+.pdfmode .chips,.pdfmode .lbl{display:none}
 </style>
 </head>
 <body>
@@ -83,16 +89,22 @@ canvas{width:100%;height:150px;border:2px dashed #b9c2cc;border-radius:10px;back
 <h2 class="sig-head"><span class="sq">✍</span> التوقيع</h2>
 <div class="sigs">
  <div class="sig" id="sigA"><h3>الطرف الأول: مقدم الخدمة</h3><div class="who" id="provName"></div>
-  <div class="padwrap"><canvas></canvas><div class="hint">وقّع هنا بصباعك</div></div><img class="sigimg" alt=""><button type="button" data-clear>مسح التوقيع</button>
+  <label class="lbl">اكتب اسمك هنا (هيتحول لتوقيع):</label><input data-name placeholder="الاسم بالكامل">
+  <div class="chips"></div>
+  <div class="padwrap"><canvas></canvas><div class="hint">التوقيع هيظهر هنا</div></div><img class="sigimg" alt="">
+  <button type="button" data-mode>أو ارسم التوقيع بإصبعك</button> <button type="button" data-clear style="display:none">مسح</button>
   <input data-date placeholder="التاريخ"></div>
- <div class="sig" id="sigB"><h3>الطرف الثاني: العميل</h3><input placeholder="الاسم: د. ..." data-name>
-  <div class="padwrap"><canvas></canvas><div class="hint">وقّع هنا بصباعك</div></div><img class="sigimg" alt=""><button type="button" data-clear>مسح التوقيع</button>
+ <div class="sig" id="sigB"><h3>الطرف الثاني: العميل</h3>
+  <label class="lbl">اكتب اسمك هنا (هيتحول لتوقيع):</label><input data-name placeholder="الاسم بالكامل">
+  <div class="chips"></div>
+  <div class="padwrap"><canvas></canvas><div class="hint">التوقيع هيظهر هنا</div></div><img class="sigimg" alt="">
+  <button type="button" data-mode>أو ارسم التوقيع بإصبعك</button> <button type="button" data-clear style="display:none">مسح</button>
   <input data-date placeholder="التاريخ"></div>
 </div>
 <p class="closing" id="cl"></p>
 </div>
 </div>
-<p class="closing">التوقيع بالإصبع أو الماوس على الشاشة. بعد ما الطرفين يوقعوا، اضغط الزرار يتنزل ملف PDF، وتقدر تبعته على واتساب لكل طرف. مفيش حاجة بتتخزن على أي سيرفر.</p>
+<p class="closing">اكتب الاسم يتحول لتوقيع (أو ارسم بإصبعك). بعد ما الطرفين يوقعوا، اضغط الزرار يتنزل ملف PDF، وتقدر تبعته على واتساب لكل طرف. مفيش حاجة بتتخزن على أي سيرفر.</p>
 </div>
 <div class="bar"><div class="barin"><p id="msg"></p><button id="mk" disabled>توقيع الطرفين وإنشاء ملف PDF</button></div></div>
 <script src="contract-data.js"></script>
@@ -109,20 +121,50 @@ const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 $('#body').innerHTML=C.sections.map(s=>{let k=0;return `<div class="sec"><h2><span class="sq">${s.n}</span> ${s.title}</h2>`+s.items.map(it=>{
  if(it.field)return `<div class="fld"><label>${it.field}:</label><input data-f="${it.field}"></div>`;
  k++;return `<div class="cl${it.open?' open':''}"><span class="no">${s.n}-${ar(k)}</span><span class="tx">${it.text}</span></div>`}).join('')+'</div>'}).join('');
-const pads=[...document.querySelectorAll('.sig')].map(box=>{
- const cv=box.querySelector('canvas'),ctx=cv.getContext('2d'),hint=box.querySelector('.hint');let drawing=false,dirty=false;
- const fit=()=>{const r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;ctx.scale(d,d);ctx.lineWidth=2.4;ctx.lineCap='round';ctx.strokeStyle='#0a1f44';dirty=false};
+const FONTS=[['Aref Ruqaa','أحمد','ar'],['Reem Kufi','أحمد','ar'],['Dancing Script','Ahmed','en'],['Great Vibes','Ahmed','en']];
+var pads=[...document.querySelectorAll('.sig')].map(box=>{
+ const cv=box.querySelector('canvas'),ctx=cv.getContext('2d'),hint=box.querySelector('.hint'),nm=box.querySelector('[data-name]'),chips=box.querySelector('.chips'),modeBtn=box.querySelector('[data-mode]'),clr=box.querySelector('[data-clear]');
+ let drawing=false,dirty=false,last=null,mid=null,mode='type',font=FONTS[0][0],typedOk=false;
+ const fit=()=>{const r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);ctx.setTransform(d,0,0,d,0,0);ctx.lineWidth=2.6;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#0a1f44'};
  fit();
- const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
- cv.addEventListener('pointerdown',e=>{drawing=true;hint.style.display='none';cv.setPointerCapture(e.pointerId);const[x,y]=pos(e);ctx.beginPath();ctx.moveTo(x,y);e.preventDefault()});
- cv.addEventListener('pointermove',e=>{if(!drawing)return;const[x,y]=pos(e);ctx.lineTo(x,y);ctx.stroke();dirty=true;check()});
- ['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drawing=false));
- box.querySelector('[data-clear]').onclick=()=>{ctx.clearRect(0,0,cv.width,cv.height);hint.style.display='flex';dirty=false;check()};
+ const wipe=()=>{ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.restore()};
+ const render=async()=>{
+  if(mode!=='type')return;wipe();const t=nm.value.trim();typedOk=t.length>2;
+  const isAr=/[\u0600-\u06FF]/.test(t)||!t;[...chips.children].forEach((c,i)=>{c.style.display=(FONTS[i][2]==='ar')===isAr?'':'none'});
+  if(FONTS.find(f=>f[0]===font)[2]!==(isAr?'ar':'en')){const j=FONTS.findIndex(f=>f[2]===(isAr?'ar':'en'));font=FONTS[j][0];[...chips.children].forEach((c,i)=>c.classList.toggle('on',i===j))}
+  hint.style.display=typedOk?'none':'flex';
+  if(typedOk){const r=cv.getBoundingClientRect();try{await document.fonts.load('48px "'+font+'"',t)}catch(e){}
+   let size=64;const fam='"'+font+'",cursive';ctx.fillStyle='#0a1f44';ctx.textAlign='center';ctx.textBaseline='middle';ctx.direction=/[\u0600-\u06FF]/.test(t)?'rtl':'ltr';
+   do{ctx.font=size+'px '+fam;size-=2}while(ctx.measureText(t).width>r.width-30&&size>18);
+   wipe();ctx.fillText(t,r.width/2,r.height/2);
+   ctx.strokeStyle='#c9a227';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(r.width*.12,r.height*.78);ctx.lineTo(r.width*.88,r.height*.78);ctx.stroke();ctx.strokeStyle='#0a1f44';ctx.lineWidth=2.6;}
+  check()};
+ FONTS.forEach(([f,sa,l])=>{const c=document.createElement('button');c.type='button';c.className='chip'+(f===font?' on':'');c.style.fontFamily='"'+f+'",cursive';c.textContent=sa;c.onclick=()=>{font=f;chips.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));render()};chips.appendChild(c)});
+ nm.addEventListener('input',render);
+ const pt=(cx,cy)=>{const r=cv.getBoundingClientRect();return[cx-r.left,cy-r.top]};
+ const start=(cx,cy)=>{if(mode!=='draw')return;drawing=true;hint.style.display='none';last=pt(cx,cy);mid=last;ctx.fillStyle='#0a1f44';ctx.beginPath();ctx.arc(last[0],last[1],1.3,0,6.3);ctx.fill();dirty=true;check()};
+ const move=(cx,cy)=>{if(!drawing)return;const p=pt(cx,cy),m=[(last[0]+p[0])/2,(last[1]+p[1])/2];ctx.beginPath();ctx.moveTo(mid[0],mid[1]);ctx.quadraticCurveTo(last[0],last[1],m[0],m[1]);ctx.stroke();last=p;mid=m};
+ const end=()=>{drawing=false};
+ cv.style.touchAction='none';cv.style.userSelect='none';cv.style.webkitUserSelect='none';
+ cv.addEventListener('contextmenu',e=>e.preventDefault());
+ if('ontouchstart' in window){
+  cv.addEventListener('touchstart',e=>{if(mode!=='draw')return;e.preventDefault();const t=e.touches[0];start(t.clientX,t.clientY)},{passive:false});
+  cv.addEventListener('touchmove',e=>{if(mode!=='draw')return;e.preventDefault();const t=e.touches[0];move(t.clientX,t.clientY)},{passive:false});
+  cv.addEventListener('touchend',e=>{e.preventDefault();end()},{passive:false});cv.addEventListener('touchcancel',end);
+ }else{
+  cv.addEventListener('pointerdown',e=>{if(mode!=='draw')return;cv.setPointerCapture(e.pointerId);start(e.clientX,e.clientY);e.preventDefault()});
+  cv.addEventListener('pointermove',e=>move(e.clientX,e.clientY));
+  ['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,end));
+ }
+ const setMode=m=>{mode=m;box.classList.toggle('typed',m==='type');chips.style.display=m==='type'?'flex':'none';clr.style.display=m==='draw'?'inline-block':'none';modeBtn.textContent=m==='type'?'أو ارسم التوقيع بإصبعك':'ارجع للتوقيع بالكتابة';wipe();dirty=false;typedOk=false;hint.style.display='flex';hint.textContent=m==='type'?'التوقيع هيظهر هنا':'وقّع هنا بصباعك';if(m==='type')render();else check()};
+ modeBtn.onclick=()=>setMode(mode==='type'?'draw':'type');
+ clr.onclick=()=>{wipe();hint.style.display='flex';dirty=false;check()};
  const di=box.querySelector('[data-date]');di.value=new Date().toLocaleDateString('ar-EG');
- return{box,cv,isDirty:()=>dirty};
+ setMode('type');
+ return{box,cv,nm,isDirty:()=>mode==='type'?typedOk:dirty,hasName:()=>nm.value.trim().length>2};
 });
-function check(){const ok=pads.every(p=>p.isDirty())&&$('#sigB [data-name]').value.trim().length>2;$('#mk').disabled=!ok;
- $('#msg').textContent=ok?'':'محتاج توقيع الطرفين واسم العميل عشان الزرار يشتغل.'}
+function check(){if(!pads)return;const ok=pads.every(p=>p.isDirty()&&p.hasName());$('#mk').disabled=!ok;
+ $('#msg').textContent=ok?'':'محتاج اسم وتوقيع الطرفين عشان الزرار يشتغل.'}
 document.addEventListener('input',check);check();
 function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
 $('#mk').onclick=async()=>{
