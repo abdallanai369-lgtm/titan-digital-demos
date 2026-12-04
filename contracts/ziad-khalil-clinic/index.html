@@ -191,7 +191,7 @@ $('#mk').onclick=async()=>{
    c.getContext('2d').drawImage(cs,0,Math.round(y*pxPer),cs.width,c.height,0,0,cs.width,c.height);
    if(y>0)pdf.addPage();pdf.addImage(c.toDataURL('image/jpeg',.92),'JPEG',m,m,iw,sh);y+=sh;
   }
-  const name='TITAN-Contract-Ziad-Clinic-signed-'+new Date().toISOString().slice(0,10)+'.pdf';
+  const name='TITAN-Digital-Website-Agreement-Dr-Ziad-Khalil-Clinic-signed-'+new Date().toISOString().slice(0,10)+'.pdf';
   const blob=pdf.output('blob');const file=new File([blob],name,{type:'application/pdf'});
   window.__lastPdf=blob;
   if(navigator.canShare&&navigator.canShare({files:[file]})){
