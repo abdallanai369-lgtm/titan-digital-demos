@@ -234,6 +234,13 @@ section{padding:3.4rem 0}
   border:1px solid var(--line);background:#EADFC8;
 }
 
+/* Before & After */
+.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;max-width:920px;margin-inline:auto}
+@media (max-width:640px){.ba-grid{grid-template-columns:1fr}}
+.ba-item{margin:0;text-align:center}
+.ba-item img{width:100%;border-radius:14px;border:1px solid var(--line);display:block;background:#EADFC8}
+.ba-label{display:inline-block;margin-top:.7rem;background:var(--navy);color:#F5EDDB;font-weight:800;font-size:.82rem;padding:.35rem 1.1rem;border-radius:999px}
+
 /* Location */
 .loc-card{
   background:var(--card);border:1px solid var(--line);border-radius:22px;
@@ -447,6 +454,27 @@ footer img{height:36px;width:auto;margin:0 auto .6rem;border-radius:5px;opacity:
       <img src="../assets/gallery/clinic-20.jpg" alt="Doctor's office — Dr. Ziad Khalil Orthodontics" loading="lazy" />
       <img src="../assets/gallery/clinic-21.jpg" alt="Doctor's office — Dr. Ziad Khalil Orthodontics" loading="lazy" />
       <img src="../assets/gallery/clinic-22.jpg" alt="Doctor's office — Dr. Ziad Khalil Orthodontics" loading="lazy" />
+    </div>
+  </div>
+</section>
+
+<!-- ============ BEFORE & AFTER ============ -->
+<section id="before-after">
+  <div class="container">
+    <div class="sec-head">
+      <span class="kicker">Before &amp; After</span>
+      <h2>Real results from the clinic</h2>
+      <p>Real treatment cases completed at the clinic — photos from Dr. Ziad Khalil's own records.</p>
+    </div>
+    <div class="ba-grid">
+      <figure class="ba-item">
+        <img src="../assets/before-after/case3-front-before.jpg" alt="Orthodontic case before treatment — front view" loading="lazy" />
+        <figcaption><span class="ba-label">Before</span></figcaption>
+      </figure>
+      <figure class="ba-item">
+        <img src="../assets/before-after/case3-front-after.jpg" alt="Orthodontic case after treatment — front view" loading="lazy" />
+        <figcaption><span class="ba-label">After</span></figcaption>
+      </figure>
     </div>
   </div>
 </section>
