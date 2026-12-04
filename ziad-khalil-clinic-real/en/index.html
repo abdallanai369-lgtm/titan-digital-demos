@@ -235,7 +235,9 @@ section{padding:3.4rem 0}
 }
 
 /* Before & After */
-.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;max-width:920px;margin-inline:auto}
+.ba-cases{display:grid;gap:2.4rem;max-width:920px;margin-inline:auto}
+.ba-case + .ba-case{border-top:1px solid var(--line);padding-top:2.4rem}
+.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
 @media (max-width:640px){.ba-grid{grid-template-columns:1fr}}
 .ba-item{margin:0;text-align:center}
 .ba-item img{width:100%;border-radius:14px;border:1px solid var(--line);display:block;background:#EADFC8}
@@ -466,15 +468,31 @@ footer img{height:36px;width:auto;margin:0 auto .6rem;border-radius:5px;opacity:
       <h2>Real results from the clinic</h2>
       <p>Real treatment cases completed at the clinic — photos from Dr. Ziad Khalil's own records.</p>
     </div>
-    <div class="ba-grid">
-      <figure class="ba-item">
-        <img src="../assets/before-after/case3-front-before.jpg" alt="Orthodontic case before treatment — front view" loading="lazy" />
-        <figcaption><span class="ba-label">Before</span></figcaption>
-      </figure>
-      <figure class="ba-item">
-        <img src="../assets/before-after/case3-front-after.jpg" alt="Orthodontic case after treatment — front view" loading="lazy" />
-        <figcaption><span class="ba-label">After</span></figcaption>
-      </figure>
+    <div class="ba-cases">
+      <div class="ba-case">
+        <div class="ba-grid">
+          <figure class="ba-item">
+            <img src="../assets/before-after/case1-front-before.jpg" alt="Orthodontic case before treatment — front view" loading="lazy" />
+            <figcaption><span class="ba-label">Before</span></figcaption>
+          </figure>
+          <figure class="ba-item">
+            <img src="../assets/before-after/case1-front-after.jpg" alt="Orthodontic case after treatment — front view" loading="lazy" />
+            <figcaption><span class="ba-label">After</span></figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="ba-case">
+        <div class="ba-grid">
+          <figure class="ba-item">
+            <img src="../assets/before-after/case3-front-before.jpg" alt="Orthodontic case before treatment — front view" loading="lazy" />
+            <figcaption><span class="ba-label">Before</span></figcaption>
+          </figure>
+          <figure class="ba-item">
+            <img src="../assets/before-after/case3-front-after.jpg" alt="Orthodontic case after treatment — front view" loading="lazy" />
+            <figcaption><span class="ba-label">After</span></figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </div>
 </section>
