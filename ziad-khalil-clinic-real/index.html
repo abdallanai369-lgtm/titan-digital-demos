@@ -362,6 +362,15 @@ footer{border-top:2px solid #A67C2E}
   .reveal{opacity:1;transform:none;transition:none}
   .wa-float::after{animation:none}
 }
+
+/* line icons (replaced emoji) */
+.hours-card .clock{display:inline-flex;align-items:center;justify-content:center;color:#A67C2E}
+.hours-card .clock svg{width:26px;height:26px}
+.service-card .icon svg{width:25px;height:25px}
+.cred-card .medal{color:#A67C2E}
+.cred-card .medal svg{width:22px;height:22px}
+.loc-card .pin{display:flex;align-items:center;justify-content:center;color:#A67C2E}
+.loc-card .pin svg{width:34px;height:34px}
 </style>
 </head>
 <body>
@@ -391,7 +400,7 @@ footer{border-top:2px solid #A67C2E}
       <h1>ابتسامة متناسقة تبدأ من هنا<br /><span class="accent">د. زياد خليل</span></h1>
       <p class="lead">تقويم الأسنان المعدني والشفاف (إنفزلاين)، وعلاج مشاكل نمو الفكين — بخبرة ١٤ سنة واعتماد دولي من Invisalign الأمريكية.</p>
       <div class="hours-card" role="note" aria-label="مواعيد العمل">
-        <span class="clock" aria-hidden="true">🕑</span>
+        <span class="clock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.2V12l3.4 2"/></svg></span>
         <div class="hours-text">
           <b>من ٢ ظهراً حتى ١٠ مساءً</b>
           <span>الرجاء الحجز قبل الحضور</span>
@@ -422,27 +431,27 @@ footer{border-top:2px solid #A67C2E}
     </div>
     <div class="services-grid">
       <div class="service-card">
-        <div class="icon" aria-hidden="true">🦷</div>
+        <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2c-1.9 0-3 1.1-4.4 1.1C5.9 4.3 4.2 5.7 4.2 8.1c0 2.5 1.1 4.1 1.7 6.3.5 1.9.8 5 2.3 5 1.6 0 1.2-3.5 3.8-3.5s2.2 3.5 3.8 3.5c1.5 0 1.8-3.1 2.3-5 .6-2.2 1.7-3.8 1.7-6.3 0-2.4-1.7-3.8-3.4-3.8-1.4 0-2.5-1.1-4.4-1.1z"/></svg></div>
         <h3>تقويم الأسنان المعدني</h3>
         <p>الحل التقليدي الأدق لتصحيح اصطفاف الأسنان وإطباق الفكين بكفاءة عالية.</p>
       </div>
       <div class="service-card">
-        <div class="icon" aria-hidden="true">✨</div>
+        <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3.4l1.7 4.9 4.9 1.7-4.9 1.7L11 16.6 9.3 11.7 4.4 10l4.9-1.7z"/><path d="M18.2 15.4l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg></div>
         <h3>قوالب التقويم الشفاف (الألاينرز)</h3>
         <p>تقويم شفاف شبه غير مرئي، مريح وقابل للإزالة — باعتماد Invisalign الأمريكية.</p>
       </div>
       <div class="service-card">
-        <div class="icon" aria-hidden="true">🔧</div>
+        <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></div>
         <h3>أجهزة التقويم المتحركة</h3>
         <p>أجهزة قابلة للإزالة لعلاج حالات محددة وتوجيه اصطفاف الأسنان بمرونة.</p>
       </div>
       <div class="service-card">
-        <div class="icon" aria-hidden="true">📈</div>
+        <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 17.5l5.8-5.8 3.9 3.9 7.3-7.3"/><path d="M15.2 8.3h5.3v5.3"/></svg></div>
         <h3>علاج مشاكل نمو الفكين</h3>
         <p>تدخل مبكر لتوجيه نمو الفكين وتصحيح مشاكل الإطباق لدى الأطفال والمراهقين.</p>
       </div>
       <div class="service-card">
-        <div class="icon" aria-hidden="true">🛡️</div>
+        <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2l7 2.9v5.6c0 4.4-2.9 7.4-7 9.1-4.1-1.7-7-4.7-7-9.1V6.1z"/><path d="M8.9 11.9l2.3 2.3 4.2-4.4"/></svg></div>
         <h3>المثبت الثابت والمتحرك</h3>
         <p>الحفاظ على نتيجة التقويم بعد إزالته، لثبات دائم لابتسامتك الجديدة.</p>
       </div>
@@ -490,19 +499,19 @@ footer{border-top:2px solid #A67C2E}
     </div>
     <div class="creds-grid">
       <div class="cred-card">
-        <div class="medal" aria-hidden="true">🎓</div>
+        <div class="medal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.6 9.4L12 5l9.4 4.4L12 13.8z"/><path d="M6.6 11.5v4.3c0 1.5 2.4 2.6 5.4 2.6s5.4-1.1 5.4-2.6v-4.3"/><path d="M21.4 9.4v5.2"/></svg></div>
         <p>بكالوريوس جراحة الفم والوجه والفكين</p>
       </div>
       <div class="cred-card">
-        <div class="medal" aria-hidden="true">📜</div>
+        <div class="medal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.2" y="3.4" width="15.6" height="11.4" rx="1.8"/><path d="M7.6 7.2h8.8M7.6 10.4h5.4"/><circle cx="16.4" cy="17.2" r="2.6"/><path d="M15.2 19.3l-.6 2.6 1.8-1.1 1.8 1.1-.6-2.6"/></svg></div>
         <p>ماجستير تقويم الأسنان</p>
       </div>
       <div class="cred-card">
-        <div class="medal" aria-hidden="true">💎</div>
+        <div class="medal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.2h10l3.4 5.2L12 20.2 3.6 9.4z"/><path d="M3.6 9.4h16.8"/><path d="M9.4 4.2L12 9.4l2.6-5.2"/></svg></div>
         <p>دبلومة طب الأسنان التجميلي</p>
       </div>
       <div class="cred-card">
-        <div class="medal" aria-hidden="true">🇺🇸</div>
+        <div class="medal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.6 21V3.4"/><path d="M5.6 4.6h12.2l-2 3.9 2 3.9H5.6"/></svg></div>
         <p>طبيب معتمد من Invisalign الأمريكية في التقويم الشفاف</p>
       </div>
     </div>
@@ -587,7 +596,7 @@ footer{border-top:2px solid #A67C2E}
     </div>
     <div class="loc-card">
       <div>
-        <div class="pin" aria-hidden="true">📍</div>
+        <div class="pin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.2s7-6.1 7-10.8a7 7 0 10-14 0c0 4.7 7 10.8 7 10.8z"/><circle cx="12" cy="10.2" r="2.6"/></svg></div>
         <p class="addr">عيادة B114 — مول أوزون الطبي</p>
         <p class="addr-sub">التجمع الخامس، القاهرة الجديدة — بجوار فاطمة الشربتلي</p>
       </div>
