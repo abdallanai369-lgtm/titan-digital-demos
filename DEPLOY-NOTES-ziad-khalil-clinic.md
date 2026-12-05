@@ -30,4 +30,14 @@ Other folders with similar names (`ziad-khalil-clinic/`, `dr-ziad-khalil-dental/
 - Images are WebP (site ~0.97 MB total, was 3.17 MB with JPEGs). `assets/logo.jpg` is kept only for og:image.
 - JSON-LD `Dentist` block per language: phone, geo, map link, opening hours, 5 services.
 - 5 Dec round: emoji icons replaced with SVG line icons, static map in the location card, transparent wordmark logos in header/hero/footer.
-- Open: `canonical`, `hreflang` and `og:image` point at https://drziadkhalil.com/ which is not connected yet. Either attach that domain to the Cloudflare Pages project or switch those tags to the live host.
+
+## Domain and absolute URLs
+`canonical`, `hreflang`, `og:url`, `og:image` and the JSON-LD `@id` / `url` / `image` all point at **https://ziadclinic.pages.dev** right now, because that is the host that actually serves the site.
+When the doctor points **drziadkhalil.com** at the Cloudflare Pages project `ziadclinic`, switch every one of them in both pages:
+```
+cd ziad-khalil-clinic-real
+sed -i 's|https://ziadclinic.pages.dev|https://drziadkhalil.com|g' index.html en/index.html
+grep -n 'canonical\|hreflang\|og:url\|og:image\|"url"\|"image"' index.html en/index.html
+```
+then redeploy. Nothing else needs to change; the `en/` paths carry over (`https://drziadkhalil.com/en/`).
+The GitHub Pages mirror will then have a canonical pointing at the custom domain, which is fine - it is a preview only.
