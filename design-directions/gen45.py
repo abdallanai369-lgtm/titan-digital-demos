@@ -21,6 +21,7 @@ HEAD = """<!doctype html>
 <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@700;800&family=Cairo:wght@400;600;700;800;900&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet" />
 <style>
 %(css)s
+@media(max-width:380px){.hours{grid-template-columns:1fr!important;gap:8px!important}.hours .cl,.hours>svg{display:none!important}.only{white-space:nowrap;justify-self:start}.hours b{white-space:nowrap!important}}
 </style>
 </head>
 <body>
@@ -86,7 +87,7 @@ def card4(i, c_):
     return '<div class="card"><span class="n">%s</span><div class="ic">%s</div><div><h3>%s</h3><p>%s</p></div></div>' % (NUM[i], c_['icon'], c_['title'], c_['desc'])
 B4 = """
 <section class="hero" id="top">
-  <header class="hdr"><a href="#top"><img src="%(L)slogo-light.webp" alt="د. زياد خليل — تقويم الأسنان" /></a><a class="lang" href="#">EN</a></header>
+  <header class="hdr"><a href="#top"><img src="%(L)slogo-light.webp" alt="د. زياد خليل — تقويم الأسنان" /></a><a class="lang" href="../ziad-khalil-clinic-real/en/" hreflang="en" lang="en">EN</a></header>
   <div class="in">
     <span class="tag">%(badge)s</span>
     <h1>%(line1)s<span class="accent">%(accent)s</span></h1>
@@ -150,7 +151,7 @@ details:not([open]) .pl::before{content:"+"}
 def row5(i, c_):
     return '<details%s><summary><span class="n">%s</span><h3>%s</h3><span class="pl"></span></summary><div class="body"><div class="ic">%s</div><p>%s</p></div></details>' % (' open' if i < 2 else '', NUM[i], c_['title'], c_['icon'], c_['desc'])
 B5 = """
-<header class="hdr"><a href="#top"><img src="%(L)slogo-ink.webp" alt="د. زياد خليل — تقويم الأسنان" /></a><a class="lang" href="#">EN</a></header>
+<header class="hdr"><a href="#top"><img src="%(L)slogo-ink.webp" alt="د. زياد خليل — تقويم الأسنان" /></a><a class="lang" href="../ziad-khalil-clinic-real/en/" hreflang="en" lang="en">EN</a></header>
 <section class="hero" id="top">
   <div class="panel">
     <span class="tag">%(badge)s</span>

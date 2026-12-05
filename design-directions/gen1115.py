@@ -22,6 +22,7 @@ body{margin:0;font-family:'Cairo',system-ui,sans-serif;line-height:1.7;-webkit-f
 img{display:block;max-width:100%%}a{color:inherit;text-decoration:none}svg{display:block}
 h1,h2,h3{font-family:'Almarai','Cairo',sans-serif}
 %(css)s
+@media(max-width:380px){.hours{grid-template-columns:1fr!important;gap:8px!important}.hours .cl,.hours>svg{display:none!important}.only{white-space:nowrap;justify-self:start}.hours b{white-space:nowrap!important}}
 </style></head><body>
 %(body)s
 </body></html>
@@ -67,7 +68,7 @@ h1 em{font-style:normal;color:var(--acc);display:block}
 .row h3{margin:2px 0 0;font-size:16px;font-weight:800;line-height:1.5}
 .row p{margin:4px 0 0;font-size:13px;color:var(--mut);line-height:1.8}
 """
-BODY['v11'] = """<header class="hdr"><a href="#top"><img src="%(A)slogo-ink.webp" alt="د. زياد خليل — تقويم الأسنان" /></a><a class="lang" href="#">EN</a></header>
+BODY['v11'] = """<header class="hdr"><a href="#top"><img src="%(A)slogo-ink.webp" alt="د. زياد خليل — تقويم الأسنان" /></a><a class="lang" href="../ziad-khalil-clinic-real/en/" hreflang="en" lang="en">EN</a></header>
 <section class="hero" id="top">
   <span class="tag">%(badge)s</span>
   <h1>%(line1)s<em>%(accent)s</em></h1>
@@ -121,12 +122,12 @@ h1 em{font-style:normal;color:var(--acc);display:block}
 .cell.wide h3{margin:0}
 .pad{height:46px}
 """
-BODY['v12'] = """<header class="hdr"><a href="#top"><img src="%(A)slogo-ink.webp" alt="د. زياد خليل — تقويم الأسنان" /></a><a class="lang" href="#">EN</a></header>
+BODY['v12'] = """<header class="hdr"><a href="#top"><img src="%(A)slogo-ink.webp" alt="د. زياد خليل — تقويم الأسنان" /></a><a class="lang" href="../ziad-khalil-clinic-real/en/" hreflang="en" lang="en">EN</a></header>
 <section class="hero" id="top">
   <span class="tag">%(badge)s</span>
   <h1>%(line1)s<em>%(accent)s</em></h1>
   <p class="lead">%(lead)s</p>
-  <div class="stats"><div><b>١٤</b><span>سنة خبرة</span></div><div><b>٢ — ١٠ م</b><span>%(hours_s)s</span></div><div><b>بالحجز</b><span>فقط</span></div></div>
+  <div class="stats"><div><b>١٤</b><span>سنة خبرة</span></div><div><b>٢ — ١٠</b><span>من ٢ ظهراً حتى ١٠ مساءً</span></div><div><b>بالحجز</b><span>المسبق فقط</span></div></div>
   <div class="ctas"><a class="cta primary" href="%(BOOK)s">%(WA)s%(book)s</a><a class="cta ghost" href="%(PHOTOS)s">%(photos_btn)s</a></div>
 </section>
 <section class="svc" id="services">
@@ -175,7 +176,7 @@ h1 em{font-style:normal;color:var(--rose);display:block}
 .card h3{margin:0;font-size:15.5px;font-weight:800;line-height:1.5}
 .card p{margin:3px 0 0;font-size:12.5px;color:var(--mut);line-height:1.75}
 """
-BODY['v13'] = """<div class="top"><header class="hdr"><a href="#top"><img src="%(A)slogo-light.webp" alt="د. زياد خليل — تقويم الأسنان" /></a><a class="lang" href="#">EN</a></header>
+BODY['v13'] = """<div class="top"><header class="hdr"><a href="#top"><img src="%(A)slogo-light.webp" alt="د. زياد خليل — تقويم الأسنان" /></a><a class="lang" href="../ziad-khalil-clinic-real/en/" hreflang="en" lang="en">EN</a></header>
 <section class="hero" id="top">
   <span class="tag">%(badge)s</span>
   <h1>%(line1)s<em>%(accent)s</em></h1>
@@ -227,7 +228,7 @@ h1 em{font-style:normal;display:block;color:var(--must)}
 .step p{margin:4px 0 0;font-size:12.5px;color:var(--mut);line-height:1.8}
 .step .n{font-size:11px;font-weight:800;color:var(--must)}
 """
-BODY['v14'] = """<header class="hdr"><a class="lang" href="#">EN</a><a href="#top"><img src="%(A)slogo-ink.webp" alt="د. زياد خليل — تقويم الأسنان" /></a></header>
+BODY['v14'] = """<header class="hdr"><a class="lang" href="../ziad-khalil-clinic-real/en/" hreflang="en" lang="en">EN</a><a href="#top"><img src="%(A)slogo-ink.webp" alt="د. زياد خليل — تقويم الأسنان" /></a></header>
 <section class="hero" id="top">
   <span class="tag">%(badge)s</span>
   <h1>%(line1)s<em>%(accent)s</em></h1>
@@ -281,7 +282,7 @@ h1 em{font-style:normal;color:var(--sky);display:block}
 """
 BODY['v15'] = """<section class="hero" id="top">
   <img src="%(A)sgallery/clinic-20.webp" alt="" />
-  <header class="hdr"><a href="#top"><img src="%(A)slogo-light.webp" alt="د. زياد خليل — تقويم الأسنان" /></a><a class="lang" href="#">EN</a></header>
+  <header class="hdr"><a href="#top"><img src="%(A)slogo-light.webp" alt="د. زياد خليل — تقويم الأسنان" /></a><a class="lang" href="../ziad-khalil-clinic-real/en/" hreflang="en" lang="en">EN</a></header>
   <div class="in">
     <span class="tag">%(badge)s</span>
     <h1>%(line1)s<em>%(accent)s</em></h1>

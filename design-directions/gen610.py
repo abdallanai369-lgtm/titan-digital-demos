@@ -52,9 +52,10 @@ HTML = """<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@700;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
 <style>
-%(css)s</style></head><body>
+%(css)s@media(max-width:380px){.hours{grid-template-columns:1fr!important;gap:8px!important}.hours .cl,.hours>svg{display:none!important}.only{white-space:nowrap;justify-self:start}.hours b{white-space:nowrap!important}}
+</style></head><body>
 <div class="top">
-<header class="hdr"><a href="#top"><img src="%(logo)s" alt="د. زياد خليل — تقويم الأسنان" /></a><a class="lang" href="#">EN</a></header>
+<header class="hdr"><a href="#top"><img src="%(logo)s" alt="د. زياد خليل — تقويم الأسنان" /></a><a class="lang" href="../ziad-khalil-clinic-real/en/" hreflang="en" lang="en">EN</a></header>
 <section class="hero" id="top">
   <div class="kick"><i></i>%(badge)s</div>
   <h1>%(line1)s<span class="accent">%(accent)s</span></h1>

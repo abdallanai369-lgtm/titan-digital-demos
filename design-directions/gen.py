@@ -19,6 +19,7 @@ HEAD = """<!doctype html>
 <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@700;800&family=Cairo:wght@400;600;700;800&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet" />
 <style>
 %(css)s
+@media(max-width:380px){.hours{grid-template-columns:1fr!important;gap:8px!important}.hours .cl,.hours>svg{display:none!important}.only{white-space:nowrap;justify-self:start}.hours b{white-space:nowrap!important}}
 </style>
 </head>
 <body>
@@ -76,7 +77,7 @@ h1 .accent{color:var(--gold)}
 B1 = """
 <header class="hdr">
   <a class="brand" href="#top"><img src="../ziad-khalil-clinic-real/assets/logo-ink.webp" alt="د. زياد خليل — تقويم الأسنان" /></a>
-  <a class="lang" href="#">EN</a>
+  <a class="lang" href="../ziad-khalil-clinic-real/en/" hreflang="en" lang="en">EN</a>
 </header>
 <section class="hero" id="top">
   <div class="mono"><span>ZK</span></div>
@@ -152,7 +153,7 @@ h1 .accent{color:var(--gold)}
 B2 = """
 <header class="hdr">
   <a class="brand" href="#top"><span class="mark">ZK</span><img src="../ziad-khalil-clinic-real/assets/logo-ink.webp" alt="د. زياد خليل — تقويم الأسنان" /></a>
-  <a class="lang" href="#">EN</a>
+  <a class="lang" href="../ziad-khalil-clinic-real/en/" hreflang="en" lang="en">EN</a>
 </header>
 <section class="hero" id="top">
   <div class="kick"><i></i>%(badge)s</div>
@@ -222,7 +223,7 @@ h1 .accent{display:block;color:var(--gold);margin-top:6px}
 B3 = """
 <header class="hdr">
   <a class="brand" href="#top"><img src="../ziad-khalil-clinic-real/assets/logo-light.webp" alt="د. زياد خليل — تقويم الأسنان" /></a>
-  <a class="lang" href="#">EN</a>
+  <a class="lang" href="../ziad-khalil-clinic-real/en/" hreflang="en" lang="en">EN</a>
 </header>
 <section class="hero" id="top">
   <span class="badge">%(badge)s</span>
