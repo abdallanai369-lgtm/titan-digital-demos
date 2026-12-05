@@ -20,8 +20,14 @@ Other folders with similar names (`ziad-khalil-clinic/`, `dr-ziad-khalil-dental/
 - Address: Clinic B114, Ozone Medical Mall, Fifth Settlement, next to Fatma El-Sherbiny. Map: https://maps.app.goo.gl/Jj5XVTu7NhiWuNq29?g_st=ic
 - Theme is black-on-beige by the doctor's explicit request. Do not restyle it.
 
+## Design details (do not regress)
+- No emoji as icons anywhere. Every icon is an inline SVG line icon: `stroke-width 1.6`, `stroke="currentColor"`, gold `#A67C2E` accents. Icons in use: clock, tooth, sparkle, sliders, trending-up, shield-check, graduation cap, certificate, gem, flag (replaces the US flag emoji), WhatsApp.
+- Logos are transparent WebP wordmarks cut from the original script: `assets/logo-ink.webp` (ink `#16120B`, on cream) for the hero card, `assets/logo-light.webp` (`#F5EDDB`, on the dark bar) for the header and footer. `assets/logo.webp` (the old black photo banner) is gone; `assets/logo.jpg` stays only for og:image / JSON-LD.
+- Location card holds a static map, `assets/location-map.webp` (1200x760, OpenStreetMap tiles z16 around 30.0014246,31.4532730, beige wash, gold pin, attribution baked in), wrapped in a link to the clinic's Google Maps pin. EN page references it as `../assets/location-map.webp` - watch the relative path on any new subfolder.
+
 ## Current state (Dec 5, 2026)
 - Both languages complete and matching: 8 sections, 15 gallery photos, 2 before/after pairs, 4 WhatsApp buttons each.
 - Images are WebP (site ~0.97 MB total, was 3.17 MB with JPEGs). `assets/logo.jpg` is kept only for og:image.
 - JSON-LD `Dentist` block per language: phone, geo, map link, opening hours, 5 services.
+- 5 Dec round: emoji icons replaced with SVG line icons, static map in the location card, transparent wordmark logos in header/hero/footer.
 - Open: `canonical`, `hreflang` and `og:image` point at https://drziadkhalil.com/ which is not connected yet. Either attach that domain to the Cloudflare Pages project or switch those tags to the live host.
