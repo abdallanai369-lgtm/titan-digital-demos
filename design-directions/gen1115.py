@@ -181,7 +181,7 @@ BODY['v13'] = """<div class="top"><header class="hdr"><a href="#top"><img src="%
   <span class="tag">%(badge)s</span>
   <h1>%(line1)s<em>%(accent)s</em></h1>
   <p class="lead">%(lead)s</p>
-  <div class="dial"><div><b>٢ — ١٠</b><small>مساءً</small></div></div>
+  <div class="dial"><div><b>٢ — ١٠</b><small>ظهراً — مساءً</small></div></div>
   <div class="sub">%(only)s · %(hours_s)s</div>
   <div class="ctas"><a class="cta primary" href="%(BOOK)s">%(WA)s%(book)s</a><a class="cta ghost" href="%(PHOTOS)s">%(photos_btn)s</a></div>
 </section></div>
