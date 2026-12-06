@@ -391,6 +391,57 @@ footer{border-top:2px solid #A67C2E}
   .loc-info{padding:.9rem .3rem .3rem}
   .loc-info .btn{align-self:center}
 }
+
+/* ===== Gold-on-navy theme: the design the doctor chose (6 Dec 2026) ===== */
+:root{--navy:#0B2038;--navy-2:#122A47;--teal:#0B2038;--teal-dark:#9A7424;--gold:#C9A45C;--ink:#0B2038;--muted:#6B6455;--bg:#F7F3EA;--card:#FFFFFF;--line:#E7DFCE;--wa:#0B2038;--radius:16px}
+body{background:var(--bg);color:var(--ink)}
+header{background:rgba(11,32,56,.94)}
+nav.main-nav a{color:#E4DAC2}
+nav.main-nav a:hover{color:#D1AE62}
+nav.main-nav a::after{background:#D1AE62}
+::selection{background:#0B2038;color:#F7F3EA}
+a:focus-visible,button:focus-visible{outline-color:#9A7424}
+html{scrollbar-color:#C9B98F var(--bg)}
+::-webkit-scrollbar-thumb{background:#C9B98F;border-color:var(--bg)}
+
+.hero{position:relative;background:var(--navy);color:#fff;padding:0;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:url(assets/gallery/clinic-20.webp) center/cover no-repeat;z-index:0}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,32,56,.70),rgba(11,32,56,.84));z-index:1}
+.hero .container{position:relative;z-index:2}
+.hero-inner{display:block;padding:3rem 0 3.2rem;text-align:center}
+.hero-badge{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#F2E7CF}
+.hero h1{color:#fff}
+.hero h1 .accent{color:#D1AE62}
+.hero p.lead{color:rgba(255,255,255,.84);margin-inline:auto}
+.hours-card{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.24);color:#fff;justify-content:center}
+.hours-card .hours-text b{color:#fff}
+.hours-card .hours-text span{color:rgba(255,255,255,.72)}
+.hours-card .clock{color:#D1AE62}
+.only-booking{background:#D1AE62;color:#0B2038}
+.hero-ctas{justify-content:center}
+.btn-wa{background:#fff;color:#0B2038;box-shadow:0 8px 22px rgba(4,12,24,.28)}
+.btn-wa:hover{background:#F7F3EA}
+.btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.45)}
+.btn-ghost:hover{border-color:#D1AE62;color:#fff}
+.hero-logo-wrap{display:none}
+
+.sec-head .kicker{background:transparent;border:0;padding:0;color:#9A7424;font-size:.9rem}
+.sec-head h2{color:var(--ink)}
+.services-grid{grid-template-columns:1fr;gap:.85rem;max-width:720px;margin-inline:auto}
+.service-card{position:relative;display:grid;grid-template-columns:auto 1fr;grid-template-areas:"i t" "i p";gap:.15rem 1rem;align-items:center;background:#fff;border:1px solid rgba(11,32,56,.09);border-radius:16px;padding-block:1rem;padding-inline:1rem 2.6rem;text-align:start}
+.service-card:hover{transform:none;box-shadow:0 12px 28px rgba(11,32,56,.1)}
+.service-card .icon{grid-area:i;width:56px;height:56px;border-radius:14px;background:var(--navy);color:#D1AE62;margin:0;display:grid;place-items:center}
+.service-card .icon svg{width:26px;height:26px}
+.service-card h3{grid-area:t;font-size:1rem;margin:0;color:var(--ink)}
+.service-card p{grid-area:p;margin:0;color:var(--muted);font-size:.86rem;line-height:1.7}
+.service-card::after{content:"";position:absolute;inset-inline-end:1.05rem;top:50%;width:8px;height:8px;border-left:2px solid #9A7424;border-bottom:2px solid #9A7424;transform:translateY(-50%) rotate(45deg)}
+
+.creds{background:#F2EBDB}
+.final-cta{background:linear-gradient(135deg,#0B2038,#122A47)}
+.btn-teal{background:var(--navy);color:#F7F3EA}
+.btn-teal:hover{background:#122A47}
+footer{background:#0B2038;color:#A9B4C4}
+.exp-banner{background:linear-gradient(135deg,#0B2038,#122A47)}
 </style>
 </head>
 <body>
