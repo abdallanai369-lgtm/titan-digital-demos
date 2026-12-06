@@ -18,7 +18,7 @@ Other folders with similar names (`ziad-khalil-clinic/`, `dr-ziad-khalil-dental/
 - Gallery uses clinic photos 8-22 only. Photos 1-7 show another clinic's sign and must not come back.
 - Hours: 2 PM - 10 PM, appointment only.
 - Address: Clinic B114, Ozone Medical Mall, Fifth Settlement, next to Fatma El-Sherbiny. Map: https://maps.app.goo.gl/Jj5XVTu7NhiWuNq29?g_st=ic
-- Theme is black-on-beige by the doctor's explicit request. Do not restyle it.
+- Theme is navy + gold + cream (the design the doctor chose on Dec 6, 2026: photo hero under a navy wash, gold accents, cream sections, white cards with navy icon tiles). It replaced the earlier ink-on-cream theme at his request; a screenshot of the design he approved is what the site now matches. Do not restyle it again without his word.
 
 ## Design details (do not regress)
 - No emoji as icons anywhere. Every icon is an inline SVG line icon: `stroke-width 1.6`, `stroke="currentColor"`, gold `#A67C2E` accents. Icons in use: clock, tooth, sparkle, sliders, trending-up, shield-check, graduation cap, certificate, gem, flag (replaces the US flag emoji), WhatsApp.
