@@ -29,12 +29,12 @@ footer{padding:24px;text-align:center;color:var(--m);font-size:12px}
 @media(max-width:600px){main{padding:14px}.stats{margin:0}}
 </style></head><body>
 <header><h1>TITAN Hub <small id="ver"></small></h1><span class="badge" id="mode">…</span>
-<div class="stats"><div class="stat"><b id="sTotal">0</b>أتمتة</div><div class="stat"><b id="sAct">0</b>مفعّلة</div><div class="stat"><b id="sRuns">0</b>تشغيلات</div></div></header>
+<div class="stats"><div class="stat"><b id="sTotal">0</b>أتمتة</div><div class="stat"><b id="sAct">0</b>جاهزة</div><div class="stat"><b id="sRuns">0</b>رسائل مجهّزة</div></div></header>
 <main>
 <div class="note"><b>إيه الحقيقي وإيه الديمو؟</b> الحقيقي: اللوحة، التفعيل، تعبئة الرسائل من بياناتك، رابط واتساب (wa.me) جاهز بالرسالة، التشغيل على دفعات، تصدير السجل. الديمو: الرسائل من قوالب ثابتة (مش ذكاء اصطناعي)، ومفيش إرسال تلقائي ولا ربط بواتساب Business، انت اللي بتدوس «إرسال» بنفسك.</div>
 <div class="bar"><input id="biz" placeholder="اسم نشاطك (يتعبى تلقائي)" maxlength="80"><input id="owner" placeholder="اسمك" maxlength="80"><button onclick="saveProfile()">حفظ</button>
 <input id="q" type="search" placeholder="ابحث في الأتمتات…" oninput="render()" style="min-width:180px">
-<button class="g" onclick="setAll(true)">تفعيل الكل</button><button class="g" onclick="setAll(false)">إيقاف الكل</button></div>
+<button class="g" onclick="setAll(true)">تجهيز الكل</button><button class="g" onclick="setAll(false)">إيقاف الكل</button></div>
 <div class="tabs" id="tabs"></div><div class="grid" id="grid"></div>
 <h2>آخر الرسائل المجهّزة</h2><div id="hist"></div>
 <div class="bar"><button class="g" id="histAll" hidden onclick="histOpen=!histOpen;hist()"></button><button class="g" onclick="exportCsv()">تصدير السجل CSV</button><button class="g" onclick="clearH()">مسح السجل</button></div>
@@ -65,8 +65,8 @@ $('sTotal').textContent=D.stats.total;$('sAct').textContent=D.stats.active;$('sR
 function render(){const q=$('q').value.trim();
 $('tabs').innerHTML=[['all','الكل'],...Object.entries(D.sectors)].map(([k,v])=>`<button class="${k==sec?'on':''}" onclick="sec='${k}';render()">${esc(v)}</button>`).join('');
 const list=D.automations.filter(a=>(sec=='all'||a.sector==sec)&&(!q||a.title.includes(q)));
-$('grid').innerHTML=list.map(a=>`<div class="card ${a.active?'act':''}"><div class="row"><h3>${esc(a.title)}</h3><button class="sw ${a.active?'on':''}" aria-label="${a.active?'إيقاف':'تفعيل'} ${esc(a.title)}" onclick="tog('${a.id}',${!a.active})"></button></div><div class="pill">${esc(D.sectors[a.sector])} · ${a.active?'مفعّلة':'متوقفة'} · ديمو</div><div><button ${a.active?'':'disabled'} onclick="openRun('${a.id}')">جرّب</button></div></div>`).join('')||'<div class="empty">مفيش نتائج</div>'}
-let histOpen=false;async function hist(){const h=(await call('/api/history')).j;$('hist').innerHTML=h.slice(0,histOpen?50:5).map(x=>`<div class="h"><b>${esc(x.title)}</b> <span class="pill">${esc(x.ts)}</span><div style="white-space:pre-wrap;margin-top:6px">${esc(x.text)}</div></div>`).join('')||'<div class="empty">لسه مفيش تشغيلات. فعّل أتمتة وجرّبها.</div>';const hb=$('histAll');hb.hidden=h.length<=5;hb.textContent=histOpen?'عرض أقل':'عرض كل السجل ('+h.length+')'}
+$('grid').innerHTML=list.map(a=>`<div class="card ${a.active?'act':''}"><div class="row"><h3>${esc(a.title)}</h3><button class="sw ${a.active?'on':''}" aria-label="${a.active?'إيقاف':'تجهيز'} ${esc(a.title)}" onclick="tog('${a.id}',${!a.active})"></button></div><div class="pill">${esc(D.sectors[a.sector])} · ${a.active?'جاهزة للتجربة':'متوقفة'} · ديمو</div><div><button ${a.active?'':'disabled'} onclick="openRun('${a.id}')">جرّب</button></div></div>`).join('')||'<div class="empty">مفيش نتائج</div>'}
+let histOpen=false;async function hist(){const h=(await call('/api/history')).j;$('hist').innerHTML=h.slice(0,histOpen?50:5).map(x=>`<div class="h"><b>${esc(x.title)}</b> <span class="pill">${esc(x.ts)}</span><div style="white-space:pre-wrap;margin-top:6px">${esc(x.text)}</div></div>`).join('')||'<div class="empty">لسه مفيش تشغيلات. جهّز أتمتة وجرّبها.</div>';const hb=$('histAll');hb.hidden=h.length<=5;hb.textContent=histOpen?'عرض أقل':'عرض كل السجل ('+h.length+')'}
 async function tog(id,on){await call(`/api/automations/${id}/toggle`,{on});load()}
 async function setAll(on){await call('/api/activate-all',{on});load()}
 async function saveProfile(){await call('/api/profile',{business:$('biz').value,owner:$('owner').value});toast('اتحفظ');load()}

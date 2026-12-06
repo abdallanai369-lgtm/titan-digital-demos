@@ -226,11 +226,12 @@ var C=window.BIZ;
 var $=function(s){return document.querySelector(s)};
 var all=function(s,f){document.querySelectorAll(s).forEach(f)};
 var MARK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.4 2.6a5 5 0 016.9 6.9l-8.8 8.8a5 5 0 01-6.9-6.9z"/></svg>';
+var NM=C.name.indexOf("[")<0?C.name+"، ":"";
 var MSG={
- order:"أهلًا "+C.name+"، عايز أطلب من الصيدلية.",
- rx:"أهلًا "+C.name+"، عندي روشتة عايز أبعت صورتها.",
- drug:"أهلًا "+C.name+"، محتاج دوا معين.",
- ask:"أهلًا "+C.name+"، عندي استفسار سريع عن دوا."
+ order:"أهلًا "+NM+"عايز أطلب من الصيدلية.",
+ rx:"أهلًا "+NM+"عندي روشتة عايز أبعت صورتها.",
+ drug:"أهلًا "+NM+"محتاج دوا معين.",
+ ask:"أهلًا "+NM+"عندي استفسار سريع عن دوا."
 };
 function wa(t){return "https://wa.me/"+C.whatsapp+"?text="+encodeURIComponent(t)}
 all("[data-name]",function(e){e.textContent=C.name});
