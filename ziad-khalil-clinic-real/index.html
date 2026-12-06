@@ -448,9 +448,9 @@ footer{background:#0B2038;color:#A9B4C4}
 .cases-sub h3{font-size:1.02rem;font-weight:800;color:var(--ink);margin-bottom:.35rem}
 .cases-sub p{color:var(--muted);font-size:.86rem;margin-bottom:1.2rem}
 .case-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:.6rem}
-.case-item{margin:0;position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#E7DCC4}
+.case-item{margin:0;position:relative;display:flex;flex-direction:column;align-items:center;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#F1EADA}
 .case-item img{width:100%;aspect-ratio:4/3;object-fit:contain;display:block;background:#F1EADA}
-.case-item figcaption{position:absolute;bottom:.4rem;inset-inline-start:.4rem;background:rgba(11,32,56,.85);color:#F7F3EA;font-size:.68rem;font-weight:700;padding:.16rem .5rem;border-radius:999px}
+.case-item figcaption{position:static;margin:.35rem auto .5rem;background:var(--navy);color:#F7F3EA;font-size:.68rem;font-weight:700;padding:.16rem .6rem;border-radius:999px}
 .photo-guide{display:grid;gap:.9rem}
 .step-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(126px,1fr));gap:.6rem}
 .step{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:14px;overflow:hidden}
@@ -685,15 +685,46 @@ footer{background:#0B2038;color:#A9B4C4}
   </div>
 </section>
 
-<!-- ============ CLINICAL PHOTOGRAPHS ============ -->
-<section id="clinical-photos">
+<!-- ============ BEFORE & AFTER ============ -->
+<section id="before-after">
   <div class="container">
     <div class="sec-head">
-      <span class="kicker">من العيادة</span>
-      <h2>صور إكلينيكية من حالات العيادة</h2>
-      <p>صور فموية من ملفات عيادة د. زياد خليل — بدون أسماء أو تفاصيل حالات.</p>
+      <span class="kicker">قبل وبعد</span>
+      <h2>نتائج حقيقية من العيادة</h2>
+      <p>حالات علاج حقيقية تمت في العيادة — الصور من ملفات عيادة د. زياد خليل.</p>
     </div>
-    <div class="case-grid">
+    <div class="ba-cases">
+      <div class="ba-case">
+        <div class="ba-grid">
+          <figure class="ba-item">
+            <img src="assets/before-after/case1-front-before.webp" alt="حالة تقويم أسنان قبل العلاج — صورة أمامية" loading="lazy" />
+            <figcaption><span class="ba-label">قبل</span></figcaption>
+          </figure>
+          <figure class="ba-item">
+            <img src="assets/before-after/case1-front-after.webp" alt="حالة تقويم أسنان بعد العلاج — صورة أمامية" loading="lazy" />
+            <figcaption><span class="ba-label">بعد</span></figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="ba-case">
+        <div class="ba-grid">
+          <figure class="ba-item">
+            <img src="assets/before-after/case3-front-before.webp" alt="حالة تقويم أسنان قبل العلاج — صورة أمامية" loading="lazy" />
+            <figcaption><span class="ba-label">قبل</span></figcaption>
+          </figure>
+          <figure class="ba-item">
+            <img src="assets/before-after/case3-front-after.webp" alt="حالة تقويم أسنان بعد العلاج — صورة أمامية" loading="lazy" />
+            <figcaption><span class="ba-label">بعد</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </div>
+
+    <div class="cases-sub">
+      <h3>صور إكلينيكية من حالات العيادة</h3>
+      <p>صور فموية من ملفات العيادة — بدون أسماء أو تفاصيل حالات.</p>
+      <div class="case-grid">
         <figure class="case-item">
           <img src="assets/cases/case-01-upper.webp" alt="صورة إكلينيكية من العيادة — الفك العلوي" loading="lazy" decoding="async" />
           <figcaption>الفك العلوي</figcaption>
@@ -759,8 +790,8 @@ footer{background:#0B2038;color:#A9B4C4}
           <figcaption>صورة أمامية</figcaption>
         </figure>
       </div>
-  </div>
-</section>
+    </div>
+  </section>
 
 <!-- ============ LOCATION ============ -->
 <section id="location">
