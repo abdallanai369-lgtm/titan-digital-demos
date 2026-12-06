@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Otherwise — Specialty Coffee, Shuwaikh (proposal)</title>
+<meta name="description" content="Proposal demo site for Otherwise, a specialty coffee bar in Shuwaikh Industrial, Kuwait.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f0f10;--fg:#f4f2ee;--mut:#a9a49c;--card:#17171a;--line:#26262b;--accent:#c9a227;--accent-fg:#12100b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--font,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif);line-height:1.65;padding-bottom:76px}
+a{color:inherit}
+.demo{background:var(--accent);color:var(--accent-fg);text-align:center;font-size:13px;font-weight:700;padding:7px 12px;letter-spacing:.2px}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{font-weight:800;font-size:20px;letter-spacing:.5px}
+.brand small{display:block;font-size:11px;font-weight:600;color:var(--mut);letter-spacing:1.5px;text-transform:uppercase}
+nav{display:none;gap:18px;font-size:14px}
+nav a{text-decoration:none;color:var(--mut)}
+nav a:hover{color:var(--fg)}
+.cta{display:inline-flex;align-items:center;gap:8px;background:#25d366;color:#08210f;border-radius:999px;padding:9px 16px;font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap}
+.hero{padding:64px 18px 54px;max-width:1060px;margin:auto;position:relative}
+.hero .kicker{color:var(--accent);font-weight:700;font-size:13px;letter-spacing:2px;text-transform:uppercase}
+.hero h1{font-size:clamp(34px,7vw,62px);line-height:1.15;margin:10px 0 14px;font-weight:800;letter-spacing:-.5px}
+.hero p{color:var(--mut);max-width:52ch;font-size:17px}
+.hero .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-block;border-radius:999px;padding:12px 22px;font-weight:800;font-size:15px;text-decoration:none;border:1px solid var(--line)}
+.btn.primary{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.btn.ghost{color:var(--fg)}
+section{max-width:1060px;margin:auto;padding:44px 18px}
+h2{font-size:clamp(24px,4vw,32px);margin-bottom:6px;font-weight:800}
+.lead{color:var(--mut);margin-bottom:24px;font-size:15px}
+.menu{display:grid;gap:26px}
+.mcat h3{font-size:15px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.item{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--line)}
+.item .n{font-weight:700}
+.item .d{color:var(--mut);font-size:13.5px}
+.item .p{font-weight:800;white-space:nowrap;color:var(--fg)}
+.note{color:var(--mut);font-size:12.5px;margin-top:18px;border:1px dashed var(--line);border-radius:12px;padding:10px 12px}
+.cards{display:grid;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card h4{font-size:14px;color:var(--mut);font-weight:600;margin-bottom:4px}
+.card b{font-size:17px}
+table.h{width:100%;border-collapse:collapse;margin-top:6px}
+table.h td{padding:7px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+table.h td:last-child{text-align:end;color:var(--mut)}
+footer{border-top:1px solid var(--line);padding:26px 18px;color:var(--mut);font-size:13px;text-align:center}
+footer a{color:var(--accent)}
+.bar{position:fixed;bottom:0;inset-inline:0;z-index:30;display:flex;align-items:center;justify-content:center;gap:10px;background:#25d366;color:#08210f;font-weight:800;padding:13px 16px;text-decoration:none}
+@media(min-width:820px){nav{display:flex}.menu{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr 1fr}.bar{display:none}body{padding-bottom:0}}
+
+:root{--accent:#d8b26a;--accent-fg:#171208;--bg:#0d0c0b;--card:#171513;--line:#2a2723;--font:'Outfit',system-ui,sans-serif}
+.hero{background:radial-gradient(120% 90% at 80% 0%,#241f18 0%,transparent 60%)}
+</style>
+</head>
+<body>
+<div class="demo">Proposal mock-up by TITAN Digital — not the official site of Otherwise</div>
+<header>
+  <div class="brand">Otherwise<small>Specialty coffee · Shuwaikh</small></div>
+  <nav>
+    <a href="#menu">Menu</a>
+    <a href="#hours">Hours</a>
+    <a href="#find">Find us</a>
+  </nav>
+  <a class="cta" href="https://wa.me/96567697194" target="_blank" rel="noopener">Order on WhatsApp</a>
+</header>
+
+<div class="hero">
+  <div class="kicker">Shuwaikh Industrial · Kuwait</div>
+  <h1>Coffee, bakes,<br>and a quiet room.</h1>
+  <p>A specialty coffee bar in the industrial side of Shuwaikh. Single-origin filter, espresso, and a bakery counter that changes weekly.</p>
+  <div class="btns">
+    <a class="btn primary" href="https://wa.me/96567697194" target="_blank" rel="noopener">Order on WhatsApp</a>
+    <a class="btn ghost" href="#menu">Menu</a>
+  </div>
+</div>
+
+<section id="menu">
+  <h2>The menu</h2>
+  <p class="lead">Espresso, filter, and the bakery counter.</p>
+  <div class="menu"><div class="mcat"><h3>Espresso bar</h3><div class="item"><div><div class="n">Espresso</div><div class="d">Ethiopia, washed</div></div><div class="p">1.250 KD</div></div><div class="item"><div><div class="n">Flat white</div><div class="d">House blend</div></div><div class="p">1.500 KD</div></div><div class="item"><div><div class="n">Cortado</div><div class="d">—</div></div><div class="p">1.350 KD</div></div></div><div class="mcat"><h3>Filter</h3><div class="item"><div><div class="n">V60</div><div class="d">Single origin, rotating</div></div><div class="p">1.750 KD</div></div><div class="item"><div><div class="n">Batch brew</div><div class="d">—</div></div><div class="p">1.250 KD</div></div><div class="item"><div><div class="n">Cold brew</div><div class="d">18h steep</div></div><div class="p">1.600 KD</div></div></div><div class="mcat"><h3>Bakery</h3><div class="item"><div><div class="n">Butter croissant</div><div class="d">Laminated in-house</div></div><div class="p">1.100 KD</div></div><div class="item"><div><div class="n">Basque cheesecake</div><div class="d">—</div></div><div class="p">1.750 KD</div></div><div class="item"><div><div class="n">Zaatar toast</div><div class="d">—</div></div><div class="p">1.500 KD</div></div></div></div>
+  <p class="note">Sample menu for the proposal — items and prices are placeholders and would be set by the owner.</p>
+</section>
+
+<section id="hours">
+  <h2>Hours</h2>
+  <div class="cards">
+    <div class="card"><h4>Opening times</h4><table class="h"><tr><td>Saturday – Thursday</td><td>7:00 – 23:00</td></tr><tr><td>Friday</td><td>14:00 – 23:00</td></tr></table></div>
+    <div class="card"><h4>Address</h4><b>Shuwaikh Industrial, Kuwait City</b><p style="margin-top:10px"><a href="https://www.google.com/maps/search/?api=1&query=otherwise+Cafe&query_place_id=ChIJPdTSpkybzz8RdMH4OrmjXQM" target="_blank" rel="noopener">Open in Maps →</a></p></div>
+  </div>
+</section>
+
+<section id="find">
+  <h2>Order and find us</h2>
+  <p class="lead">Order on WhatsApp, or drop by.</p>
+  <div class="cards">
+    <div class="card"><h4>WhatsApp / phone</h4><b>+965 6769 7194</b><p style="margin-top:10px"><a href="https://wa.me/96567697194" target="_blank" rel="noopener">Message on WhatsApp →</a></p></div>
+    <div class="card"><h4>Instagram</h4><b>@otherwisekw</b></div>
+  </div>
+</section>
+
+<footer>
+  <p>Proposal mock-up built by TITAN Digital for Otherwise. Sample menu and hours are placeholders; nothing here is the official site.</p>
+  <p style="margin-top:8px"><a href="https://wa.me/201055365106" target="_blank" rel="noopener">Want a site like this? Message TITAN Digital</a></p>
+</footer>
+<a class="bar" href="https://wa.me/96567697194" target="_blank" rel="noopener">Order on WhatsApp</a>
+</body>
+</html>

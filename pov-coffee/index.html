@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>POV — 24/7 specialty coffee, Ardiya (proposal)</title>
+<meta name="description" content="Proposal demo site for POV, a 24/7 specialty coffee spot in Ardiya, Kuwait.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f0f10;--fg:#f4f2ee;--mut:#a9a49c;--card:#17171a;--line:#26262b;--accent:#c9a227;--accent-fg:#12100b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--font,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif);line-height:1.65;padding-bottom:76px}
+a{color:inherit}
+.demo{background:var(--accent);color:var(--accent-fg);text-align:center;font-size:13px;font-weight:700;padding:7px 12px;letter-spacing:.2px}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{font-weight:800;font-size:20px;letter-spacing:.5px}
+.brand small{display:block;font-size:11px;font-weight:600;color:var(--mut);letter-spacing:1.5px;text-transform:uppercase}
+nav{display:none;gap:18px;font-size:14px}
+nav a{text-decoration:none;color:var(--mut)}
+nav a:hover{color:var(--fg)}
+.cta{display:inline-flex;align-items:center;gap:8px;background:#25d366;color:#08210f;border-radius:999px;padding:9px 16px;font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap}
+.hero{padding:64px 18px 54px;max-width:1060px;margin:auto;position:relative}
+.hero .kicker{color:var(--accent);font-weight:700;font-size:13px;letter-spacing:2px;text-transform:uppercase}
+.hero h1{font-size:clamp(34px,7vw,62px);line-height:1.15;margin:10px 0 14px;font-weight:800;letter-spacing:-.5px}
+.hero p{color:var(--mut);max-width:52ch;font-size:17px}
+.hero .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-block;border-radius:999px;padding:12px 22px;font-weight:800;font-size:15px;text-decoration:none;border:1px solid var(--line)}
+.btn.primary{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.btn.ghost{color:var(--fg)}
+section{max-width:1060px;margin:auto;padding:44px 18px}
+h2{font-size:clamp(24px,4vw,32px);margin-bottom:6px;font-weight:800}
+.lead{color:var(--mut);margin-bottom:24px;font-size:15px}
+.menu{display:grid;gap:26px}
+.mcat h3{font-size:15px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.item{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--line)}
+.item .n{font-weight:700}
+.item .d{color:var(--mut);font-size:13.5px}
+.item .p{font-weight:800;white-space:nowrap;color:var(--fg)}
+.note{color:var(--mut);font-size:12.5px;margin-top:18px;border:1px dashed var(--line);border-radius:12px;padding:10px 12px}
+.cards{display:grid;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card h4{font-size:14px;color:var(--mut);font-weight:600;margin-bottom:4px}
+.card b{font-size:17px}
+table.h{width:100%;border-collapse:collapse;margin-top:6px}
+table.h td{padding:7px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+table.h td:last-child{text-align:end;color:var(--mut)}
+footer{border-top:1px solid var(--line);padding:26px 18px;color:var(--mut);font-size:13px;text-align:center}
+footer a{color:var(--accent)}
+.bar{position:fixed;bottom:0;inset-inline:0;z-index:30;display:flex;align-items:center;justify-content:center;gap:10px;background:#25d366;color:#08210f;font-weight:800;padding:13px 16px;text-decoration:none}
+@media(min-width:820px){nav{display:flex}.menu{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr 1fr}.bar{display:none}body{padding-bottom:0}}
+
+:root{--accent:#8ef0c0;--accent-fg:#062017;--bg:#08100d;--card:#0f1a16;--line:#1d2e27;--font:'Outfit',system-ui,sans-serif}
+.hero{background:radial-gradient(90% 80% at 10% 0%,#0f2b22 0%,transparent 65%)}.demo{color:#062017}
+</style>
+</head>
+<body>
+<div class="demo">Proposal mock-up by TITAN Digital — not the official site of POV</div>
+<header>
+  <div class="brand">POV<small>Coffee · 24/7 · Ardiya</small></div>
+  <nav>
+    <a href="#menu">Menu</a>
+    <a href="#hours">Hours</a>
+    <a href="#find">Find us</a>
+  </nav>
+  <a class="cta" href="https://wa.me/96598775618" target="_blank" rel="noopener">Order on WhatsApp</a>
+</header>
+
+<div class="hero">
+  <div class="kicker">Ardiya · Open 24 hours</div>
+  <h1>Coffee at 3am,<br>because you can.</h1>
+  <p>A specialty coffee bar that never closes. Grab a seat, a cup, and a corner to work in.</p>
+  <div class="btns">
+    <a class="btn primary" href="https://wa.me/96598775618" target="_blank" rel="noopener">Order on WhatsApp</a>
+    <a class="btn ghost" href="#menu">Menu</a>
+  </div>
+</div>
+
+<section id="menu">
+  <h2>The menu</h2>
+  <p class="lead">Everything all night.</p>
+  <div class="menu"><div class="mcat"><h3>Coffee</h3><div class="item"><div><div class="n">Americano</div><div class="d">—</div></div><div class="p">1.000 KD</div></div><div class="item"><div><div class="n">Cortado</div><div class="d">—</div></div><div class="p">1.250 KD</div></div><div class="item"><div><div class="n">Pistachio latte</div><div class="d">House pistachio cream</div></div><div class="p">1.750 KD</div></div></div><div class="mcat"><h3>Cold</h3><div class="item"><div><div class="n">Cold brew</div><div class="d">20h steep</div></div><div class="p">1.500 KD</div></div><div class="item"><div><div class="n">Iced Spanish latte</div><div class="d">—</div></div><div class="p">1.750 KD</div></div><div class="item"><div><div class="n">Sparkling espresso</div><div class="d">—</div></div><div class="p">1.400 KD</div></div></div><div class="mcat"><h3>Bites</h3><div class="item"><div><div class="n">Butter croissant</div><div class="d">—</div></div><div class="p">0.900 KD</div></div><div class="item"><div><div class="n">Chocolate cookie</div><div class="d">—</div></div><div class="p">0.750 KD</div></div><div class="item"><div><div class="n">Turkey cheese toast</div><div class="d">—</div></div><div class="p">1.900 KD</div></div></div></div>
+  <p class="note">Sample menu for the proposal — items and prices are placeholders and would be set by the owner.</p>
+</section>
+
+<section id="hours">
+  <h2>Hours</h2>
+  <div class="cards">
+    <div class="card"><h4>Opening times</h4><table class="h"><tr><td>Every day</td><td>24 hours</td></tr></table></div>
+    <div class="card"><h4>Address</h4><b>Ardiya, Kuwait</b><p style="margin-top:10px"><a href="https://www.google.com/maps/search/?api=1&query=POV&query_place_id=ChIJp9IBpIObzz8RYKgK-cl_CMQ" target="_blank" rel="noopener">Open in Maps →</a></p></div>
+  </div>
+</section>
+
+<section id="find">
+  <h2>Order and find us</h2>
+  <p class="lead">WhatsApp works around the clock too.</p>
+  <div class="cards">
+    <div class="card"><h4>WhatsApp / phone</h4><b>+965 9877 5618</b><p style="margin-top:10px"><a href="https://wa.me/96598775618" target="_blank" rel="noopener">Message on WhatsApp →</a></p></div>
+    <div class="card"><h4>Instagram</h4><b>@pov_kw</b></div>
+  </div>
+</section>
+
+<footer>
+  <p>Proposal mock-up built by TITAN Digital for POV. Sample menu is a placeholder; nothing here is the official site.</p>
+  <p style="margin-top:8px"><a href="https://wa.me/201055365106" target="_blank" rel="noopener">Want a site like this? Message TITAN Digital</a></p>
+</footer>
+<a class="bar" href="https://wa.me/96598775618" target="_blank" rel="noopener">Order on WhatsApp</a>
+</body>
+</html>
