@@ -248,6 +248,9 @@ section{padding:3.4rem 0}
 
 /* Credentials */
 .creds{background:#F8F1E2}
+.cv-list{list-style:none;display:grid;gap:.7rem;max-width:840px;margin:1.2rem auto 0}
+.cv-list li{position:relative;padding:1rem 1.2rem 1rem 2.9rem;background:var(--bg);border:1px solid var(--line);border-radius:14px;font-weight:700;font-size:.94rem;line-height:1.75}
+.cv-list li::before{content:"";position:absolute;top:1.5rem;left:1.15rem;width:9px;height:9px;border-radius:50%;background:#C9A45C}
 .creds-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
 .cred-card{
   border:1px solid var(--line);border-radius:var(--radius);
@@ -511,25 +514,30 @@ footer{border-top:2px solid #A67C2E}
     <div class="sec-head">
       <span class="kicker">Why Dr. Ziad Khalil?</span>
       <h2>Qualifications you can trust</h2>
+      <p>Orthodontic Specialist | Founder of Bloom Dental Clinic</p>
     </div>
     <div class="creds-grid">
       <div class="cred-card">
         <div class="medal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.6 9.4L12 5l9.4 4.4L12 13.8z"/><path d="M6.6 11.5v4.3c0 1.5 2.4 2.6 5.4 2.6s5.4-1.1 5.4-2.6v-4.3"/><path d="M21.4 9.4v5.2"/></svg></div>
-        <p>Bachelor's degree in Oral and Maxillofacial Surgery</p>
+        <p>BDS, Future University (2013)</p>
       </div>
       <div class="cred-card">
         <div class="medal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.2" y="3.4" width="15.6" height="11.4" rx="1.8"/><path d="M7.6 7.2h8.8M7.6 10.4h5.4"/><circle cx="16.4" cy="17.2" r="2.6"/><path d="M15.2 19.3l-.6 2.6 1.8-1.1 1.8 1.1-.6-2.6"/></svg></div>
-        <p>Master's degree in Orthodontics</p>
+        <p>Master's in Orthodontics, Stavropol State Medical University, Russia (2018)</p>
       </div>
       <div class="cred-card">
         <div class="medal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.2h10l3.4 5.2L12 20.2 3.6 9.4z"/><path d="M3.6 9.4h16.8"/><path d="M9.4 4.2L12 9.4l2.6-5.2"/></svg></div>
-        <p>Diploma in Cosmetic Dentistry</p>
+        <p>Diploma in Aesthetic Dentistry (2020)</p>
       </div>
       <div class="cred-card">
         <div class="medal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.6 21V3.4"/><path d="M5.6 4.6h12.2l-2 3.9 2 3.9H5.6"/></svg></div>
-        <p>Certified by Invisalign (USA) in clear aligner therapy</p>
+        <p>Certified Invisalign Provider (USA)</p>
       </div>
     </div>
+    <ul class="cv-list">
+      <li>Orthodontist at 11+ dental centers in Cairo.</li>
+      <li>Treating all orthodontic cases: metal and clear braces, functional appliances, growth deformities, and adult orthodontics</li>
+    </ul>
     <div class="exp-banner">
       <span class="num">14</span>
       <span class="txt">years of orthodontic experience</span>

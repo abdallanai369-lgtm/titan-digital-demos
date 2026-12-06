@@ -30,6 +30,7 @@ Other folders with similar names (`ziad-khalil-clinic/`, `dr-ziad-khalil-dental/
 - Images are WebP (site ~0.97 MB total, was 3.17 MB with JPEGs). `assets/logo.jpg` is kept only for og:image.
 - JSON-LD `Dentist` block per language: phone, geo, map link, opening hours, 5 services.
 - 5 Dec round: emoji icons replaced with SVG line icons, static map in the location card, transparent wordmark logos in header/hero/footer.
+- 6 Dec: doctor's own CV added to the credentials section in both languages (degrees with universities and years, 11+ centres, full treatment list, "Founder of Bloom Dental Clinic" title line). Layout and theme unchanged.
 
 ## Domain and absolute URLs
 `canonical`, `hreflang`, `og:url`, `og:image` and the JSON-LD `@id` / `url` / `image` all point at **https://ziadclinic.pages.dev** right now, because that is the host that actually serves the site.
