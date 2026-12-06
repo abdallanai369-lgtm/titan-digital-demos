@@ -4,12 +4,12 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#F2E9D7" />
-<title>Bloom Clinic | Dr. Ziad Khalil — Orthodontist, Fifth Settlement, New Cairo</title>
-<meta name="description" content="Bloom Clinic, Dr. Ziad Khalil's orthodontic practice inside Ozone Medical Mall, Fifth Settlement, New Cairo. Metal braces, clear aligners (Invisalign), and jaw-growth treatment. By appointment only, 2 PM – 10 PM." />
+<title>Dr. Ziad Khalil | Orthodontist — Fifth Settlement, New Cairo</title>
+<meta name="description" content="Dr. Ziad Khalil, orthodontist at Ozone Medical Mall, Fifth Settlement, New Cairo (Bloom Clinic). Metal braces, clear aligners (Invisalign), and jaw-growth treatment. By appointment only, 2 PM – 10 PM." />
 <link rel="canonical" href="https://ziadclinic.pages.dev/en/" />
 <link rel="alternate" hreflang="ar" href="https://ziadclinic.pages.dev/" />
 <link rel="alternate" hreflang="en" href="https://ziadclinic.pages.dev/en/" />
-<meta property="og:title" content="Dr. Ziad Khalil | Orthodontist" />
+<meta property="og:title" content="Dr. Ziad Khalil | Orthodontist — Fifth Settlement, New Cairo" />
 <meta property="og:description" content="Metal braces and clear aligners (Invisalign), and jaw-growth treatment — Fifth Settlement, New Cairo. By appointment only." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://ziadclinic.pages.dev/en/" />
@@ -27,8 +27,8 @@
   "@context": "https://schema.org",
   "@type": "Dentist",
   "@id": "https://ziadclinic.pages.dev/en/#clinic",
-  "name": "Bloom Clinic — Dr. Ziad Khalil, Orthodontist",
-  "alternateName": "د. زياد خليل — تقويم الأسنان",
+  "name": "Dr. Ziad Khalil — Orthodontist",
+  "alternateName": "Bloom Clinic",
   "url": "https://ziadclinic.pages.dev/en/",
   "image": "https://ziadclinic.pages.dev/assets/logo.jpg",
   "telephone": "+201551992359",
@@ -442,6 +442,25 @@ html{scrollbar-color:#C9B98F var(--bg)}
 .btn-teal:hover{background:#122A47}
 footer{background:#0B2038;color:#A9B4C4}
 .exp-banner{background:linear-gradient(135deg,#0B2038,#122A47)}
+
+/* ===== Clinical case gallery + photo guide (6 Dec 2026) ===== */
+.cases-sub{margin-top:2.8rem;text-align:center}
+.cases-sub h3{font-size:1.02rem;font-weight:800;color:var(--ink);margin-bottom:.35rem}
+.cases-sub p{color:var(--muted);font-size:.86rem;margin-bottom:1.2rem}
+.case-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:.6rem}
+.case-item{margin:0;position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#E7DCC4}
+.case-item img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+.case-item figcaption{position:absolute;bottom:.4rem;inset-inline-start:.4rem;background:rgba(11,32,56,.85);color:#F7F3EA;font-size:.68rem;font-weight:700;padding:.16rem .5rem;border-radius:999px}
+.photo-guide{display:grid;gap:.9rem}
+.step-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(126px,1fr));gap:.6rem}
+.step{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:14px;overflow:hidden}
+.step-img{position:relative}
+.step-img img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+.step-num{position:absolute;top:.35rem;inset-inline-start:.35rem;width:22px;height:22px;border-radius:50%;background:#D1AE62;color:#0B2038;font-weight:900;font-size:.76rem;display:grid;place-items:center}
+.step p{margin:0;padding:.45rem .55rem .55rem;font-size:.76rem;line-height:1.6;color:#EDE4D0}
+
+/* keep before/after pairs side by side on phones */
+@media (max-width:640px){.ba-grid{grid-template-columns:1fr 1fr;gap:.55rem}.ba-item img{border-radius:10px}.ba-label{font-size:.72rem;padding:.22rem .7rem;margin-top:.45rem}}
 </style>
 </head>
 <body>
@@ -467,7 +486,7 @@ footer{background:#0B2038;color:#A9B4C4}
 <section class="hero" id="top">
   <div class="container hero-inner">
     <div>
-      <span class="hero-badge">Bloom Clinic — Orthodontist, New Cairo</span>
+      <span class="hero-badge">Dr. Ziad Khalil — Orthodontist, New Cairo</span>
       <h1>A beautifully aligned smile<br />starts here<br /><span class="accent">Dr. Ziad Khalil</span></h1>
       <p class="lead">Metal braces and clear aligners (Invisalign), plus treatment of jaw-growth problems — backed by 14 years of experience and US Invisalign certification.</p>
       <div class="hours-card" role="note" aria-label="Working hours">
@@ -539,13 +558,49 @@ footer{background:#0B2038;color:#A9B4C4}
       <p>Send photos of your teeth or X-rays on WhatsApp, and you'll receive a preliminary assessment of your case and an estimated cost — before you even book.</p>
     </div>
     <div class="photos-grid">
+      <div class="photo-guide">
+        <div class="step-grid">
+        <div class="step">
+          <div class="step-img">
+            <img src="../assets/guide/step-1.webp" alt="Example of the photo needed 1" loading="lazy" decoding="async" />
+            <span class="step-num">1</span>
+          </div>
+          <p>Right side — teeth together</p>
+        </div>
+        <div class="step">
+          <div class="step-img">
+            <img src="../assets/guide/step-2.webp" alt="Example of the photo needed 2" loading="lazy" decoding="async" />
+            <span class="step-num">2</span>
+          </div>
+          <p>Front — teeth together</p>
+        </div>
+        <div class="step">
+          <div class="step-img">
+            <img src="../assets/guide/step-3.webp" alt="Example of the photo needed 3" loading="lazy" decoding="async" />
+            <span class="step-num">3</span>
+          </div>
+          <p>Left side — teeth together</p>
+        </div>
+        <div class="step">
+          <div class="step-img">
+            <img src="../assets/guide/step-4.webp" alt="Example of the photo needed 4" loading="lazy" decoding="async" />
+            <span class="step-num">4</span>
+          </div>
+          <p>Upper arch — shoot from below</p>
+        </div>
+        <div class="step">
+          <div class="step-img">
+            <img src="../assets/guide/step-5.webp" alt="Example of the photo needed 5" loading="lazy" decoding="async" />
+            <span class="step-num">5</span>
+          </div>
+          <p>Lower arch — shoot from above</p>
+        </div>
+        </div>
       <ul class="check-list">
-        <li><span class="tick">1</span>A clear front photo of your teeth while biting down</li>
-        <li><span class="tick">2</span>A photo of your bite from the right side and from the left side</li>
-        <li><span class="tick">3</span>A photo of the upper teeth from above, and the lower teeth from below</li>
-        <li><span class="tick">4</span>Your X-rays (panoramic or cephalometric), if you have them</li>
-        <li><span class="tick">5</span>Your age and your main concern, briefly, in the message</li>
+        <li><span class="tick">6</span>Your X-rays (panoramic or cephalometric), if you have them</li>
+        <li><span class="tick">7</span>Your age and your main concern, briefly, in the message</li>
       </ul>
+      </div>
       <div class="photos-cta-box">
         <h3>Ready to send?</h3>
         <p>Tap the button and WhatsApp will open with a ready message — attach your photos and send.</p>
@@ -662,7 +717,78 @@ footer{background:#0B2038;color:#A9B4C4}
       </div>
     </div>
   </div>
-</section>
+
+    <div class="cases-sub">
+      <h3>Clinical photographs from clinic cases</h3>
+      <p>Intraoral photos from the clinic's records — no names and no case details.</p>
+      <div class="case-grid">
+        <figure class="case-item">
+          <img src="../assets/cases/case-01-upper.webp" alt="Clinical photograph from the clinic — Upper arch" loading="lazy" decoding="async" />
+          <figcaption>Upper arch</figcaption>
+        </figure>
+        <figure class="case-item">
+          <img src="../assets/cases/case-02-upper.webp" alt="Clinical photograph from the clinic — Upper arch" loading="lazy" decoding="async" />
+          <figcaption>Upper arch</figcaption>
+        </figure>
+        <figure class="case-item">
+          <img src="../assets/cases/case-03-upper.webp" alt="Clinical photograph from the clinic — Upper arch" loading="lazy" decoding="async" />
+          <figcaption>Upper arch</figcaption>
+        </figure>
+        <figure class="case-item">
+          <img src="../assets/cases/case-04-upper.webp" alt="Clinical photograph from the clinic — Upper arch" loading="lazy" decoding="async" />
+          <figcaption>Upper arch</figcaption>
+        </figure>
+        <figure class="case-item">
+          <img src="../assets/cases/case-05-upper.webp" alt="Clinical photograph from the clinic — Upper arch" loading="lazy" decoding="async" />
+          <figcaption>Upper arch</figcaption>
+        </figure>
+        <figure class="case-item">
+          <img src="../assets/cases/case-06-upper.webp" alt="Clinical photograph from the clinic — Upper arch" loading="lazy" decoding="async" />
+          <figcaption>Upper arch</figcaption>
+        </figure>
+        <figure class="case-item">
+          <img src="../assets/cases/case-07-lower.webp" alt="Clinical photograph from the clinic — Lower arch" loading="lazy" decoding="async" />
+          <figcaption>Lower arch</figcaption>
+        </figure>
+        <figure class="case-item">
+          <img src="../assets/cases/case-08-lower.webp" alt="Clinical photograph from the clinic — Lower arch" loading="lazy" decoding="async" />
+          <figcaption>Lower arch</figcaption>
+        </figure>
+        <figure class="case-item">
+          <img src="../assets/cases/case-09-lower.webp" alt="Clinical photograph from the clinic — Lower arch" loading="lazy" decoding="async" />
+          <figcaption>Lower arch</figcaption>
+        </figure>
+        <figure class="case-item">
+          <img src="../assets/cases/case-10-lower.webp" alt="Clinical photograph from the clinic — Lower arch" loading="lazy" decoding="async" />
+          <figcaption>Lower arch</figcaption>
+        </figure>
+        <figure class="case-item">
+          <img src="../assets/cases/case-11-lower.webp" alt="Clinical photograph from the clinic — Lower arch" loading="lazy" decoding="async" />
+          <figcaption>Lower arch</figcaption>
+        </figure>
+        <figure class="case-item">
+          <img src="../assets/cases/case-12-lower.webp" alt="Clinical photograph from the clinic — Lower arch" loading="lazy" decoding="async" />
+          <figcaption>Lower arch</figcaption>
+        </figure>
+        <figure class="case-item">
+          <img src="../assets/cases/case-13-front.webp" alt="Clinical photograph from the clinic — Front view" loading="lazy" decoding="async" />
+          <figcaption>Front view</figcaption>
+        </figure>
+        <figure class="case-item">
+          <img src="../assets/cases/case-14-front.webp" alt="Clinical photograph from the clinic — Front view" loading="lazy" decoding="async" />
+          <figcaption>Front view</figcaption>
+        </figure>
+        <figure class="case-item">
+          <img src="../assets/cases/case-15-front.webp" alt="Clinical photograph from the clinic — Front view" loading="lazy" decoding="async" />
+          <figcaption>Front view</figcaption>
+        </figure>
+        <figure class="case-item">
+          <img src="../assets/cases/case-16-front.webp" alt="Clinical photograph from the clinic — Front view" loading="lazy" decoding="async" />
+          <figcaption>Front view</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
 
 <!-- ============ LOCATION ============ -->
 <section id="location">
