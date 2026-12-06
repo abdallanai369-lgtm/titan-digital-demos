@@ -8,8 +8,8 @@ Other folders with similar names (`ziad-khalil-clinic/`, `dr-ziad-khalil-dental/
 - https://abdallanai369-lgtm.github.io/titan-digital-demos/ziad-khalil-clinic-real/ and /en/ — GitHub Pages from this repo, `main` branch, that folder.
 
 ## How to deploy
-1. Edit files in `ziad-khalil-clinic-real/`, commit, push to `main`. GitHub Pages serves it about 1-2 minutes later.
-2. Cloudflare Pages: `cd ziad-khalil-clinic-real && zip -r /tmp/site.zip index.html en assets robots.txt` (do not include this notes file), then in the Cloudflare dashboard open Workers & Pages -> ziadclinic -> Create deployment and upload that zip (the page accepts a zip or a folder drag). Deploys take a few seconds.
+1. Edit files in `ziad-khalil-clinic-real/`, commit, push to `main`. That is all: the Cloudflare Pages project is now connected to this repo (6 Dec 2026) and builds every push to `main` automatically (build command empty, build output directory `ziad-khalil-clinic-real`, automatic deployments on). GitHub Pages serves the mirror about 1-2 minutes later.
+2. Do not use the dashboard "Create deployment" zip upload any more. It stalls at "Preparing upload / 0 B" in the cloud browser (three attempts, 6 Dec 2026); the Git route replaced it.
 3. Verify both hosts by byte size and a browser load, with a `?v=` cache-buster.
 
 ## Content rules for this client (do not break these)
