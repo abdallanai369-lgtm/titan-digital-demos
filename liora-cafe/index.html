@@ -12,7 +12,7 @@
 :root{--bg:#0f0f10;--fg:#f4f2ee;--mut:#a9a49c;--card:#17171a;--line:#26262b;--accent:#c9a227;--accent-fg:#12100b}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--fg);font-family:var(--font,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif);line-height:1.65;padding-bottom:76px}
+body{background:var(--bg);background-image:var(--glow,none);background-repeat:no-repeat;color:var(--fg);font-family:var(--font,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif);line-height:1.65;padding-bottom:76px}
 a{color:inherit}
 .demo{background:var(--accent);color:var(--accent-fg);text-align:center;font-size:13px;font-weight:700;padding:7px 12px;letter-spacing:.2px}
 header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -53,7 +53,7 @@ footer a{color:var(--accent)}
 @media(min-width:820px){nav{display:flex}.menu{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr 1fr}.bar{display:none}body{padding-bottom:0}}
 
 :root{--accent:#c9b6a3;--accent-fg:#171310;--bg:#12100f;--card:#1a1715;--line:#2c2724;--font:'Outfit',system-ui,sans-serif}
-.hero{background:radial-gradient(90% 90% at 20% 10%,#241f1c 0%,transparent 62%)}
+--glow:radial-gradient(120% 90% at 80% 0%,#241f18 0%,transparent 60%)
 </style>
 </head>
 <body>
