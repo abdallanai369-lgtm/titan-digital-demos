@@ -710,7 +710,8 @@
   var dlg = document.getElementById("settings");
   var sClinic = document.getElementById("sClinic");
   var sTemplate = document.getElementById("sTemplate");
-  var placeholders = ["{الاسم}","{التاريخ}","{الوقت}","{العيادة}","{الخدمة}"];
+  var PH = ["{الاسم}","{التاريخ}","{الوقت}","{العيادة}","{الخدمة}"];
+  var phBox = document.getElementById("placeholders");
 
   document.getElementById("openSettings").addEventListener("click", function(){
     sClinic.value = state.clinic;
@@ -726,8 +727,8 @@
   dlg.addEventListener("click", function(e){ if(e.target === dlg) { commitSettings(); dlg.close(); } });
 
   function buildPlaceholderButtons(){
-    placeholders.innerHTML = "";
-    placeholders.forEach(function(p){
+    phBox.innerHTML = "";
+    PH.forEach(function(p){
       var b = document.createElement("button");
       b.type = "button";
       b.textContent = p;
@@ -740,7 +741,7 @@
         t.selectionStart = t.selectionEnd = start + p.length;
         updatePreview();
       });
-      placeholders.appendChild(b);
+      phBox.appendChild(b);
     });
   }
   sTemplate.addEventListener("input", updatePreview);
