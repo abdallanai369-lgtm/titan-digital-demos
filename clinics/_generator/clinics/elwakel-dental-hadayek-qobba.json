@@ -1,0 +1,64 @@
+{
+  "slug": "elwakel-dental-hadayek-qobba",
+  "name_ar": "عيادة الوكيل للأسنان",
+  "name_latin": "Elwakel Dental Clinic",
+  "monogram": "WK",
+  "ref_name": "عيادة الوكيل",
+  "ref_of": "لعيادة الوكيل",
+  "specialty": "أسنان",
+  "specialty_long": "عيادة أسنان",
+  "area": "حدائق القبة",
+  "city": "القاهرة",
+  "address": "١٥١ شارع مصر والسودان، حدائق القبة",
+  "phone": "01156523604",
+  "whatsapp": "01156523604",
+  "whatsapp_extra": [
+    "01156110338"
+  ],
+  "about": "عيادة الوكيل لطب الفم وجراحة الأسنان في حدائق القبة، وبتقدم زراعة وتركيبات وتجميل أسنان بأنظمة تقسيط.",
+  "logo": "assets/elwakel-dental-hadayek-qobba.jpg",
+  "logo_fit": "contain",
+  "hours": [
+    {
+      "days": "يوميًا",
+      "time": "٥ م – ١٠ م"
+    }
+  ],
+  "hours_source": "own",
+  "hours_short": "يوميًا من ٥ لـ ١٠ بالليل",
+  "hours_note": "والجمعة بالحجز المسبق — ده مكتوب في صفحة العيادة.",
+  "services": [
+    {
+      "title": "زراعة الأسنان",
+      "desc": "زراعة بخامات مصرية ومستوردة، بأنظمة تقسيط.",
+      "icon": "tooth"
+    },
+    {
+      "title": "تجميل الأسنان",
+      "desc": "تركيبات بتصميم يناسب الابتسامة.",
+      "icon": "sparkle"
+    },
+    {
+      "title": "تعويض الأسنان المفقودة",
+      "desc": "تعويض السن المفقود وترجيع وظيفة الأكل.",
+      "icon": "layers"
+    },
+    {
+      "title": "كشف واستشارة",
+      "desc": "كشف وتحديد الخطة.",
+      "icon": "chat"
+    }
+  ],
+  "lead": "عيادة الوكيل لطب الفم وجراحة الأسنان — ١٥١ شارع مصر والسودان، حدائق القبة.",
+  "hero_h1": "زراعة وتجميل<br><span class=\"accent\">في حدائق القبة</span>",
+  "palette": {
+    "palette_base": "rosewood",
+    "accent": "#9A7B33",
+    "accentDeep": "#7C6228",
+    "gold": "#C9A96A",
+    "gold2": "#B8965A"
+  },
+  "meta_type": "Dentist",
+  "voice": "m",
+  "wa_text": "السلام عليكم، أنا جاي من الموقع وعايز أحجز كشف."
+}

@@ -1481,18 +1481,19 @@
     "name": "فيزيو مصر",
     "name_latin": "Physio Masr",
     "area": "المقطم",
-    "specialty": "علاج طبيعي وتأهيل",
+    "specialty": "علاج طبيعي",
     "phone": "01208444124",
     "whatsapp": "01208444124",
     "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/physio-masr.html",
     "sections": [
+      "about",
       "services",
       "facts",
       "booking",
       "visit",
       "faq"
     ],
-    "generated_at": "2026-12-07T14:57:38+02:00"
+    "generated_at": "2026-12-07T19:30:44+02:00"
   },
   {
     "slug": "private-cosmetic-laser-dokki",
@@ -2077,5 +2078,176 @@
       "faq"
     ],
     "generated_at": "2026-12-07T19:25:39+02:00"
+  },
+  {
+    "slug": "alphaomega-mokattam",
+    "name": "AlphaOmega",
+    "name_latin": "AlphaOmega Dental",
+    "area": "المقطم",
+    "specialty": "أسنان",
+    "phone": "01211100188",
+    "whatsapp": "01211100188",
+    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/alphaomega-mokattam.html",
+    "sections": [
+      "about",
+      "services",
+      "facts",
+      "booking",
+      "visit",
+      "faq"
+    ],
+    "generated_at": "2026-12-07T19:30:44+02:00"
+  },
+  {
+    "slug": "bayan-dental-helwan",
+    "name": "مركز بيان للأسنان",
+    "name_latin": "Bayan Dental Clinic",
+    "area": "حلوان",
+    "specialty": "أسنان",
+    "phone": "01282644418",
+    "whatsapp": "01282644418",
+    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/bayan-dental-helwan.html",
+    "sections": [
+      "about",
+      "services",
+      "facts",
+      "booking",
+      "visit",
+      "faq"
+    ],
+    "generated_at": "2026-12-07T19:30:44+02:00"
+  },
+  {
+    "slug": "dentox-dental-hadayek-qobba",
+    "name": "Dentox Dental Clinic",
+    "name_latin": "Dentox Dental Clinic",
+    "area": "حدائق القبة",
+    "specialty": "أسنان",
+    "phone": "01021307280",
+    "whatsapp": "01021307280",
+    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dentox-dental-hadayek-qobba.html",
+    "sections": [
+      "about",
+      "services",
+      "facts",
+      "booking",
+      "visit",
+      "faq"
+    ],
+    "generated_at": "2026-12-07T19:30:44+02:00"
+  },
+  {
+    "slug": "dr-aya-nassar-zeitoun",
+    "name": "د. إيه عبد الرحمن نصار",
+    "name_latin": "Dr. Aya Abdel-Rahman Nassar",
+    "area": "حدائق الزيتون",
+    "specialty": "أسنان",
+    "phone": "01127806170",
+    "whatsapp": "01127806170",
+    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-aya-nassar-zeitoun.html",
+    "sections": [
+      "about",
+      "services",
+      "facts",
+      "booking",
+      "visit",
+      "faq"
+    ],
+    "generated_at": "2026-12-07T19:30:44+02:00"
+  },
+  {
+    "slug": "dr-sara-philopos-rehab",
+    "name": "د. سارة فيلبس",
+    "name_latin": "Dr. Sara Philopos",
+    "area": "الرحاب",
+    "specialty": "جلدية وتجميل وليزر",
+    "phone": "01273831807",
+    "whatsapp": "01273831807",
+    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-sara-philopos-rehab.html",
+    "sections": [
+      "about",
+      "services",
+      "facts",
+      "booking",
+      "visit",
+      "faq"
+    ],
+    "generated_at": "2026-12-07T19:30:44+02:00"
+  },
+  {
+    "slug": "elwakel-dental-hadayek-qobba",
+    "name": "عيادة الوكيل للأسنان",
+    "name_latin": "Elwakel Dental Clinic",
+    "area": "حدائق القبة",
+    "specialty": "أسنان",
+    "phone": "01156523604",
+    "whatsapp": "01156523604",
+    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/elwakel-dental-hadayek-qobba.html",
+    "sections": [
+      "about",
+      "services",
+      "facts",
+      "booking",
+      "visit",
+      "faq"
+    ],
+    "generated_at": "2026-12-07T19:30:44+02:00"
+  },
+  {
+    "slug": "hclinic-tagamoa",
+    "name": "Hclinic — مركز د. هند",
+    "name_latin": "Hclinic — Dr. Hend",
+    "area": "التجمع الخامس",
+    "specialty": "علاج طبيعي وتأهيل",
+    "phone": "01128763940",
+    "whatsapp": "01128763940",
+    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/hclinic-tagamoa.html",
+    "sections": [
+      "about",
+      "services",
+      "facts",
+      "booking",
+      "visit",
+      "faq"
+    ],
+    "generated_at": "2026-12-07T19:30:44+02:00"
+  },
+  {
+    "slug": "ident-clinic-sayeda-zeinab",
+    "name": "Ident Clinic",
+    "name_latin": "Ident Clinic",
+    "area": "السيدة زينب",
+    "specialty": "أسنان",
+    "phone": "01004445886",
+    "whatsapp": "01004445886",
+    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/ident-clinic-sayeda-zeinab.html",
+    "sections": [
+      "about",
+      "services",
+      "facts",
+      "booking",
+      "visit",
+      "faq"
+    ],
+    "generated_at": "2026-12-07T19:30:44+02:00"
+  },
+  {
+    "slug": "oxygen-clinics-sheikh-zayed",
+    "name": "عيادات أكسجين — د. أحمد الفرارجي",
+    "name_latin": "Oxygen Clinics",
+    "area": "الشيخ زايد",
+    "specialty": "علاج طبيعي وتغذية",
+    "phone": "01032549164",
+    "whatsapp": "01032549164",
+    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/oxygen-clinics-sheikh-zayed.html",
+    "sections": [
+      "about",
+      "services",
+      "facts",
+      "booking",
+      "visit",
+      "faq"
+    ],
+    "generated_at": "2026-12-07T19:30:44+02:00"
   }
 ]

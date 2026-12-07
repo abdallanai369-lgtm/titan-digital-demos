@@ -1,0 +1,50 @@
+{
+  "slug": "oxygen-clinics-sheikh-zayed",
+  "name_ar": "عيادات أكسجين — د. أحمد الفرارجي",
+  "name_latin": "Oxygen Clinics",
+  "monogram": "O2",
+  "ref_name": "عيادات أكسجين",
+  "ref_of": "لعيادات أكسجين",
+  "specialty": "علاج طبيعي وتغذية",
+  "specialty_long": "عيادة علاج طبيعي وتغذية علاجية",
+  "area": "الشيخ زايد",
+  "city": "الجيزة",
+  "address": "الشيخ زايد، كازان مول",
+  "phone": "01032549164",
+  "whatsapp": "01032549164",
+  "about": "مراكز أكسجين للعلاج الطبيعي والتغذية العلاجية، تخسيس ونحافة، بإشراف د. أحمد الفرارجي، أخصائي العلاج الطبيعي والتغذية العلاجية.",
+  "logo": "assets/oxygen-clinics-sheikh-zayed.jpg",
+  "logo_fit": "contain",
+  "services": [
+    {
+      "title": "العلاج الطبيعي",
+      "desc": "قسم علاج طبيعي بأجهزة.",
+      "icon": "shield"
+    },
+    {
+      "title": "التغذية العلاجية",
+      "desc": "قسم تغذية وتخسيس ونحافة.",
+      "icon": "drop"
+    },
+    {
+      "title": "تفتيت الدهون",
+      "desc": "أجهزة تفتيت دهون وإنبودي.",
+      "icon": "sparkle"
+    },
+    {
+      "title": "عرق النسا وآلام الظهر",
+      "desc": "خطة علاج طبيعي وتمارين لفك الضغط.",
+      "icon": "layers"
+    }
+  ],
+  "lead": "عيادات أكسجين — علاج طبيعي وتغذية علاجية، الشيخ زايد، كازان مول.",
+  "hero_h1": "علاج طبيعي وتخسيس<br><span class=\"accent\">في الشيخ زايد</span>",
+  "palette": {
+    "palette_base": "teal",
+    "accent": "#34AEA1",
+    "accentDeep": "#288C82"
+  },
+  "meta_type": "MedicalClinic",
+  "voice": "m",
+  "wa_text": "السلام عليكم، أنا جاي من الموقع وعايز أحجز."
+}

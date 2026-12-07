@@ -1,0 +1,51 @@
+{
+  "slug": "dentox-dental-hadayek-qobba",
+  "name_ar": "Dentox Dental Clinic",
+  "name_latin": "Dentox Dental Clinic",
+  "monogram": "DX",
+  "ref_name": "Dentox",
+  "ref_of": "لـ Dentox",
+  "specialty": "أسنان",
+  "specialty_long": "عيادة أسنان",
+  "area": "حدائق القبة",
+  "city": "القاهرة",
+  "address": "عمارات رئاسة الجمهورية، عمارة الصفا (أ)، الدور الأرضي، أمام قصر القبة الجمهوري، بجوار مستشفى وادي النيل، حدائق القبة",
+  "phone": "01021307280",
+  "whatsapp": "01021307280",
+  "whatsapp_extra": [
+    "01210305025"
+  ],
+  "about": "Dentox Dental Clinic — Detox your smile. عيادة أسنان في حدائق القبة، عمارات رئاسة الجمهورية.",
+  "hours": [
+    {
+      "days": "يوميًا عدا الجمعة",
+      "time": "٣ م – ٩ م"
+    }
+  ],
+  "hours_source": "own",
+  "hours_short": "يوميًا من ٣ العصر لـ ٩ بالليل، عدا الجمعة",
+  "hours_note": "المواعيد دي مكتوبة في بوستات العيادة نفسها.",
+  "services": [
+    {
+      "title": "كشف وخطة علاج",
+      "desc": "جلسة كشف دقيقة وخطة علاج على أساس علمي.",
+      "icon": "chat"
+    },
+    {
+      "title": "تركيبات ثابتة جمالية",
+      "desc": "تركيبات ترجّع شكل ولون ووظيفة الأسنان الطبيعية.",
+      "icon": "tooth"
+    },
+    {
+      "title": "زراعة الأسنان",
+      "desc": "زراعة لتعويض الأسنان المفقودة.",
+      "icon": "layers"
+    }
+  ],
+  "lead": "Dentox Dental Clinic — حدائق القبة، عمارات رئاسة الجمهورية، أمام قصر القبة الجمهوري.",
+  "hero_h1": "أسنان<br><span class=\"accent\">في حدائق القبة</span>",
+  "palette": "rosewood",
+  "meta_type": "Dentist",
+  "voice": "m",
+  "wa_text": "السلام عليكم، أنا جاي من الموقع وعايز أحجز كشف."
+}

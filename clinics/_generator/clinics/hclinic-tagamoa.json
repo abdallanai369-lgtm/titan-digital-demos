@@ -1,0 +1,50 @@
+{
+  "slug": "hclinic-tagamoa",
+  "name_ar": "Hclinic — مركز د. هند",
+  "name_latin": "Hclinic — Dr. Hend",
+  "monogram": "HC",
+  "ref_name": "Hclinic",
+  "ref_of": "لـ Hclinic",
+  "specialty": "علاج طبيعي وتأهيل",
+  "specialty_long": "مركز علاج طبيعي وتأهيل",
+  "area": "التجمع الخامس",
+  "city": "القاهرة",
+  "address": "التجمع الخامس، المستثمرين الجنوبية، أرض الدفاع الوطني، دقايق من محور محمد نجيب، Plus Mall، عيادة ٢٠١، خلف مسجد الهيثم",
+  "phone": "01128763940",
+  "whatsapp": "01128763940",
+  "about": "Hclinic مركز د. هند للعلاج الطبيعي والتأهيل في التجمع الخامس. د. هند حاصلة على دكتوراه العلاج الطبيعي من جامعة القاهرة.",
+  "logo": "assets/hclinic-tagamoa.jpg",
+  "logo_fit": "contain",
+  "services": [
+    {
+      "title": "العلاج الطبيعي",
+      "desc": "جلسات علاج طبيعي.",
+      "icon": "shield"
+    },
+    {
+      "title": "التأهيل",
+      "desc": "برامج تأهيل بعد الإصابة.",
+      "icon": "layers"
+    },
+    {
+      "title": "آلام الرقبة والكتفين",
+      "desc": "علاج تيبس الرقبة وألم الكتفين الناتج عن قعدة المكتب والموبايل.",
+      "icon": "drop"
+    },
+    {
+      "title": "الصداع المزمن",
+      "desc": "الصداع اللي بييجي من ضغط فقرات الرقبة.",
+      "icon": "chat"
+    }
+  ],
+  "lead": "Hclinic — مركز د. هند للعلاج الطبيعي والتأهيل، التجمع الخامس، Plus Mall.",
+  "hero_h1": "علاج طبيعي<br><span class=\"accent\">في التجمع الخامس</span>",
+  "palette": {
+    "palette_base": "green",
+    "accent": "#239D29",
+    "accentDeep": "#1A7A20"
+  },
+  "meta_type": "MedicalClinic",
+  "voice": "f",
+  "wa_text": "السلام عليكم، أنا جاية من الموقع وعايزة أحجز جلسة."
+}

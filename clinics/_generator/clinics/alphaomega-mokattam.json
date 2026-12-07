@@ -1,0 +1,45 @@
+{
+  "slug": "alphaomega-mokattam",
+  "name_ar": "AlphaOmega",
+  "name_latin": "AlphaOmega Dental",
+  "monogram": "AO",
+  "ref_name": "AlphaOmega",
+  "ref_of": "لـ AlphaOmega",
+  "specialty": "أسنان",
+  "specialty_long": "عيادة أسنان",
+  "area": "المقطم",
+  "city": "القاهرة",
+  "address": "مجمع عيادات شارع ٩، Gate 1، مدخل معمل المختبر ومركز الطاهرة، الدور الأول، عيادة B2، أمام نادي المقطم الرياضي",
+  "phone": "01211100188",
+  "whatsapp": "01211100188",
+  "about": "AlphaOmega — Brilliant Dental Solution، جوه مجمع عيادات شارع ٩ بالمقطم.",
+  "logo": "assets/alphaomega-mokattam.jpg",
+  "logo_fit": "contain",
+  "services": [
+    {
+      "title": "تقويم الأسنان",
+      "desc": "تقويم أسنان بالتقسيط المريح.",
+      "icon": "layers"
+    },
+    {
+      "title": "فينير الأسنان",
+      "desc": "فينير لابتسامة أجمل.",
+      "icon": "sparkle"
+    },
+    {
+      "title": "كشف واستشارة",
+      "desc": "كشف وتحديد الخطة.",
+      "icon": "chat"
+    }
+  ],
+  "lead": "AlphaOmega — عيادة أسنان في مجمع عيادات شارع ٩، المقطم.",
+  "hero_h1": "أسنان<br><span class=\"accent\">في المقطم</span>",
+  "palette": {
+    "palette_base": "teal",
+    "accent": "#1F6FA8",
+    "accentDeep": "#185781"
+  },
+  "meta_type": "Dentist",
+  "voice": "m",
+  "wa_text": "السلام عليكم، أنا جاي من الموقع وعايز أحجز كشف."
+}

@@ -1,0 +1,55 @@
+{
+  "slug": "ident-clinic-sayeda-zeinab",
+  "name_ar": "Ident Clinic",
+  "name_latin": "Ident Clinic",
+  "monogram": "ID",
+  "ref_name": "Ident Clinic",
+  "ref_of": "لـ Ident Clinic",
+  "specialty": "أسنان",
+  "specialty_long": "عيادة أسنان",
+  "area": "السيدة زينب",
+  "city": "القاهرة",
+  "address": "١١٩ شارع بورسعيد، السيدة زينب",
+  "phone": "01004445886",
+  "whatsapp": "01004445886",
+  "about": "Ident Clinic عيادة أسنان في السيدة زينب، وبتعتمد على أجهزة الليزر والعلاج من غير ألم.",
+  "logo": "assets/ident-clinic-sayeda-zeinab.jpg",
+  "logo_fit": "contain",
+  "services": [
+    {
+      "title": "حشو ليزر",
+      "desc": "حشو أسنان بالليزر.",
+      "icon": "sparkle"
+    },
+    {
+      "title": "حشو العصب",
+      "desc": "علاج وحشو عصب.",
+      "icon": "shield"
+    },
+    {
+      "title": "تنظيف وتلميع الجير",
+      "desc": "تنظيف الجير وتلميعه.",
+      "icon": "drop"
+    },
+    {
+      "title": "طربوش بورسلين",
+      "desc": "طربوش بورسلين.",
+      "icon": "tooth"
+    },
+    {
+      "title": "طربوش زيركون",
+      "desc": "طربوش زيركون ألماني.",
+      "icon": "tooth"
+    }
+  ],
+  "lead": "Ident Clinic — عيادة أسنان في السيدة زينب، ١١٩ شارع بورسعيد.",
+  "hero_h1": "أسنان<br><span class=\"accent\">في السيدة زينب</span>",
+  "palette": {
+    "palette_base": "mauve",
+    "accent": "#5A4A7A",
+    "accentDeep": "#443859"
+  },
+  "meta_type": "Dentist",
+  "voice": "m",
+  "wa_text": "السلام عليكم، أنا جاي من الموقع وعايز أحجز كشف."
+}
