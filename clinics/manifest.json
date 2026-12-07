@@ -396,6 +396,24 @@
   "generated_at": "2026-12-07T15:11:24+02:00"
  },
  {
+  "slug": "asnany-dental-gesr-el-suez",
+  "name": "Asnany Dental Clinic - Dr. Abdelfattah Moawad",
+  "name_latin": "Asnany Dental Clinic",
+  "area": "جسر السويس",
+  "specialty": "أسنان",
+  "phone": "01013100710",
+  "whatsapp": "01013100710",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/asnany-dental-gesr-el-suez.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T16:31:33+02:00"
+ },
+ {
   "slug": "ava-hadayek-ahram",
   "name": "Ava Clinic",
   "name_latin": "Ava Clinic",
@@ -558,24 +576,6 @@
   "generated_at": "2026-12-07T15:11:24+02:00"
  },
  {
-  "slug": "derma-allen",
-  "name": "ديرما ألين",
-  "name_latin": "Derma Allen",
-  "area": "شبرا",
-  "specialty": "جلدية وتجميل وليزر",
-  "phone": "01095299840",
-  "whatsapp": "01095299840",
-  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/derma-allen.html",
-  "sections": [
-   "services",
-   "facts",
-   "booking",
-   "visit",
-   "faq"
-  ],
-  "generated_at": "2026-12-07T14:57:38+02:00"
- },
- {
   "slug": "derma-doctors-sheikh-zayed",
   "name": "Derma Doctors Clinic",
   "name_latin": "Derma Doctors Clinic",
@@ -592,6 +592,24 @@
    "faq"
   ],
   "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "derma-laser-basma-maadi",
+  "name": "Derma Laser Clinic - Dr. Basma Labeeb",
+  "name_latin": "Derma Laser Clinic",
+  "area": "المعادي",
+  "specialty": "جلدية وليزر",
+  "phone": "01116000768",
+  "whatsapp": "01116000768",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/derma-laser-basma-maadi.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T16:31:33+02:00"
  },
  {
   "slug": "doaa-shabaan-imbaba",
@@ -1007,6 +1025,24 @@
   "generated_at": "2026-12-07T15:11:24+02:00"
  },
  {
+  "slug": "heba-arabi-imbaba",
+  "name": "Dr. Heba Arabi",
+  "name_latin": "Dr. Heba Arabi",
+  "area": "إمبابة",
+  "specialty": "أسنان",
+  "phone": "01026552701",
+  "whatsapp": "01026552701",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/heba-arabi-imbaba.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T16:31:33+02:00"
+ },
+ {
   "slug": "heliopolis-physio",
   "name": "مركز هليوبليس للعلاج الطبيعي",
   "name_latin": "مركز هليوبليس للعلاج الطبيعي",
@@ -1131,6 +1167,24 @@
    "faq"
   ],
   "generated_at": "2026-12-07T14:57:38+02:00"
+ },
+ {
+  "slug": "laser-zone-bahier-nozha",
+  "name": "Laser Zone Dr. Bahier Clinic",
+  "name_latin": "Laser Zone Clinic",
+  "area": "النزهة",
+  "specialty": "جلدية وليزر",
+  "phone": "01222610890",
+  "whatsapp": "01222610890",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/laser-zone-bahier-nozha.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T16:31:33+02:00"
  },
  {
   "slug": "maghraby-skin-nutrition",
@@ -1741,6 +1795,24 @@
    "faq"
   ],
   "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "white-pearl-dental-hadayek-qobba",
+  "name": "White Pearl Dental Clinic - Dr. Yehia Adel",
+  "name_latin": "White Pearl Dental Clinic",
+  "area": "حدائق القبة",
+  "specialty": "أسنان",
+  "phone": "01009958309",
+  "whatsapp": "01009958309",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/white-pearl-dental-hadayek-qobba.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T16:31:33+02:00"
  },
  {
   "slug": "you-can-helwan",
