@@ -656,13 +656,14 @@
     "whatsapp": "01159097078",
     "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-hasan-dental.html",
     "sections": [
+      "about",
       "services",
       "facts",
       "booking",
       "visit",
       "faq"
     ],
-    "generated_at": "2026-12-07T14:57:38+02:00"
+    "generated_at": "2026-12-07T19:25:39+02:00"
   },
   {
     "slug": "dr-radwa-clinic",
@@ -711,13 +712,14 @@
     "whatsapp": "01220722774",
     "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-sara-elsisi.html",
     "sections": [
+      "about",
       "services",
       "facts",
       "booking",
       "visit",
       "faq"
     ],
-    "generated_at": "2026-12-07T14:57:38+02:00"
+    "generated_at": "2026-12-07T19:25:39+02:00"
   },
   {
     "slug": "egylase-matareya",
@@ -1904,5 +1906,176 @@
       "faq"
     ],
     "generated_at": "2026-12-07T19:22:16+02:00"
+  },
+  {
+    "slug": "dr-heba-aboelsoud",
+    "name": "د. هبة أبو السعود",
+    "name_latin": "Dr. Heba Aboelsoud",
+    "area": "مدينة نصر",
+    "specialty": "جلدية وتجميل وليزر",
+    "phone": "01228303999",
+    "whatsapp": "01228303999",
+    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-heba-aboelsoud.html",
+    "sections": [
+      "about",
+      "services",
+      "facts",
+      "booking",
+      "visit",
+      "faq"
+    ],
+    "generated_at": "2026-12-07T19:25:39+02:00"
+  },
+  {
+    "slug": "dr-mahmoud-hassan-maadi",
+    "name": "د. محمود حسن",
+    "name_latin": "Dr. Mahmoud Hassan",
+    "area": "المعادي",
+    "specialty": "جلدية وتجميل وليزر",
+    "phone": "01099005817",
+    "whatsapp": "01099005817",
+    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-mahmoud-hassan-maadi.html",
+    "sections": [
+      "about",
+      "services",
+      "facts",
+      "booking",
+      "visit",
+      "faq"
+    ],
+    "generated_at": "2026-12-07T19:25:39+02:00"
+  },
+  {
+    "slug": "dr-mohamed-talaat-heliopolis",
+    "name": "د. محمد طلعت",
+    "name_latin": "Dr. Mohamed Talaat",
+    "area": "مصر الجديدة",
+    "specialty": "أسنان",
+    "phone": "01111194945",
+    "whatsapp": "01111194945",
+    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-mohamed-talaat-heliopolis.html",
+    "sections": [
+      "about",
+      "services",
+      "facts",
+      "booking",
+      "visit",
+      "faq"
+    ],
+    "generated_at": "2026-12-07T19:25:39+02:00"
+  },
+  {
+    "slug": "dr-nesma-abdelaty-matareya",
+    "name": "مركز د. نسمة عبد العاطي",
+    "name_latin": "Dr. Nesma Abdelaty Center",
+    "area": "المطرية",
+    "specialty": "أسنان",
+    "phone": "01003940548",
+    "whatsapp": "01003940548",
+    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-nesma-abdelaty-matareya.html",
+    "sections": [
+      "about",
+      "services",
+      "facts",
+      "booking",
+      "visit",
+      "faq"
+    ],
+    "generated_at": "2026-12-07T19:25:39+02:00"
+  },
+  {
+    "slug": "dr-rasha-roshdy-hadayek-helwan",
+    "name": "د. رشا رشدي",
+    "name_latin": "Dr. Rasha Roshdy",
+    "area": "حدائق حلوان",
+    "specialty": "جلدية وتجميل وليزر",
+    "phone": "01144671071",
+    "whatsapp": "01144671071",
+    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-rasha-roshdy-hadayek-helwan.html",
+    "sections": [
+      "about",
+      "services",
+      "facts",
+      "booking",
+      "visit",
+      "faq"
+    ],
+    "generated_at": "2026-12-07T19:25:39+02:00"
+  },
+  {
+    "slug": "dr-thomas-adham-matareya",
+    "name": "د. توماس أدهم",
+    "name_latin": "Dr. Thomas Adham",
+    "area": "المطرية",
+    "specialty": "أسنان",
+    "phone": "01555355451",
+    "whatsapp": "01555355451",
+    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-thomas-adham-matareya.html",
+    "sections": [
+      "about",
+      "services",
+      "facts",
+      "booking",
+      "visit",
+      "faq"
+    ],
+    "generated_at": "2026-12-07T19:25:39+02:00"
+  },
+  {
+    "slug": "kalinor-dental-abbasiya",
+    "name": "عيادة كالينور — د. جورج نادر",
+    "name_latin": "Kalinor Dental — Dr. George Nader",
+    "area": "العباسية",
+    "specialty": "أسنان",
+    "phone": "01225552968",
+    "whatsapp": "01225552968",
+    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/kalinor-dental-abbasiya.html",
+    "sections": [
+      "about",
+      "services",
+      "facts",
+      "booking",
+      "visit",
+      "faq"
+    ],
+    "generated_at": "2026-12-07T19:25:39+02:00"
+  },
+  {
+    "slug": "primavera-clinic",
+    "name": "بريمافيرا — عيادة جلدية وتجميل وليزر",
+    "name_latin": "Primavera Clinic",
+    "area": "مصر الجديدة",
+    "specialty": "جلدية وتجميل وليزر",
+    "phone": "01289800011",
+    "whatsapp": "01289800011",
+    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/primavera-clinic.html",
+    "sections": [
+      "about",
+      "services",
+      "facts",
+      "booking",
+      "visit",
+      "faq"
+    ],
+    "generated_at": "2026-12-07T19:25:39+02:00"
+  },
+  {
+    "slug": "yaqout-dental-heliopolis",
+    "name": "ياقوت للعناية بالأسنان",
+    "name_latin": "YaQout Dental Care",
+    "area": "مصر الجديدة",
+    "specialty": "أسنان",
+    "phone": "01128713979",
+    "whatsapp": "01128713979",
+    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/yaqout-dental-heliopolis.html",
+    "sections": [
+      "about",
+      "services",
+      "facts",
+      "booking",
+      "visit",
+      "faq"
+    ],
+    "generated_at": "2026-12-07T19:25:39+02:00"
   }
 ]

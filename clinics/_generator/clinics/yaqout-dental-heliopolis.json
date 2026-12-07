@@ -1,0 +1,47 @@
+{
+  "slug": "yaqout-dental-heliopolis",
+  "name_ar": "ياقوت للعناية بالأسنان",
+  "name_latin": "YaQout Dental Care",
+  "monogram": "YQ",
+  "ref_name": "عيادة ياقوت",
+  "ref_of": "لعيادة ياقوت",
+  "specialty": "أسنان",
+  "specialty_long": "عيادة أسنان",
+  "area": "مصر الجديدة",
+  "city": "القاهرة",
+  "address": "٤٠ شارع الحجاز، مصر الجديدة، أعلى صيدلية الراعي الصالح، الدور الخامس",
+  "phone": "01128713979",
+  "whatsapp": "01128713979",
+  "about": "عيادة ياقوت لزراعة وتجميل الأسنان في مصر الجديدة، شارع الحجاز.",
+  "logo": "assets/yaqout-dental-heliopolis.jpg",
+  "logo_fit": "contain",
+  "services": [
+    {
+      "title": "زراعة الأسنان",
+      "desc": "زراعة أسنان.",
+      "icon": "tooth"
+    },
+    {
+      "title": "تجميل الأسنان",
+      "desc": "تجميل الأسنان.",
+      "icon": "sparkle"
+    },
+    {
+      "title": "الكشف الشامل",
+      "desc": "كشف شامل وتشخيص دقيق وخطة علاج.",
+      "icon": "chat"
+    }
+  ],
+  "lead": "عيادة ياقوت لزراعة وتجميل الأسنان — ٤٠ شارع الحجاز، مصر الجديدة.",
+  "hero_h1": "زراعة وتجميل<br><span class=\"accent\">في مصر الجديدة</span>",
+  "palette": {
+    "palette_base": "rosewood",
+    "accent": "#3A3A3A",
+    "accentDeep": "#232323",
+    "gold": "#C9A227",
+    "gold2": "#B08F1E"
+  },
+  "meta_type": "Dentist",
+  "voice": "m",
+  "wa_text": "السلام عليكم، أنا جاي من الموقع وعايز أحجز كشف."
+}
