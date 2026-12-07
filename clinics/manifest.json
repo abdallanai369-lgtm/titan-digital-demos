@@ -666,10 +666,10 @@
  },
  {
   "slug": "dr-radwa-clinic",
-  "name": "Dr. Radwa Clinic",
+  "name": "د. رضوي كلينك",
   "name_latin": "Dr Radwa Clinic",
-  "area": "",
-  "specialty": "أسنان",
+  "area": "زهراء المعادي",
+  "specialty": "علاج طبيعي وتخسيس",
   "phone": "01554563921",
   "whatsapp": "01554563921",
   "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-radwa-clinic.html",
@@ -679,7 +679,7 @@
    "visit",
    "faq"
   ],
-  "generated_at": "2026-12-07T17:26:10+02:00"
+  "generated_at": "2026-12-07T18:18:11+02:00"
  },
  {
   "slug": "dr-rasha-mohandessin",
