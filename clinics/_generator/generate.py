@@ -275,7 +275,7 @@ def build_context(cfg, base_url):
         "hoursNote": cfg.get("hours_note") or "",
         "workDays": work_days,
         "visitNote": cfg.get("visit_note") or "",
-        "visitNav": "المكان والمواعيد" if (hours_rows or cfg.get("hours_note") or work_days) else "المكان",
+        "visitNav": ("المكان والمواعيد" if (hours_rows or cfg.get("hours_note")) else ("المكان وأيام العمل" if work_days else "المكان")),
         "visitHead": cfg.get("visit_head") or (("العيادة في " + area) if area else "المكان والمواعيد"),
         "visitSub": cfg.get("visit_sub") or (("، ".join([x for x in [area, city] if x])) + (" — " + cfg["hours_short"] if cfg.get("hours_short") else "")),
         "address": ('<span dir="auto">%s</span>' % cfg["address"]) if cfg.get("address") else "", "area": area, "areaLine": area_line,
