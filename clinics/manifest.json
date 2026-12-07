@@ -396,24 +396,6 @@
   "generated_at": "2026-12-07T15:11:24+02:00"
  },
  {
-  "slug": "aura-derma-6-october",
-  "name": "AURA Derma Clinic",
-  "name_latin": "AURA Derma Clinic",
-  "area": "6 أكتوبر",
-  "specialty": "جلدية وليزر",
-  "phone": "01007729159",
-  "whatsapp": "01007729159",
-  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/aura-derma-6-october.html",
-  "sections": [
-   "services",
-   "facts",
-   "booking",
-   "visit",
-   "faq"
-  ],
-  "generated_at": "2026-12-07T15:11:24+02:00"
- },
- {
   "slug": "ava-hadayek-ahram",
   "name": "Ava Clinic",
   "name_latin": "Ava Clinic",
@@ -476,24 +458,6 @@
   "phone": "01025540197",
   "whatsapp": "01025540197",
   "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/batal-elhekaya-mohandessin.html",
-  "sections": [
-   "services",
-   "facts",
-   "booking",
-   "visit",
-   "faq"
-  ],
-  "generated_at": "2026-12-07T15:11:24+02:00"
- },
- {
-  "slug": "bella-derma-laser-nutrition",
-  "name": "Bella Derma Laser Nutrition Clinic - عيادة بيلّا للجلدية و الليزر و ال",
-  "name_latin": "Bella Derma Laser Nutrition Clinic -",
-  "area": "الزيتون",
-  "specialty": "جلدية وليزر",
-  "phone": "01274705544",
-  "whatsapp": "01274705544",
-  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/bella-derma-laser-nutrition.html",
   "sections": [
    "services",
    "facts",
@@ -1186,24 +1150,6 @@
   "generated_at": "2026-12-07T15:11:24+02:00"
  },
  {
-  "slug": "mai-abdallah-obour",
-  "name": "Dr Mai Abdallah - دكتورة مي عبد الله",
-  "name_latin": "Dr Mai Abdallah -",
-  "area": "العبور",
-  "specialty": "جلدية وليزر",
-  "phone": "01094928007",
-  "whatsapp": "01094928007",
-  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/mai-abdallah-obour.html",
-  "sections": [
-   "services",
-   "facts",
-   "booking",
-   "visit",
-   "faq"
-  ],
-  "generated_at": "2026-12-07T15:11:24+02:00"
- },
- {
   "slug": "mai-fawzy-elkordi",
   "name": "Dr: Mai fawzy Elkordi clinic",
   "name_latin": "Mai fawzy Elkordi clinic",
@@ -1230,24 +1176,6 @@
   "phone": "01282061691",
   "whatsapp": "01282061691",
   "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/manal-soliman-shubra.html",
-  "sections": [
-   "services",
-   "facts",
-   "booking",
-   "visit",
-   "faq"
-  ],
-  "generated_at": "2026-12-07T15:11:24+02:00"
- },
- {
-  "slug": "marwa-hussein-obour",
-  "name": "Dr Marwa Hussein Clinic",
-  "name_latin": "Dr Marwa Hussein Clinic",
-  "area": "العبور",
-  "specialty": "علاج طبيعي وتأهيل",
-  "phone": "01066558085",
-  "whatsapp": "01066558085",
-  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/marwa-hussein-obour.html",
   "sections": [
    "services",
    "facts",
@@ -1573,24 +1501,6 @@
   "whatsapp": "01224389362",
   "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/sabah-hussein-hadayek-qobba.html",
   "sections": [
-   "facts",
-   "booking",
-   "visit",
-   "faq"
-  ],
-  "generated_at": "2026-12-07T15:11:24+02:00"
- },
- {
-  "slug": "smile-house-rod-el-farag",
-  "name": "Smile House Dental",
-  "name_latin": "Smile House Dental",
-  "area": "روض الفرج",
-  "specialty": "أسنان",
-  "phone": "01501566977",
-  "whatsapp": "01501566977",
-  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/smile-house-rod-el-farag.html",
-  "sections": [
-   "services",
    "facts",
    "booking",
    "visit",
