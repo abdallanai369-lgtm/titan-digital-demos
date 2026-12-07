@@ -1,0 +1,54 @@
+{
+  "slug": "smile-makers-mokattam",
+  "name_ar": "Smile Makers — صناع الابتسامة",
+  "name_latin": "Smile Makers",
+  "monogram": "SM",
+  "ref_name": "Smile Makers",
+  "ref_of": "لـ Smile Makers",
+  "specialty": "أسنان",
+  "specialty_long": "عيادة أسنان",
+  "area": "المقطم",
+  "city": "القاهرة",
+  "address": "قطعة ٧٥٦٩، الحي السادس، عمارة العهد، الدور الثاني، أمام مونجيني، شارع الجامعة الحديثة، الهضبة الوسطى، المقطم",
+  "phone": "01154598877",
+  "whatsapp": "01154598877",
+  "about": "عيادة Smile Makers لطب الأسنان في المقطم، مع أنظمة تقسيط للعلاج من ٣ شهور لحد ٦٠ شهر.",
+  "services": [
+    {
+      "title": "حشو العصب والكراون",
+      "desc": "بعد حشو العصب بيتركب الكراون لحماية الضرس.",
+      "icon": "tooth"
+    },
+    {
+      "title": "زراعة الأسنان",
+      "desc": "زراعة أسنان.",
+      "icon": "shield"
+    },
+    {
+      "title": "التركيبات",
+      "desc": "تركيبات ثابتة وأطقم متحركة.",
+      "icon": "layers"
+    },
+    {
+      "title": "أسنان الأطفال",
+      "desc": "علاج أسنان الأطفال.",
+      "icon": "sparkle"
+    },
+    {
+      "title": "الكشف والأشعة",
+      "desc": "كشف وأشعة لرؤية التسوس قبل ما يكبر.",
+      "icon": "needle"
+    },
+    {
+      "title": "تنظيف الأسنان",
+      "desc": "تنظيف وتلميع.",
+      "icon": "sparkle"
+    }
+  ],
+  "lead": "Smile Makers — أسنان في المقطم، الحي السادس، أمام مونجيني.",
+  "hero_h1": "أسنان<br><span class=\"accent\">في المقطم</span>",
+  "palette": "teal",
+  "meta_type": "Dentist",
+  "voice": "m",
+  "wa_text": "السلام عليكم، أنا جاي من الموقع وعايز أحجز كشف."
+}

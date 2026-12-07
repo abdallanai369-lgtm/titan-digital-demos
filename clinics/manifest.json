@@ -779,21 +779,22 @@
   },
   {
     "slug": "eltoka-physio-maadi",
-    "name": "Eltoka center for physiotherapy & obesity manegement",
-    "name_latin": "Eltoka center for physiotherapy & obesit",
+    "name": "مركز التقي للعلاج الطبيعي والتخسيس",
+    "name_latin": "Eltoka Center",
     "area": "المعادي",
-    "specialty": "علاج طبيعي وتأهيل",
+    "specialty": "علاج طبيعي وتخسيس",
     "phone": "01110008110",
-    "whatsapp": "01110008110",
+    "whatsapp": "01116752333",
     "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/eltoka-physio-maadi.html",
     "sections": [
+      "about",
       "services",
       "facts",
       "booking",
       "visit",
       "faq"
     ],
-    "generated_at": "2026-12-07T15:11:24+02:00"
+    "generated_at": "2026-12-07T19:57:14+02:00"
   },
   {
     "slug": "emam-physio-shubra",
@@ -1086,21 +1087,22 @@
   },
   {
     "slug": "jessy-beauty-mokattam",
-    "name": "Jessy Beauty clinic",
-    "name_latin": "Jessy Beauty clinic",
+    "name": "Jessy Beauty Clinic",
+    "name_latin": "Jessy Beauty Clinic",
     "area": "المقطم",
-    "specialty": "جلدية وليزر",
+    "specialty": "جلدية وتجميل",
     "phone": "01080163262",
     "whatsapp": "01080163262",
     "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/jessy-beauty-mokattam.html",
     "sections": [
+      "about",
       "services",
       "facts",
       "booking",
       "visit",
       "faq"
     ],
-    "generated_at": "2026-12-07T15:11:24+02:00"
+    "generated_at": "2026-12-07T19:57:14+02:00"
   },
   {
     "slug": "karma-nader-el-mankabady",
@@ -1520,7 +1522,7 @@
   },
   {
     "slug": "smile-makers-mokattam",
-    "name": "Smile Makers صناع الابتسامه",
+    "name": "Smile Makers — صناع الابتسامة",
     "name_latin": "Smile Makers",
     "area": "المقطم",
     "specialty": "أسنان",
@@ -1528,13 +1530,14 @@
     "whatsapp": "01154598877",
     "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/smile-makers-mokattam.html",
     "sections": [
+      "about",
       "services",
       "facts",
       "booking",
       "visit",
       "faq"
     ],
-    "generated_at": "2026-12-07T15:11:24+02:00"
+    "generated_at": "2026-12-07T19:57:14+02:00"
   },
   {
     "slug": "smile-shorouk",
@@ -2357,5 +2360,43 @@
       "faq"
     ],
     "generated_at": "2026-12-07T19:44:35+02:00"
+  },
+  {
+    "slug": "dr-amr-sadek-nozha",
+    "name": "د. عمرو صادق",
+    "name_latin": "Dr. Amr Sadek",
+    "area": "النزهة",
+    "specialty": "أسنان",
+    "phone": "01009944256",
+    "whatsapp": "01150805156",
+    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-amr-sadek-nozha.html",
+    "sections": [
+      "about",
+      "services",
+      "facts",
+      "booking",
+      "visit",
+      "faq"
+    ],
+    "generated_at": "2026-12-07T19:57:14+02:00"
+  },
+  {
+    "slug": "dr-eman-ibrahim-mokattam",
+    "name": "د. إيمان إبراهيم",
+    "name_latin": "Dr. Eman Ibrahim",
+    "area": "المقطم",
+    "specialty": "علاج طبيعي لصحة المرأة",
+    "phone": "01500175440",
+    "whatsapp": "01500175440",
+    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-eman-ibrahim-mokattam.html",
+    "sections": [
+      "about",
+      "services",
+      "facts",
+      "booking",
+      "visit",
+      "faq"
+    ],
+    "generated_at": "2026-12-07T19:57:14+02:00"
   }
 ]

@@ -1,0 +1,44 @@
+{
+  "slug": "jessy-beauty-mokattam",
+  "name_ar": "Jessy Beauty Clinic",
+  "name_latin": "Jessy Beauty Clinic",
+  "monogram": "JB",
+  "ref_name": "Jessy Beauty Clinic",
+  "ref_of": "لـ Jessy Beauty Clinic",
+  "specialty": "جلدية وتجميل",
+  "specialty_long": "عيادة جلدية وتجميل",
+  "area": "المقطم",
+  "city": "القاهرة",
+  "address": "شارع ٩ الرئيسي، ميدان النافورة، فوق ماء الذهب للعطور، الدور الأول، المقطم",
+  "phone": "01080163262",
+  "whatsapp": "01080163262",
+  "about": "Jessy Beauty Clinic في المقطم، للعناية بالبشرة والليزر، ومعاها د. مياسم زهران أخصائي الجلدية والتجميل.",
+  "services": [
+    {
+      "title": "تنظيف البشرة",
+      "desc": "جلسات تنظيف وعناية بالبشرة.",
+      "icon": "sparkle"
+    },
+    {
+      "title": "الليزر وإزالة الشعر",
+      "desc": "بجهاز Candela GentleMax Pro مع تبريد Zimmer.",
+      "icon": "needle"
+    },
+    {
+      "title": "تشخيص البشرة",
+      "desc": "تشخيص وتحديد الإجراء المناسب لكل حالة.",
+      "icon": "shield"
+    },
+    {
+      "title": "عناية بالبشرة مع د. مياسم زهران",
+      "desc": "جلدية وتجميل.",
+      "icon": "drop"
+    }
+  ],
+  "lead": "Jessy Beauty Clinic — جلدية وتجميل في المقطم، شارع ٩، ميدان النافورة.",
+  "hero_h1": "عناية بالبشرة وليزر<br><span class=\"accent\">في المقطم</span>",
+  "palette": "mauve",
+  "meta_type": "MedicalClinic",
+  "voice": "f",
+  "wa_text": "السلام عليكم، أنا جاية من الموقع وعايزة أحجز استشارة."
+}
