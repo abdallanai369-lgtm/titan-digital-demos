@@ -2203,5 +2203,100 @@
       "faq"
     ],
     "generated_at": "2026-12-07T19:38:08+02:00"
+  },
+  {
+    "slug": "bravo-dental-marg",
+    "name": "عيادة براڤو لطب الفم والأسنان",
+    "name_latin": "Bravo Dental Clinic",
+    "area": "المرج",
+    "specialty": "أسنان",
+    "phone": "01027384834",
+    "whatsapp": "01098750738",
+    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/bravo-dental-marg.html",
+    "sections": [
+      "about",
+      "services",
+      "facts",
+      "booking",
+      "visit",
+      "faq"
+    ],
+    "generated_at": "2026-12-07T19:41:52+02:00"
+  },
+  {
+    "slug": "dr-mai-abdallah-obour",
+    "name": "د. مي عبد الله",
+    "name_latin": "Dr. Mai Abdallah",
+    "area": "العبور",
+    "specialty": "جلدية وتجميل",
+    "phone": "01094928007",
+    "whatsapp": "01094928007",
+    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-mai-abdallah-obour.html",
+    "sections": [
+      "about",
+      "services",
+      "facts",
+      "booking",
+      "visit",
+      "faq"
+    ],
+    "generated_at": "2026-12-07T19:41:52+02:00"
+  },
+  {
+    "slug": "dr-mai-fawzy-marg",
+    "name": "د. مي فوزي الكردي",
+    "name_latin": "Dr. Mai Fawzy Elkordi",
+    "area": "المرج",
+    "specialty": "جلدية وتجميل",
+    "phone": "01211208085",
+    "whatsapp": "01211208085",
+    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-mai-fawzy-marg.html",
+    "sections": [
+      "about",
+      "services",
+      "facts",
+      "booking",
+      "visit",
+      "faq"
+    ],
+    "generated_at": "2026-12-07T19:41:52+02:00"
+  },
+  {
+    "slug": "dr-marwa-hussein-obour",
+    "name": "د. مروة حسين",
+    "name_latin": "Dr. Marwa Hussein",
+    "area": "العبور",
+    "specialty": "علاج طبيعي وتغذية",
+    "phone": "01066558085",
+    "whatsapp": "01066558085",
+    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-marwa-hussein-obour.html",
+    "sections": [
+      "about",
+      "services",
+      "facts",
+      "booking",
+      "visit",
+      "faq"
+    ],
+    "generated_at": "2026-12-07T19:41:52+02:00"
+  },
+  {
+    "slug": "physio-fight-marg",
+    "name": "مركز فيزيو فايت",
+    "name_latin": "Physio Fight Center",
+    "area": "المرج الجديدة",
+    "specialty": "علاج طبيعي وتغذية",
+    "phone": "01559984551",
+    "whatsapp": "01558502759",
+    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/physio-fight-marg.html",
+    "sections": [
+      "about",
+      "services",
+      "facts",
+      "booking",
+      "visit",
+      "faq"
+    ],
+    "generated_at": "2026-12-07T19:41:52+02:00"
   }
 ]
