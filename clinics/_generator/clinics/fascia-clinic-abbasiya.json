@@ -1,0 +1,53 @@
+{
+  "slug": "fascia-clinic-abbasiya",
+  "name_ar": "Fascia Clinic — د. عمرو علاء",
+  "name_latin": "Fascia Clinic",
+  "monogram": "FC",
+  "ref_name": "Fascia Clinic",
+  "ref_of": "لـ Fascia Clinic",
+  "specialty": "علاج طبيعي واستيوباثي",
+  "specialty_long": "مركز علاج طبيعي واستيوباثي",
+  "area": "العباسية",
+  "city": "القاهرة",
+  "address": "٨١ شارع العباسية، فوق بنك الإسكان والتعمير",
+  "phone": "01090508271",
+  "whatsapp": "01090508271",
+  "about": "Fascia Clinic مركز طبي متخصص في العلاج الطبيعي والاستيوباثي (الطب التقويمي)، والحجامة، والعلاج اليدوي، والإبر الصينية.",
+  "services": [
+    {
+      "title": "العلاج الطبيعي",
+      "desc": "جلسات علاج طبيعي.",
+      "icon": "shield"
+    },
+    {
+      "title": "الاستيوباثي",
+      "desc": "الطب التقويمي والاستيوباثي.",
+      "icon": "layers"
+    },
+    {
+      "title": "العلاج اليدوي",
+      "desc": "علاج يدوي.",
+      "icon": "drop"
+    },
+    {
+      "title": "الحجامة",
+      "desc": "جلسات حجامة.",
+      "icon": "sparkle"
+    },
+    {
+      "title": "الإبر الصينية",
+      "desc": "جلسات إبر صينية.",
+      "icon": "needle"
+    }
+  ],
+  "lead": "Fascia Clinic — علاج طبيعي واستيوباثي في العباسية، ٨١ شارع العباسية.",
+  "hero_h1": "علاج طبيعي واستيوباثي<br><span class=\"accent\">في العباسية</span>",
+  "palette": {
+    "palette_base": "green",
+    "accent": "#2F7A5E",
+    "accentDeep": "#245E48"
+  },
+  "meta_type": "MedicalClinic",
+  "voice": "m",
+  "wa_text": "السلام عليكم، أنا جاي من الموقع وعايز أحجز جلسة."
+}

@@ -505,39 +505,22 @@
   },
   {
     "slug": "dar-alshifa-sayeda-zeinab",
-    "name": "دار الشفاء للعلاج الطبيعي للكبار و التأهيل المكثف للاطفال دكتور أحمد ف",
-    "name_latin": "دار الشفاء للعلاج الطبيعي للكبار و التأه",
+    "name": "دار الشفاء للعلاج الطبيعي",
+    "name_latin": "Dar Al-Shifa Physiotherapy",
     "area": "السيدة زينب",
     "specialty": "علاج طبيعي وتأهيل",
     "phone": "01285858249",
     "whatsapp": "01285858249",
     "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dar-alshifa-sayeda-zeinab.html",
     "sections": [
+      "about",
       "services",
       "facts",
       "booking",
       "visit",
       "faq"
     ],
-    "generated_at": "2026-12-07T15:11:24+02:00"
-  },
-  {
-    "slug": "dar-alshifa-sheikh-zayed",
-    "name": "دار الشفاء للعلاج الطبيعي والتخسيس بالشيخ زايد",
-    "name_latin": "دار الشفاء للعلاج الطبيعي والتخسيس بالشي",
-    "area": "الشيخ زايد",
-    "specialty": "علاج طبيعي وتأهيل",
-    "phone": "01115519894",
-    "whatsapp": "01115519894",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dar-alshifa-sheikh-zayed.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:11:24+02:00"
+    "generated_at": "2026-12-07T19:38:08+02:00"
   },
   {
     "slug": "dental-house-omraneya",
@@ -1281,21 +1264,22 @@
   },
   {
     "slug": "mona-radwan-sayeda-zeinab",
-    "name": "Dr.Mona Radwan Clinic اخصائى الجلدية و التجميل",
-    "name_latin": "Dr.Mona Radwan Clinic",
+    "name": "د. منى رضوان",
+    "name_latin": "Dr. Mona Radwan",
     "area": "السيدة زينب",
-    "specialty": "جلدية وليزر",
+    "specialty": "جلدية وتجميل",
     "phone": "01110082994",
     "whatsapp": "01110082994",
     "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/mona-radwan-sayeda-zeinab.html",
     "sections": [
+      "about",
       "services",
       "facts",
       "booking",
       "visit",
       "faq"
     ],
-    "generated_at": "2026-12-07T15:11:24+02:00"
+    "generated_at": "2026-12-07T19:38:08+02:00"
   },
   {
     "slug": "montreal-zaytoun",
@@ -1317,21 +1301,22 @@
   },
   {
     "slug": "nashaat-sharabiya",
-    "name": "Dr Nashaat dental clinic نشأت مسعود لطب و جراحة الفم و الاسنان",
-    "name_latin": "Dr Nashaat dental clinic",
+    "name": "د. نشأت مسعود",
+    "name_latin": "Dr. Nashaat Masoud",
     "area": "الشرابية",
     "specialty": "أسنان",
     "phone": "01226776681",
     "whatsapp": "01226776681",
     "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/nashaat-sharabiya.html",
     "sections": [
+      "about",
       "services",
       "facts",
       "booking",
       "visit",
       "faq"
     ],
-    "generated_at": "2026-12-07T15:11:24+02:00"
+    "generated_at": "2026-12-07T19:38:08+02:00"
   },
   {
     "slug": "noor-elhayah-ain-shams",
@@ -2180,5 +2165,43 @@
       "faq"
     ],
     "generated_at": "2026-12-07T19:30:44+02:00"
+  },
+  {
+    "slug": "dental-star-obour",
+    "name": "Dental Star Clinic",
+    "name_latin": "Dental Star Clinic",
+    "area": "العبور",
+    "specialty": "أسنان",
+    "phone": "01118873975",
+    "whatsapp": "01118873975",
+    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dental-star-obour.html",
+    "sections": [
+      "about",
+      "services",
+      "facts",
+      "booking",
+      "visit",
+      "faq"
+    ],
+    "generated_at": "2026-12-07T19:38:08+02:00"
+  },
+  {
+    "slug": "fascia-clinic-abbasiya",
+    "name": "Fascia Clinic — د. عمرو علاء",
+    "name_latin": "Fascia Clinic",
+    "area": "العباسية",
+    "specialty": "علاج طبيعي واستيوباثي",
+    "phone": "01090508271",
+    "whatsapp": "01090508271",
+    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/fascia-clinic-abbasiya.html",
+    "sections": [
+      "about",
+      "services",
+      "facts",
+      "booking",
+      "visit",
+      "faq"
+    ],
+    "generated_at": "2026-12-07T19:38:08+02:00"
   }
 ]

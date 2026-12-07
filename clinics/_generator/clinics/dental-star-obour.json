@@ -1,0 +1,53 @@
+{
+  "slug": "dental-star-obour",
+  "name_ar": "Dental Star Clinic",
+  "name_latin": "Dental Star Clinic",
+  "monogram": "DS",
+  "ref_name": "Dental Star",
+  "ref_of": "لـ Dental Star",
+  "specialty": "أسنان",
+  "specialty_long": "عيادة أسنان",
+  "area": "العبور",
+  "city": "القاهرة",
+  "address": "مدينة العبور، الحي التاسع، سنتر الفيروز، متفرع من شارع الثقافة، بجوار المحلاوي ماركت",
+  "phone": "01118873975",
+  "whatsapp": "01118873975",
+  "about": "Dental Star Clinic عيادة متكاملة لكل ما يخص طب الأسنان، والصفحة بتعدّد خدماتها بنفسها.",
+  "services": [
+    {
+      "title": "خلع الأسنان",
+      "desc": "خلع أسنان.",
+      "icon": "tooth"
+    },
+    {
+      "title": "الحشو",
+      "desc": "حشو أسنان.",
+      "icon": "sparkle"
+    },
+    {
+      "title": "زراعة الأسنان",
+      "desc": "زراعة أسنان.",
+      "icon": "tooth"
+    },
+    {
+      "title": "التقويم",
+      "desc": "تقويم أسنان.",
+      "icon": "layers"
+    },
+    {
+      "title": "أسنان الأطفال",
+      "desc": "علاج أسنان الأطفال.",
+      "icon": "shield"
+    }
+  ],
+  "lead": "Dental Star Clinic — مدينة العبور، الحي التاسع، سنتر الفيروز.",
+  "hero_h1": "أسنان<br><span class=\"accent\">في العبور</span>",
+  "palette": {
+    "palette_base": "teal",
+    "accent": "#1F7A8C",
+    "accentDeep": "#175E6C"
+  },
+  "meta_type": "Dentist",
+  "voice": "m",
+  "wa_text": "السلام عليكم، أنا جاي من الموقع وعايز أحجز كشف."
+}
