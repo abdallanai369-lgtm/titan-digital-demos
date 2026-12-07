@@ -26,9 +26,12 @@ Config fields (everything optional except slug / name_ar / whatsapp or phone):
   phone           "01095299840"           -> tel: link and visit card
   whatsapp        "01095299840"           -> every WhatsApp button (wa.me)
   whatsapp_extra  ["01063590647"]         -> listed under the visit card only
-  hours           [{"days": "...", "time": "..."}, ...]
+  hours           [{"days": "...", "time": "..."}, ...]  (only with hours_source="own")
   hours_short     "يوميًا من ٩ ص لـ ١٠ م"  -> hero card headline
   hours_note      extra line under the hours table
+  hours_source    "own" = the clinic itself publishes these hours. Any other value,
+                  or a missing value, and the generator drops hours / hours_short /
+                  hours_note and reports a problem. A directory listing is NOT a source.
   services        [{"title": "...", "desc": "...", "icon": "laser"}, ...]
   services_head / services_sub / services_note
   facts           [{"title": "...", "desc": "...", "icon": "chat"}, ...]
@@ -92,6 +95,13 @@ PALETTES = {
                   stripLine="#D2E0CD", goldInk="#7C6A34", note="#7C8A80",
                   stepMuted="#B5C4B9", stepSmall="#94A69A", footerNote="#7E9084",
                   miniNote="#4B5F52", sub="#AABCB0", nav="#DCE9DE"),
+    "radwa": dict(bg="#F5F8FE", ink="#101A2B", muted="#5C6B85", line="#DCE4F2",
+                  dark="#071A3C", dark2="#0C2450", cream="#EAF1FC",
+                  accent="#0051D8", accentDeep="#003AA6", gold="#E8842B", gold2="#D2701B",
+                  tint="#EAF1FC", tintLine="#D2DFF6", stripBg="#E5EDFC", stripInk="#27406B",
+                  stripLine="#CBDCF5", goldInk="#9A5A12", note="#6F7F99",
+                  stepMuted="#B7C5DC", stepSmall="#95A6C1", footerNote="#8A9BB6",
+                  miniNote="#3A4E70", sub="#A7B7CE", nav="#E3EBF9"),
 }
 
 ICONS = {
@@ -158,13 +168,18 @@ def auto_facts(cfg):
     facts = []
     if cfg.get("whatsapp"):
         facts.append({"icon": "chat", "title": "حجز على واتساب",
-                      "desc": "الحجز والاستفسار على واتساب على طول، من غير مكالمات."})
+                      "desc": "الحجز والاستفسار على واتساب على طول."})
     if cfg.get("hours"):
         facts.append({"icon": "clock", "title": "مواعيد معلنة",
                       "desc": cfg.get("hours_short") or "المواعيد موجودة تحت."})
     if cfg.get("address"):
-        facts.append({"icon": "pin", "title": "مكان محدد",
-                      "desc": "%s — %s." % (cfg.get("area", ""), cfg.get("city", "")) if cfg.get("area") else cfg["address"]})
+        if cfg.get("area") and cfg.get("city"):
+            _place = "%s — %s." % (cfg["area"], cfg["city"])
+        elif cfg.get("area"):
+            _place = "%s." % cfg["area"]
+        else:
+            _place = cfg["address"]
+        facts.append({"icon": "pin", "title": "مكان محدد", "desc": _place})
     if cfg.get("services"):
         facts.append({"icon": "layers", "title": "خدمات في مكان واحد",
                       "desc": "الخدمات اللي بتقدمها العيادة موجودة فوق بالتفصيل."})
@@ -177,7 +192,7 @@ def auto_faq(cfg):
         faq.append({"q": "إزاي أحجز؟",
                     "a": "ابعت رسالة واتساب على %s وهنرد عليك ونحدد الميعاد." % cfg.get("phone") or cfg.get("whatsapp")})
     if cfg.get("address"):
-        faq.append({"q": "فين مكان العيادة؟", "a": cfg["address"]})
+        faq.append({"q": "فين مكان العيادة؟", "a": '<span dir="auto">%s</span>' % cfg["address"]})
     if cfg.get("hours_short"):
         faq.append({"q": "مواعيد العمل إيه؟", "a": cfg["hours_short"]})
     return faq
@@ -208,7 +223,9 @@ def build_context(cfg, base_url):
 
     services = []
     for s in cfg.get("services", []) or []:
-        services.append({"title": s.get("title", ""), "desc": s.get("desc", ""),
+        _d = (s.get("desc") or "").strip()
+        services.append({"title": s.get("title", ""), "desc": _d,
+                         "descHtml": ("<p>%s</p>" % _d) if _d else "",
                          "icon": ICONS.get(s.get("icon", DEFAULT_ICON), ICONS[DEFAULT_ICON])})
     facts = []
     for s in (cfg.get("facts") or auto_facts(cfg)):
@@ -217,6 +234,7 @@ def build_context(cfg, base_url):
     faq = cfg.get("faq") or auto_faq(cfg)
 
     hours_rows = [{"days": h.get("days", ""), "time": h.get("time", "")} for h in cfg.get("hours", []) or []]
+    work_days = cfg.get("work_days") or ""
     area_line = "، ".join([x for x in [area, city] if x])
     badge = cfg.get("badge") or area_line
     hero_h1 = cfg.get("hero_h1") or ("%s<br><span class=\"accent\">في %s</span>" % (specialty_long or name_ar, area) if area else (specialty_long or name_ar))
@@ -230,8 +248,10 @@ def build_context(cfg, base_url):
     if phone:
         ld["telephone"] = phone_intl
     if cfg.get("address"):
-        ld["address"] = {"@type": "PostalAddress", "streetAddress": cfg["address"],
-                         "addressLocality": area_line or "القاهرة", "addressCountry": "EG"}
+        addr = {"@type": "PostalAddress", "streetAddress": cfg["address"], "addressCountry": "EG"}
+        if area_line:
+            addr["addressLocality"] = area_line
+        ld["address"] = addr
     if area_line:
         ld["areaServed"] = area_line
 
@@ -247,29 +267,54 @@ def build_context(cfg, base_url):
         "services": services, "facts": facts, "faq": faq, "hours": hours_rows,
         "servicesHead": cfg.get("services_head") or "الخدمات",
         "servicesSub": cfg.get("services_sub") or ("الخدمات اللي بتقدمها %s." % ref_name),
-        "servicesNote": cfg.get("services_note") or "الخدمات من صفحة العيادة نفسها. التفاصيل والأسعار بتتأكد مع العيادة على واتساب.",
+        "servicesNote": cfg.get("services_note") or "الأسعار والتفاصيل بتتأكد مع العيادة على واتساب.",
         "whyHead": cfg.get("why_head") or ("%s — المعلومات الأساسية" % name_ar),
-        "whySub": cfg.get("why_sub") or "كل اللي مكتوب هنا منشور على صفحة العيادة.",
+        "whySub": cfg.get("why_sub") or "أهم حاجات محتاجة تعرفها قبل ما تحجز.",
         "hoursShort": cfg.get("hours_short") or "",
         "hoursLine2": cfg.get("hours_line2") or (("الحجز والاستفسار على واتساب " + phone) if wa else ""),
         "hoursNote": cfg.get("hours_note") or "",
+        "workDays": work_days,
         "visitNote": cfg.get("visit_note") or "",
+        "visitNav": "المكان والمواعيد" if (hours_rows or cfg.get("hours_note") or work_days) else "المكان",
         "visitHead": cfg.get("visit_head") or (("العيادة في " + area) if area else "المكان والمواعيد"),
         "visitSub": cfg.get("visit_sub") or (("، ".join([x for x in [area, city] if x])) + (" — " + cfg["hours_short"] if cfg.get("hours_short") else "")),
-        "address": cfg.get("address", ""), "area": area, "areaLine": area_line,
-        "bookPill": cfg.get("book_pill") or ("بالحجز المسبق" if cfg.get("whatsapp") else ""),
+        "address": ('<span dir="auto">%s</span>' % cfg["address"]) if cfg.get("address") else "", "area": area, "areaLine": area_line,
+        "bookPill": (cfg["book_pill"] if cfg.get("book_pill") is not None else ("بالحجز المسبق" if cfg.get("whatsapp") else "")),
         "stepsHead": cfg.get("steps_head") or v["stepsHead"],
-        "stepsSub": cfg.get("steps_sub") or "من غير مكالمات طويلة ومن غير انتظار.",
-        "step1Title": v["step1Title"], "step1Desc": v["step1Desc"],
+        "stepsSub": cfg.get("steps_sub") or "خطوات بسيطة، والحجز كله على واتساب.",
+        "step1Title": v["step1Title"], "step1Desc": cfg.get("step1_desc") or (
+            v["step1Desc"] if cfg.get("services") else
+            ("اكتبي اسمك واسألي عن أي حاجة محتاجة تعرفيها، وهنرد عليك في أسرع وقت." if voice_words(cfg.get("voice"))["cta"].startswith("احجزي")
+             else "اكتب اسمك واسأل عن أي حاجة محتاج تعرفها، وهنرد عليك في أسرع وقت.")),
         "step2Title": v["step2Title"], "step2Desc": v["step2Desc"],
-        "step3Title": v["step3Title"], "step3Desc": v["step3Desc"].replace("{area}", area or "العيادة"),
-        "stepsSmall": cfg.get("steps_small") or (("الرقم: %s — نفس رقم العيادة المنشور." % phone) if phone else ""),
+        "step3Title": v["step3Title"], "step3Desc": cfg.get("step3_desc") or (
+            v["step3Desc"].replace("{area}", area or "العيادة") if cfg.get("hours") else
+            ("العيادة في %s — العنوان تحت." % area if area else "العيادة — العنوان تحت.")),
+        "stepsSmall": cfg.get("steps_small") or (("الرقم: %s" % phone) if phone else ""),
         "cta": v["cta"], "ctaShort": v["ctaShort"], "ctaLong": v["ctaLong"], "ctaPhone": v["ctaPhone"],
         "finalHead": cfg.get("final_head") or v["finalHead"],
-        "finalSub": cfg.get("final_sub") or "الحجز والاستفسار على واتساب على الرقم المنشور على صفحة العيادة.",
+        "finalSub": cfg.get("final_sub") or (("الحجز والاستفسار على واتساب على %s." % phone) if phone else "الحجز والاستفسار على واتساب."),
         "footerLine": cfg.get("footer_line") or ((" · ".join([x for x in [area_line, phone] if x]))),
     }
     # flags
+    ctx["hasHoursCard"] = bool(hours_rows or cfg.get("hours_note") or cfg.get("visit_note") or work_days)
+    _about = (cfg.get("about") or "").strip()
+    ctx["about"] = bool(_about)
+    ctx["aboutText"] = _about
+    ctx["aboutKicker"] = cfg.get("about_kicker") or "عن العيادة"
+    ctx["aboutHead"] = cfg.get("about_head") or ("عن " + (cfg.get("ref_name") or name_ar))
+    _map = cfg.get("map_url") or ""
+    if not _map and cfg.get("address"):
+        _q = "، ".join([x for x in [cfg["address"], area, city] if x])
+        _map = "https://www.google.com/maps/search/?api=1&query=" + quote(_q)
+    ctx["mapUrl"] = _map
+    ctx["mapLabel"] = cfg.get("map_label") or "الموقع على الخريطة"
+    ctx["footNote"] = cfg.get("footer_note") or "إعداد الصفحة: TITAN Digital"
+    ctx["demoStrip"] = bool(cfg.get("demo_strip"))
+    ctx["logoContain"] = cfg.get("logo_fit", "") == "contain"
+    ctx["logoHeader"] = "" if ctx["logoContain"] else cfg.get("logo", "")
+    ctx["logoUrl"] = cfg.get("logo", "")
+    ctx["noLogo"] = not bool(cfg.get("logo"))
     ctx["wa"] = bool(wa_href)
     ctx["phoneNoWa"] = bool(phone_intl) and not wa_href
     ctx["servicesFlag"] = bool(services)
@@ -317,10 +362,11 @@ def render(tpl, ctx):
         key, body = m.group(1).strip(), m.group(2)
         return body if ctx.get(key) else ""
 
+    # innermost-first so nested IF blocks resolve correctly
     prev = None
     while prev != tpl:
         prev = tpl
-        tpl = re.sub(r"<!--IF\s+(\w+)-->(.*?)<!--/IF-->", cond, tpl, flags=re.S)
+        tpl = re.sub(r"<!--IF\s+(\w+)-->((?:(?!<!--IF\s).)*?)<!--/IF-->", cond, tpl, flags=re.S)
 
     def tok(m):
         k = m.group(1)
@@ -351,6 +397,10 @@ def main():
     for fn in files:
         with open(os.path.join(args.configs, fn), encoding="utf-8") as f:
             cfg = json.load(f)
+        if (cfg.get("hours") or cfg.get("hours_short") or cfg.get("hours_note")) and cfg.get("hours_source") != "own":
+            problems.append("%s: hours present without hours_source='own' -> dropped" % fn)
+            for k in ("hours", "hours_short", "hours_note", "hours_line2"):
+                cfg.pop(k, None)
         for req in ("slug", "name_ar"):
             if not cfg.get(req):
                 problems.append("%s: missing %s" % (fn, req))
@@ -363,8 +413,8 @@ def main():
             problems.append("%s: unresolved tokens %s" % (fn, sorted(set(left))))
         if "<!--IF" in html or "<!--EACH" in html:
             problems.append("%s: unrendered block markers" % fn)
-        if "نموذج مقترح من" not in html:
-            problems.append("%s: missing demo label" % fn)
+        if "TITAN Digital" not in html:
+            problems.append("%s: missing TITAN attribution line" % fn)
         out_path = os.path.join(args.out, cfg["slug"] + ".html")
         with open(out_path, "w", encoding="utf-8") as f:
             f.write(html)
@@ -377,7 +427,7 @@ def main():
             "phone": cfg.get("phone", ""),
             "whatsapp": cfg.get("whatsapp", ""),
             "url": ctx["url"],
-            "sections": [k for k in ("services", "facts", "booking", "visit", "faq") if ctx.get(k)],
+            "sections": [k for k in ("about", "services", "facts", "booking", "visit", "map", "faq") if ctx.get(k)],
             "generated_at": datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds"),
         })
         print("%-22s %6.1f KB  %s" % (cfg["slug"] + ".html", len(html.encode()) / 1024, ctx["url"]))

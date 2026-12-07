@@ -72,7 +72,7 @@ nav.main-nav a:hover::after{width:100%}
 .badge{display:inline-flex;align-items:center;gap:.45rem;background:var(--a10);border:1px solid var(--a28);color:var(--rose-deep);font-weight:800;font-size:.82rem;padding:.35rem 1rem;border-radius:999px}
 .badge svg{width:15px;height:15px}
 .hero h1{font-size:clamp(1.85rem,5vw,2.9rem);font-weight:900;line-height:1.4;margin:.9rem 0 .5rem;letter-spacing:-.3px}
-.hero h1 .accent{color:var(--rose);background:linear-gradient(transparent 78%,var(--g55) 78%)}
+.hero h1 .accent{color:var(--rose);background:linear-gradient(var(--g55),var(--g55)) no-repeat 0 100%/100% .13em}
 .hero .lead{color:var(--muted);font-size:1.03rem;max-width:34rem}
 .hero-ctas{display:flex;gap:.7rem;margin-top:1.5rem;flex-wrap:wrap}
 .hours-card{margin-top:1.4rem;background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:var(--radius);padding:.9rem 1.1rem;display:flex;align-items:center;gap:.9rem;flex-wrap:wrap}
@@ -88,7 +88,14 @@ nav.main-nav a:hover::after{width:100%}
 .art::after{content:"";position:absolute;inset:19%;border-radius:50%;border:1px solid var(--a28)}
 .art .mono{font-family:"Marcellus",Georgia,serif;font-size:clamp(2.6rem,7.5vw,4rem);color:var(--rose-deep);letter-spacing:.05em;position:relative;z-index:1}
 .art .ring{position:absolute;inset:0;border-radius:50%;border:1px solid var(--g35);transform:scale(1.06)}
-@media (max-width:860px){.hero-inner{grid-template-columns:1fr;text-align:center}.hero .lead{margin-inline:auto}.hero-ctas,.hours-card{justify-content:center}.pill-book{margin-inline-start:0}.art{width:min(62%,230px);order:-1}}
+.brand .mark.logo{background:none;object-fit:cover;border-radius:11px;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.brand .mark.logo.logo-contain{width:auto;max-width:190px;height:34px;padding:4px 7px;background:#fff;object-fit:contain;border-radius:9px;box-shadow:0 2px 10px rgba(0,0,0,.22)}
+.art .logo-mono{width:100%;height:100%;aspect-ratio:1;object-fit:cover;border-radius:30%;position:relative;z-index:1}
+.art.logo-art{width:min(58%,210px);border-radius:30%;background:linear-gradient(150deg,var(--tint),var(--cream));box-shadow:0 0 0 7px #fff,0 22px 46px -24px rgba(6,26,60,.42);overflow:hidden}
+.art.logo-art::before,.art.logo-art::after,.art.logo-art .ring{display:none}
+.art.logo-art.logo-contain{background:#fff;padding:0;width:min(62%,230px)}
+.art.logo-art.logo-contain .logo-mono{aspect-ratio:auto;object-fit:contain;border-radius:0;height:auto;width:100%;max-height:100%}
+@media (max-width:860px){.hero-inner{grid-template-columns:1fr;text-align:center}.hero .lead{margin-inline:auto}.hero-ctas,.hours-card{justify-content:center}.pill-book{margin-inline-start:0}.art{width:min(62%,230px);margin-top:1.7rem}}
 
 /* section head */
 .sec-head{text-align:center;max-width:640px;margin:0 auto 2.2rem}
@@ -99,6 +106,10 @@ nav.main-nav a:hover::after{width:100%}
 
 /* services */
 .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:1rem}
+.about-card{max-width:780px;margin-inline:auto;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:1.5rem 1.4rem;text-align:center}
+.about-card p{color:var(--muted);font-size:.98rem;line-height:2}
+.map-link{display:inline-flex;align-items:center;gap:.4rem;margin-top:1rem;font-weight:800;font-size:.85rem;color:var(--rose-deep);text-decoration:none;border-bottom:1px solid var(--a28);padding-bottom:2px}
+.map-link svg{width:16px;height:16px}
 .service-card{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.35rem 1.15rem;transition:transform .18s ease,box-shadow .18s ease,border-color .2s}
 .service-card::before{content:"";position:absolute;top:0;inset-inline-start:0;width:100%;height:3px;background:linear-gradient(90deg,var(--rose),var(--gold-2));transform:scaleX(0);transition:transform .3s ease}
 .service-card:hover{transform:translateY(-4px);box-shadow:0 14px 30px -18px rgba(58,38,28,.45);border-color:var(--tint-line)}
@@ -159,7 +170,7 @@ details{background:var(--card);border:1px solid var(--line);border-radius:14px;p
 details[open]{border-color:var(--gold-2)}
 summary{cursor:pointer;font-weight:800;font-size:.97rem;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:1rem}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--rose);font-size:1.3rem;font-weight:700;line-height:1}
+summary::after{content:"+";color:var(--rose);font-size:1.15rem;font-weight:700;line-height:1;flex:0 0 auto;width:1.55rem;height:1.55rem;display:grid;place-items:center;border-radius:50%;background:var(--g18);border:1px solid var(--g40)}
 details[open] summary::after{content:"−"}
 details p{color:var(--muted);font-size:.9rem;margin-top:.6rem}
 
@@ -170,7 +181,7 @@ details p{color:var(--muted);font-size:.9rem;margin-top:.6rem}
 .final-cta .btn{margin-inline:auto}
 
 /* footer */
-footer{background:var(--dark);color:{{stepSmall}};padding:1.8rem 0 2rem;text-align:center;font-size:.84rem;border-top:2px solid var(--gold-2);margin-top:0}
+footer{background:var(--dark);color:{{stepSmall}};padding:1.8rem 0 5.5rem;text-align:center;font-size:.84rem;border-top:2px solid var(--gold-2);margin-top:0}
 footer .fname{font-family:"Marcellus",Georgia,serif;color:var(--cream);font-size:1.2rem;letter-spacing:.05em;margin-bottom:.4rem}
 footer .fnote{margin-top:.9rem;font-size:.78rem;color:{{footerNote}};max-width:640px;margin-inline:auto;line-height:1.8}
 footer a{color:var(--gold)}
@@ -186,19 +197,20 @@ footer a:hover{text-decoration:underline}
 
 ::selection{background:var(--dark);color:var(--cream)}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--rose);outline-offset:3px;border-radius:6px}
-.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
-.reveal.in{opacity:1;transform:none}
+.reveal{transition:opacity .6s ease,transform .6s ease}
+html.anim .reveal{opacity:0;transform:translateY(14px)}
+html.anim .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.wa-float::after{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-<div class="demo-strip">نموذج مقترح من <b>TITAN Digital</b> — تصميم تجريبي، مش الموقع الرسمي {{ofClinic}}</div>
+<!--IF demoStrip--><div class="demo-strip">نموذج مقترح من <b>TITAN Digital</b> — تصميم تجريبي، مش الموقع الرسمي {{ofClinic}}</div><!--/IF-->
 
 <header>
   <div class="container header-inner">
     <a class="brand" href="#top">
-      <span class="mark">{{monogram}}</span>
+      <!--IF logoHeader--><img class="mark logo" src="{{logoHeader}}" alt="{{nameLatin}}" /><!--/IF--><!--IF noLogo--><span class="mark">{{monogram}}</span><!--/IF-->
       <span>
         <span class="name">{{nameLatin}}</span>
         <span class="sub">{{specialty}}</span>
@@ -208,7 +220,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
       <!--IF services--><a href="#services">الخدمات</a><!--/IF-->
       <!--IF facts--><a href="#why">ليه {{nameShort}}</a><!--/IF-->
       <!--IF wa--><a href="#booking">الحجز</a><!--/IF-->
-      <!--IF visit--><a href="#visit">المكان والمواعيد</a><!--/IF-->
+      <!--IF visit--><a href="#visit">{{visitNav}}</a><!--/IF-->
       <!--IF faq--><a href="#faq">أسئلة</a><!--/IF-->
     </nav>
     <div class="header-actions">
@@ -222,10 +234,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   <section class="hero">
     <div class="container hero-inner">
       <div>
+        <!--IF badgeText-->
         <span class="badge">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
           {{badgeText}}
         </span>
+        <!--/IF-->
         <h1>{{heroH1}}</h1>
         <p class="lead">{{lead}}</p>
         <div class="hero-ctas">
@@ -244,9 +258,21 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
         </div>
         <!--/IF-->
       </div>
-      <div class="art" aria-hidden="true"><span class="ring"></span><span class="mono">{{monogram}}</span></div>
+      <div class="art<!--IF logoUrl--> logo-art<!--/IF--><!--IF logoContain--> logo-contain<!--/IF-->" aria-hidden="true"><span class="ring"></span><!--IF logoUrl--><img class="logo-mono" src="{{logoUrl}}" alt="" /><!--/IF--><!--IF noLogo--><span class="mono">{{monogram}}</span><!--/IF--></div>
     </div>
   </section>
+
+  <!--IF about-->
+  <section id="about">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="kicker">{{aboutKicker}}</span>
+        <h2>{{aboutHead}}</h2>
+      </div>
+      <div class="about-card reveal"><p>{{aboutText}}</p></div>
+    </div>
+  </section>
+  <!--/IF-->
 
   <!--IF services-->
   <section id="services">
@@ -261,7 +287,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
         <article class="service-card reveal">
           <span class="icon">{{icon}}</span>
           <h3>{{title}}</h3>
-          <p>{{desc}}</p>
+          {{descHtml}}
         </article>
         <!--/EACH-->
       </div>
@@ -316,7 +342,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   <section id="visit">
     <div class="container">
       <div class="sec-head reveal">
-        <span class="kicker">المكان والمواعيد</span>
+        <span class="kicker">{{visitNav}}</span>
         <h2>{{visitHead}}</h2>
         <p>{{visitSub}}</p>
       </div>
@@ -326,6 +352,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
           <h3>العنوان</h3>
           <p class="addr">{{address}}</p>
           <!--/IF-->
+          <!--IF mapUrl--><a class="map-link" href="{{mapUrl}}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg>{{mapLabel}}</a><!--/IF-->
           <!--IF area-->
           <div class="info-row">
             <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
@@ -346,16 +373,20 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
           <!--/IF-->
           <!--IF wa--><a class="btn btn-rose" href="{{waHref}}" target="_blank" rel="noopener">{{cta}}</a><!--/IF-->
         </div>
-        <div class="card hours-card-2 reveal">
+        <!--IF hasHoursCard--><div class="card hours-card-2 reveal">
           <!--IF hours-->
           <h3>المواعيد</h3>
           <ul class="hours-list">
             <!--EACH hours--><li><b>{{days}}</b><span>{{time}}</span></li><!--/EACH-->
           </ul>
           <!--/IF-->
+          <!--IF workDays-->
+          <h3>أيام العمل</h3>
+          <ul class="hours-list"><li><b>{{workDays}}</b></li></ul>
+          <!--/IF-->
           <!--IF hoursNote--><div class="mini-note">{{hoursNote}}</div><!--/IF-->
           <!--IF visitNote--><div class="mini-note">{{visitNote}}</div><!--/IF-->
-        </div>
+        </div><!--/IF-->
       </div>
     </div>
   </section>
@@ -370,7 +401,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
       </div>
       <div class="faq">
         <!--EACH faq-->
-        <details>
+        <details open>
           <summary>{{q}}</summary>
           <p>{{a}}</p>
         </details>
@@ -397,7 +428,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   <div class="container">
     <div class="fname">{{nameLatin}}</div>
     <div>{{footerLine}}</div>
-    <p class="fnote">نموذج مقترح من TITAN Digital — تصميم تجريبي اتعمل من المعلومات المنشورة على صفحة {{refName}} العامة. مش الموقع الرسمي، ومفيش أي أسعار أو تقييمات أو صور مرضى من عندنا.</p>
+    <!--IF footNote--><p class="fnote">{{footNote}}</p><!--/IF-->
   </div>
 </footer>
 
@@ -406,9 +437,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 <script>
 (function(){
   var els=document.querySelectorAll('.reveal');
-  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+  function showAll(){els.forEach(function(e){e.classList.add('in')})}
+  if(!('IntersectionObserver' in window)){showAll();return;}
+  document.documentElement.classList.add('anim');
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -8% 0px'});
   els.forEach(function(e){io.observe(e)});
+  setTimeout(showAll,1200);
 })();
 </script>
 </body>
