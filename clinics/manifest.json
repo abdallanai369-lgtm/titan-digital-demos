@@ -144,24 +144,6 @@
     "generated_at": "2026-12-07T15:11:24+02:00"
   },
   {
-    "slug": "alaa-shalbi-darb-ahmar",
-    "name": "مركز د/ علاء شلبي للسمنة والنحافة والعلاج الطبيعي - Alaa Shalbi clinic",
-    "name_latin": "Alaa Shalbi clinic",
-    "area": "الدرب الأحمر",
-    "specialty": "علاج طبيعي وتأهيل",
-    "phone": "01065871674",
-    "whatsapp": "01065871674",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/alaa-shalbi-darb-ahmar.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:11:24+02:00"
-  },
-  {
     "slug": "aman-nozha",
     "name": "Aman clinic",
     "name_latin": "Aman clinic",
@@ -1082,24 +1064,6 @@
     "generated_at": "2026-12-07T15:11:24+02:00"
   },
   {
-    "slug": "hemaya-dental-rehab",
-    "name": "Hemaya Dental Center",
-    "name_latin": "Hemaya Dental Center",
-    "area": "الرحاب",
-    "specialty": "أسنان",
-    "phone": "01141107444",
-    "whatsapp": "01141107444",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/hemaya-dental-rehab.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:11:24+02:00"
-  },
-  {
     "slug": "hosam-jenwah-matareya",
     "name": "Dr/Hosam jenwah - مركز الخبراء للعلاج الطبيعي",
     "name_latin": "Hosam jenwah -",
@@ -1206,23 +1170,6 @@
       "faq"
     ],
     "generated_at": "2026-12-07T16:34:50+02:00"
-  },
-  {
-    "slug": "maghraby-skin-nutrition",
-    "name": "Maghraby Skin & Nutrition Clinic عيادة المغربي للتجميل والتغذية",
-    "name_latin": "Maghraby Skin & Nutrition Clinic",
-    "area": "الزمالك",
-    "specialty": "جلدية وليزر",
-    "phone": "01002588170",
-    "whatsapp": "01002588170",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/maghraby-skin-nutrition.html",
-    "sections": [
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:11:24+02:00"
   },
   {
     "slug": "mai-fawzy-elkordi",
@@ -1703,24 +1650,6 @@
     "phone": "01069765788",
     "whatsapp": "01069765788",
     "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/super-smiles-4-kids.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:11:24+02:00"
-  },
-  {
-    "slug": "tadros-zaytoun",
-    "name": "Dr. Tadros Dental Clinic",
-    "name_latin": "Dr. Tadros Dental Clinic",
-    "area": "الزيتون",
-    "specialty": "أسنان",
-    "phone": "01116977779",
-    "whatsapp": "01116977779",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/tadros-zaytoun.html",
     "sections": [
       "services",
       "facts",
