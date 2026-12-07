@@ -1,1889 +1,1889 @@
 [
-  {
-    "slug": "derma-allen",
-    "name": "ديرما ألين",
-    "name_latin": "Derma Allen",
-    "area": "شبرا",
-    "specialty": "جلدية وتجميل وليزر",
-    "phone": "01095299840",
-    "whatsapp": "01095299840",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/derma-allen.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T14:57:38+02:00"
-  },
-  {
-    "slug": "dr-hasan-dental",
-    "name": "د. حسن للأسنان",
-    "name_latin": "Dr. Hasan Dental",
-    "area": "مدينة نصر",
-    "specialty": "أسنان",
-    "phone": "01159097078",
-    "whatsapp": "01159097078",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-hasan-dental.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T14:57:38+02:00"
-  },
-  {
-    "slug": "dr-sara-elsisi",
-    "name": "د. سارة السيسي",
-    "name_latin": "Dr. Sara Elsisi",
-    "area": "العباسية",
-    "specialty": "جلدية وتجميل وليزر",
-    "phone": "01220722774",
-    "whatsapp": "01220722774",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-sara-elsisi.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T14:57:38+02:00"
-  },
-  {
-    "slug": "laser-madness",
-    "name": "ليزر مادنس",
-    "name_latin": "Laser Madness",
-    "area": "الزمالك",
-    "specialty": "ليزر وجلدية",
-    "phone": "01274464412",
-    "whatsapp": "01274464412",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/laser-madness.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T14:57:38+02:00"
-  },
-  {
-    "slug": "physio-masr",
-    "name": "فيزيو مصر",
-    "name_latin": "Physio Masr",
-    "area": "المقطم",
-    "specialty": "علاج طبيعي وتأهيل",
-    "phone": "01208444124",
-    "whatsapp": "01208444124",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/physio-masr.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T14:57:38+02:00"
-  },
-  {
-    "slug": "al-massoud",
-    "name": "Al Massoud",
-    "name_latin": "Al Massoud",
-    "area": "مصر القديمة",
-    "specialty": "أسنان",
-    "phone": "01145526942",
-    "whatsapp": "01145526942",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/al-massoud.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "al-nokhba-center",
-    "name": "Al Nokhba Center مركز النخبة",
-    "name_latin": "Al Nokhba Center",
-    "area": "جسر السويس",
-    "specialty": "علاج طبيعي وتأهيل",
-    "phone": "01118840044",
-    "whatsapp": "01118840044",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/al-nokhba-center.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "alaa-shalbi-clinic",
-    "name": "مركز د/ علاء شلبي للسمنة والنحافة والعلاج الطبيعي - Alaa Shalbi clinic",
-    "name_latin": "Alaa Shalbi clinic",
-    "area": "الدرب الأحمر",
-    "specialty": "علاج طبيعي وتأهيل",
-    "phone": "01065871674",
-    "whatsapp": "01065871674",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/alaa-shalbi-clinic.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "aman-clinic",
-    "name": "Aman clinic",
-    "name_latin": "Aman clinic",
-    "area": "النزهة",
-    "specialty": "جلدية وليزر",
-    "phone": "01156040960",
-    "whatsapp": "01156040960",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/aman-clinic.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "aphro-derma-clinic",
-    "name": "Aphro Derma Clinic",
-    "name_latin": "Aphro Derma Clinic",
-    "area": "مصر الجديدة",
-    "specialty": "جلدية وليزر",
-    "phone": "01026449147",
-    "whatsapp": "01026449147",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/aphro-derma-clinic.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "apple-skin-laser-clinic",
-    "name": "Apple Skin Laser Clinic",
-    "name_latin": "Apple Skin Laser Clinic",
-    "area": "النزهة",
-    "specialty": "جلدية وليزر",
-    "phone": "01143030307",
-    "whatsapp": "01143030307",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/apple-skin-laser-clinic.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "arga-dental-clinic",
-    "name": "ARGA Dental Clinic",
-    "name_latin": "ARGA Dental Clinic",
-    "area": "مدينة نصر",
-    "specialty": "أسنان",
-    "phone": "01146063272",
-    "whatsapp": "01146063272",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/arga-dental-clinic.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "asnan-clinic",
-    "name": "Asnan clinic",
-    "name_latin": "Asnan clinic",
-    "area": "مدينة السلام",
-    "specialty": "أسنان",
-    "phone": "01022599183",
-    "whatsapp": "01022599183",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/asnan-clinic.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "asnan-dental-clinic",
-    "name": "Asnan Dental Clinic د.أحمد إبراهيم حسنين",
-    "name_latin": "Asnan Dental Clinic",
-    "area": "الوراق",
-    "specialty": "أسنان",
-    "phone": "01021024235",
-    "whatsapp": "01021024235",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/asnan-dental-clinic.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "aura-derma-clinic",
-    "name": "AURA Derma Clinic",
-    "name_latin": "AURA Derma Clinic",
-    "area": "6 أكتوبر",
-    "specialty": "جلدية وليزر",
-    "phone": "01007729159",
-    "whatsapp": "01007729159",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/aura-derma-clinic.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "ava-clinic",
-    "name": "Ava Clinic",
-    "name_latin": "Ava Clinic",
-    "area": "حدائق الأهرام",
-    "specialty": "جلدية وليزر",
-    "phone": "01069773566",
-    "whatsapp": "01069773566",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/ava-clinic.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "ayadadmnalslymanllgldyawallyzrwtgmylalbs",
-    "name": "عيادة د/منال سليمان للجلدية و الليزر و تجميل البشرة",
-    "name_latin": "عيادة د/منال سليمان للجلدية و الليزر و ت",
-    "area": "شبرا",
-    "specialty": "جلدية وليزر",
-    "phone": "01282061691",
-    "whatsapp": "01282061691",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/ayadadmnalslymanllgldyawallyzrwtgmylalbs.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "ayadatbnwnaltkhssya",
-    "name": "عيادات بنون التخصصية",
-    "name_latin": "عيادات بنون التخصصية",
-    "area": "الطالبية",
-    "specialty": "أسنان",
-    "phone": "01029925633",
-    "whatsapp": "01029925633",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/ayadatbnwnaltkhssya.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "balance-physio-and-nutrition-clinic",
-    "name": "Balance physio and nutrition clinic",
-    "name_latin": "Balance physio and nutrition clinic",
-    "area": "مدينة نصر",
-    "specialty": "علاج طبيعي وتأهيل",
-    "phone": "01007654113",
-    "whatsapp": "01007654113",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/balance-physio-and-nutrition-clinic.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "bella-derma-laser-nutrition-clinic",
-    "name": "Bella Derma Laser Nutrition Clinic - عيادة بيلّا للجلدية و الليزر و ال",
-    "name_latin": "Bella Derma Laser Nutrition Clinic -",
-    "area": "الزيتون",
-    "specialty": "جلدية وليزر",
-    "phone": "01274705544",
-    "whatsapp": "01274705544",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/bella-derma-laser-nutrition-clinic.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "bravo-dental-clinic",
-    "name": "Bravo Dental Clinic-عيادة براڤو لطب الفم و الأسنان",
-    "name_latin": "Bravo Dental Clinic-",
-    "area": "المرج",
-    "specialty": "أسنان",
-    "phone": "01027384834",
-    "whatsapp": "01027384834",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/bravo-dental-clinic.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "d-rasha-clinic",
-    "name": "D/Rasha clinic",
-    "name_latin": "Rasha clinic",
-    "area": "المهندسين",
-    "specialty": "جلدية وليزر",
-    "phone": "01212083399",
-    "whatsapp": "01212083399",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/d-rasha-clinic.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "daralshfallalagaltbyayllkbarwaltahylalmk",
-    "name": "دار الشفاء للعلاج الطبيعي للكبار و التأهيل المكثف للاطفال دكتور أحمد ف",
-    "name_latin": "دار الشفاء للعلاج الطبيعي للكبار و التأه",
-    "area": "السيدة زينب",
-    "specialty": "علاج طبيعي وتأهيل",
-    "phone": "01285858249",
-    "whatsapp": "01285858249",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/daralshfallalagaltbyayllkbarwaltahylalmk.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "daralshfallalagaltbyaywaltkhsysbalshykhz",
-    "name": "دار الشفاء للعلاج الطبيعي والتخسيس بالشيخ زايد",
-    "name_latin": "دار الشفاء للعلاج الطبيعي والتخسيس بالشي",
-    "area": "الشيخ زايد",
-    "specialty": "علاج طبيعي وتأهيل",
-    "phone": "01115519894",
-    "whatsapp": "01115519894",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/daralshfallalagaltbyaywaltkhsysbalshykhz.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "dasmaalfytwry",
-    "name": "د.اسماء الفيتوري",
-    "name_latin": "د.اسماء الفيتوري",
-    "area": "وسط البلد",
-    "specialty": "جلدية وليزر",
-    "phone": "01056771036",
-    "whatsapp": "01056771036",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dasmaalfytwry.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "dental-center-dr-mina-safwat",
-    "name": "Dental center - Dr . Mina Safwat",
-    "name_latin": "Dental center - Dr . Mina Safwat",
-    "area": "شبرا",
-    "specialty": "أسنان",
-    "phone": "01228467873",
-    "whatsapp": "01228467873",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dental-center-dr-mina-safwat.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "dental-house-dr-peter-ibrahim-halim",
-    "name": "Dental House - Dr Peter Ibrahim Halim",
-    "name_latin": "Dental House - Dr Peter Ibrahim Halim",
-    "area": "العمرانية",
-    "specialty": "أسنان",
-    "phone": "01553528224",
-    "whatsapp": "01553528224",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dental-house-dr-peter-ibrahim-halim.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "dental-star-clinic",
-    "name": "Dental Star Clinic",
-    "name_latin": "Dental Star Clinic",
-    "area": "العبور",
-    "specialty": "أسنان",
-    "phone": "01118873975",
-    "whatsapp": "01118873975",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dental-star-clinic.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "derma-doctors-clinic",
-    "name": "Derma Doctors Clinic",
-    "name_latin": "Derma Doctors Clinic",
-    "area": "الشيخ زايد",
-    "specialty": "جلدية وليزر",
-    "phone": "01597508484",
-    "whatsapp": "01597508484",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/derma-doctors-clinic.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "dghadaalsharawygldyawtgmylwlyzr",
-    "name": "د.غادة الشعراوي جلدية وتجميل وليزر",
-    "name_latin": "د.غادة الشعراوي جلدية وتجميل وليزر",
-    "area": "فيصل",
-    "specialty": "جلدية وليزر",
-    "phone": "01069971014",
-    "whatsapp": "01069971014",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dghadaalsharawygldyawtgmylwlyzr.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "dktwramrwhshamawdhlzraahwtgmylalasnan",
-    "name": "دكتور عمرو هشام عوده لزراعه وتجميل الاسنان",
-    "name_latin": "دكتور عمرو هشام عوده لزراعه وتجميل الاسن",
-    "area": "الدقي",
-    "specialty": "أسنان",
-    "phone": "01033283322",
-    "whatsapp": "01033283322",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dktwramrwhshamawdhlzraahwtgmylalasnan.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "downtown-dental-care",
-    "name": "Downtown Dental Care",
-    "name_latin": "Downtown Dental Care",
-    "area": "وسط البلد",
-    "specialty": "أسنان",
-    "phone": "01218689267",
-    "whatsapp": "01218689267",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/downtown-dental-care.html",
-    "sections": [
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "dr-adham-abdullah-dental-clinic",
-    "name": "Dr. Adham Abdullah Dental Clinic",
-    "name_latin": "Dr. Adham Abdullah Dental Clinic",
-    "area": "مدينتي",
-    "specialty": "أسنان",
-    "phone": "01008516124",
-    "whatsapp": "01008516124",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-adham-abdullah-dental-clinic.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "dr-adham-mahmoud-hassan",
-    "name": "Dr/Adham Mahmoud Hassan-د/أدهم محمود حسن",
-    "name_latin": "Adham Mahmoud Hassan-",
-    "area": "المعادي",
-    "specialty": "أسنان",
-    "phone": "01008889978",
-    "whatsapp": "01008889978",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-adham-mahmoud-hassan.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "dr-ahmed-abdelmobdy-dental-clinic",
-    "name": "Dr.Ahmed Abdelmobdy Dental Clinic",
-    "name_latin": "Dr.Ahmed Abdelmobdy Dental Clinic",
-    "area": "حلوان",
-    "specialty": "أسنان",
-    "phone": "01141330005",
-    "whatsapp": "01141330005",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-ahmed-abdelmobdy-dental-clinic.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "dr-ahmed-ibrahim",
-    "name": "Dr Ahmed Ibrahim",
-    "name_latin": "Dr Ahmed Ibrahim",
-    "area": "الهرم",
-    "specialty": "علاج طبيعي وتأهيل",
-    "phone": "01124490057",
-    "whatsapp": "01124490057",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-ahmed-ibrahim.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "dr-amira-eid-skin-care-clinic",
-    "name": "Dr Amira Eid Skin Care clinic",
-    "name_latin": "Dr Amira Eid Skin Care clinic",
-    "area": "حلوان",
-    "specialty": "جلدية وليزر",
-    "phone": "01118204222",
-    "whatsapp": "01118204222",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-amira-eid-skin-care-clinic.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "dr-amira-fayez-el-agoza",
-    "name": "Dr Amira Fayez El Agoza العجوزه ديرما كلينيك",
-    "name_latin": "Dr Amira Fayez El Agoza",
-    "area": "العجوزة",
-    "specialty": "جلدية وليزر",
-    "phone": "01030221018",
-    "whatsapp": "01030221018",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-amira-fayez-el-agoza.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "dr-amr-abdelfattah-dental-clinic",
-    "name": "Dr Amr Abdelfattah Dental Clinic",
-    "name_latin": "Dr Amr Abdelfattah Dental Clinic",
-    "area": "المهندسين",
-    "specialty": "أسنان",
-    "phone": "01148758889",
-    "whatsapp": "01148758889",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-amr-abdelfattah-dental-clinic.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "dr-amr-sadek-dental-clinic",
-    "name": "Dr. Amr Sadek - Dental clinic",
-    "name_latin": "Dr. Amr Sadek - Dental clinic",
-    "area": "النزهة",
-    "specialty": "أسنان",
-    "phone": "01009944256",
-    "whatsapp": "01009944256",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-amr-sadek-dental-clinic.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "dr-amr-wally",
-    "name": "Dr Amr wally",
-    "name_latin": "Dr Amr wally",
-    "area": "المطرية",
-    "specialty": "أسنان",
-    "phone": "01096502800",
-    "whatsapp": "01096502800",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-amr-wally.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "dr-doaa-shabaan-clinic",
-    "name": "Dr. Doaa Shabaan Clinic عيادة د. دعاء شعبان لأمراض الجلدية والتجميل",
-    "name_latin": "Dr. Doaa Shabaan Clinic",
-    "area": "إمبابة",
-    "specialty": "جلدية وليزر",
-    "phone": "01147828574",
-    "whatsapp": "01147828574",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-doaa-shabaan-clinic.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "dr-emam-physio-clinic",
-    "name": "Dr Emam physio clinic",
-    "name_latin": "Dr Emam physio clinic",
-    "area": "شبرا",
-    "specialty": "علاج طبيعي وتأهيل",
-    "phone": "01283267476",
-    "whatsapp": "01283267476",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-emam-physio-clinic.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "dr-eman-ibrahim-clinic",
-    "name": "Dr. Eman Ibrahim Clinic",
-    "name_latin": "Dr. Eman Ibrahim Clinic",
-    "area": "المقطم",
-    "specialty": "علاج طبيعي وتأهيل",
-    "phone": "01500175440",
-    "whatsapp": "01500175440",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-eman-ibrahim-clinic.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "dr-fadia-elmenshawy-dental-clinic",
-    "name": "Dr. Fadia Elmenshawy Dental clinic",
-    "name_latin": "Dr. Fadia Elmenshawy Dental clinic",
-    "area": "حدائق القبة",
-    "specialty": "أسنان",
-    "phone": "01020664672",
-    "whatsapp": "01020664672",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-fadia-elmenshawy-dental-clinic.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "dr-fayez-ezzat-dental-clinic",
-    "name": "Dr Fayez Ezzat Dental Clinic",
-    "name_latin": "Dr Fayez Ezzat Dental Clinic",
-    "area": "إمبابة",
-    "specialty": "أسنان",
-    "phone": "01117732027",
-    "whatsapp": "01117732027",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-fayez-ezzat-dental-clinic.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "dr-giovanni-dental-clinic",
-    "name": "Dr.Giovanni Dental clinic",
-    "name_latin": "Dr.Giovanni Dental clinic",
-    "area": "حدائق الأهرام",
-    "specialty": "أسنان",
-    "phone": "01205206649",
-    "whatsapp": "01205206649",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-giovanni-dental-clinic.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "dr-hosam-jenwah",
-    "name": "Dr/Hosam jenwah - مركز الخبراء للعلاج الطبيعي",
-    "name_latin": "Hosam jenwah -",
-    "area": "المطرية",
-    "specialty": "علاج طبيعي وتأهيل",
-    "phone": "01223727200",
-    "whatsapp": "01223727200",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-hosam-jenwah.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "dr-ibrahim-etman-dental-clinic",
-    "name": "Dr.ibrahim Etman Dental Clinic",
-    "name_latin": "Dr.ibrahim Etman Dental Clinic",
-    "area": "حدائق الأهرام",
-    "specialty": "أسنان",
-    "phone": "01060066206",
-    "whatsapp": "01060066206",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-ibrahim-etman-dental-clinic.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "dr-mai-abdallah",
-    "name": "Dr Mai Abdallah - دكتورة مي عبد الله",
-    "name_latin": "Dr Mai Abdallah -",
-    "area": "العبور",
-    "specialty": "جلدية وليزر",
-    "phone": "01094928007",
-    "whatsapp": "01094928007",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-mai-abdallah.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "dr-mai-fawzy-elkordi-clinic",
-    "name": "Dr: Mai fawzy Elkordi clinic",
-    "name_latin": "Mai fawzy Elkordi clinic",
-    "area": "المرج",
-    "specialty": "جلدية وليزر",
-    "phone": "01211208085",
-    "whatsapp": "01211208085",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-mai-fawzy-elkordi-clinic.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "dr-marwa-hussein-clinic",
-    "name": "Dr Marwa Hussein Clinic",
-    "name_latin": "Dr Marwa Hussein Clinic",
-    "area": "العبور",
-    "specialty": "علاج طبيعي وتأهيل",
-    "phone": "01066558085",
-    "whatsapp": "01066558085",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-marwa-hussein-clinic.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "dr-mohamed-ali-reda-derma-laser-clinic",
-    "name": "Dr. Mohamed Ali Reda Derma & Laser Clinic",
-    "name_latin": "Dr. Mohamed Ali Reda Derma & Laser Clini",
-    "area": "الشروق",
-    "specialty": "جلدية وليزر",
-    "phone": "01004277277",
-    "whatsapp": "01004277277",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-mohamed-ali-reda-derma-laser-clinic.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "dr-mohamed-sharaby-dental-clinic",
-    "name": "Dr. Mohamed Sharaby Dental clinic / عيادة الدكتور محمد شرابي للأسنان",
-    "name_latin": "Dr. Mohamed Sharaby Dental clinic",
-    "area": "بدر",
-    "specialty": "أسنان",
-    "phone": "01553323763",
-    "whatsapp": "01553323763",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-mohamed-sharaby-dental-clinic.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "dr-mona-radwan-clinic",
-    "name": "Dr.Mona Radwan Clinic اخصائى الجلدية و التجميل",
-    "name_latin": "Dr.Mona Radwan Clinic",
-    "area": "السيدة زينب",
-    "specialty": "جلدية وليزر",
-    "phone": "01110082994",
-    "whatsapp": "01110082994",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-mona-radwan-clinic.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "dr-nashaat-dental-clinic",
-    "name": "Dr Nashaat dental clinic نشأت مسعود لطب و جراحة الفم و الاسنان",
-    "name_latin": "Dr Nashaat dental clinic",
-    "area": "الشرابية",
-    "specialty": "أسنان",
-    "phone": "01226776681",
-    "whatsapp": "01226776681",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-nashaat-dental-clinic.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "dr-osama-elokby-denture-referral-clinic",
-    "name": "Dr. Osama ElOkby Denture referral Clinic",
-    "name_latin": "Dr. Osama ElOkby Denture referral Clinic",
-    "area": "العباسية",
-    "specialty": "أسنان",
-    "phone": "01022615152",
-    "whatsapp": "01022615152",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-osama-elokby-denture-referral-clinic.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "dr-rabia-aboalazm-dental-clinic",
-    "name": "عيادة د.رابيه ابوالعزم لطب الأسنان Dr.Rabia Aboalazm Dental Clinic",
-    "name_latin": "Dr.Rabia Aboalazm Dental Clinic",
-    "area": "الزمالك",
-    "specialty": "أسنان",
-    "phone": "01282174467",
-    "whatsapp": "01282174467",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-rabia-aboalazm-dental-clinic.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "dr-rania-moawad-dental-clinics",
-    "name": "Dr.Rania Moawad Dental Clinics",
-    "name_latin": "Dr.Rania Moawad Dental Clinics",
-    "area": "عين شمس",
-    "specialty": "أسنان",
-    "phone": "01203459663",
-    "whatsapp": "01203459663",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-rania-moawad-dental-clinics.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "dr-refaat-ragab-dental-clinic",
-    "name": "Dr. Refaat Ragab Dental Clinic - د . رفعت رجب لطب وجراحة وزراعة الأسنا",
-    "name_latin": "Dr. Refaat Ragab Dental Clinic -",
-    "area": "الهرم",
-    "specialty": "أسنان",
-    "phone": "01141100421",
-    "whatsapp": "01141100421",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-refaat-ragab-dental-clinic.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "dr-sabah-hussein-skin-care-center",
-    "name": "Dr-Sabah Hussein Skin Care Center",
-    "name_latin": "Dr-Sabah Hussein Skin Care Center",
-    "area": "حدائق القبة",
-    "specialty": "جلدية وليزر",
-    "phone": "01224389362",
-    "whatsapp": "01224389362",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-sabah-hussein-skin-care-center.html",
-    "sections": [
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "dr-tadros-dental-clinic",
-    "name": "Dr. Tadros Dental Clinic",
-    "name_latin": "Dr. Tadros Dental Clinic",
-    "area": "الزيتون",
-    "specialty": "أسنان",
-    "phone": "01116977779",
-    "whatsapp": "01116977779",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-tadros-dental-clinic.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "dr-zinab-el-emam-dental-clinic",
-    "name": "Dr/Zinab El Emam Dental Clinic",
-    "name_latin": "Zinab El Emam Dental Clinic",
-    "area": "الشيخ زايد",
-    "specialty": "أسنان",
-    "phone": "01200563894",
-    "whatsapp": "01200563894",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-zinab-el-emam-dental-clinic.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "egylase",
-    "name": "Egylase",
-    "name_latin": "Egylase",
-    "area": "المطرية",
-    "specialty": "جلدية وليزر",
-    "phone": "01096311132",
-    "whatsapp": "01096311132",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/egylase.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "el-baron-dental-care-dr-ayoub-omar",
-    "name": "El Baron Dental Care - Dr. Ayoub Omar",
-    "name_latin": "El Baron Dental Care - Dr. Ayoub Omar",
-    "area": "فيصل",
-    "specialty": "أسنان",
-    "phone": "01105145414",
-    "whatsapp": "01105145414",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/el-baron-dental-care-dr-ayoub-omar.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "elmeserydentalclinic",
-    "name": "Elmeserydentalclinic",
-    "name_latin": "Elmeserydentalclinic",
-    "area": "6 أكتوبر",
-    "specialty": "أسنان",
-    "phone": "01140806828",
-    "whatsapp": "01140806828",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/elmeserydentalclinic.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "eltoka-center-for-physiotherapy-obesity-",
-    "name": "Eltoka center for physiotherapy & obesity manegement",
-    "name_latin": "Eltoka center for physiotherapy & obesit",
-    "area": "المعادي",
-    "specialty": "علاج طبيعي وتأهيل",
-    "phone": "01110008110",
-    "whatsapp": "01110008110",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/eltoka-center-for-physiotherapy-obesity-.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "enawy-dental-clinic",
-    "name": "Enawy Dental Clinic",
-    "name_latin": "Enawy Dental Clinic",
-    "area": "العباسية",
-    "specialty": "أسنان",
-    "phone": "01063797298",
-    "whatsapp": "01063797298",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/enawy-dental-clinic.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "family-dental-care-dr-basem-atteya",
-    "name": "Family Dental Care Dr. Basem Atteya",
-    "name_latin": "Family Dental Care Dr. Basem Atteya",
-    "area": "مدينتي",
-    "specialty": "أسنان",
-    "phone": "01278255552",
-    "whatsapp": "01278255552",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/family-dental-care-dr-basem-atteya.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "fascia-clinic",
-    "name": "Fascia Clinic - د/ عمرو علاء",
-    "name_latin": "Fascia Clinic -",
-    "area": "العباسية",
-    "specialty": "علاج طبيعي وتأهيل",
-    "phone": "01090508271",
-    "whatsapp": "01090508271",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/fascia-clinic.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "glowy-slim",
-    "name": "Glowy & slim",
-    "name_latin": "Glowy & slim",
-    "area": "الجيزة",
-    "specialty": "جلدية وليزر",
-    "phone": "01021632732",
-    "whatsapp": "01021632732",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/glowy-slim.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "healthy-derma-clinic",
-    "name": "Healthy Derma Clinic",
-    "name_latin": "Healthy Derma Clinic",
-    "area": "المعادي",
-    "specialty": "جلدية وليزر",
-    "phone": "01271144490",
-    "whatsapp": "01271144490",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/healthy-derma-clinic.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "hemaya-dental-center",
-    "name": "Hemaya Dental Center",
-    "name_latin": "Hemaya Dental Center",
-    "area": "الرحاب",
-    "specialty": "أسنان",
-    "phone": "01141107444",
-    "whatsapp": "01141107444",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/hemaya-dental-center.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "jessy-beauty-clinic",
-    "name": "Jessy Beauty clinic",
-    "name_latin": "Jessy Beauty clinic",
-    "area": "المقطم",
-    "specialty": "جلدية وليزر",
-    "phone": "01080163262",
-    "whatsapp": "01080163262",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/jessy-beauty-clinic.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "karma-dental-clinic-dr-nader-el-mankabad",
-    "name": "Karma Dental Clinic - Dr Nader El Mankabady",
-    "name_latin": "Karma Dental Clinic - Dr Nader El Mankab",
-    "area": "مصر الجديدة",
-    "specialty": "أسنان",
-    "phone": "01090420920",
-    "whatsapp": "01090420920",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/karma-dental-clinic-dr-nader-el-mankabad.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "maghraby-skin-nutrition-clinic",
-    "name": "Maghraby Skin & Nutrition Clinic عيادة المغربي للتجميل والتغذية",
-    "name_latin": "Maghraby Skin & Nutrition Clinic",
-    "area": "الزمالك",
-    "specialty": "جلدية وليزر",
-    "phone": "01002588170",
-    "whatsapp": "01002588170",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/maghraby-skin-nutrition-clinic.html",
-    "sections": [
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "masa-clinics",
-    "name": "Masa clinics",
-    "name_latin": "Masa clinics",
-    "area": "مدينة نصر",
-    "specialty": "جلدية وليزر",
-    "phone": "01062790047",
-    "whatsapp": "01062790047",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/masa-clinics.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "montreal-dental-clinic",
-    "name": "Montreal dental clinic",
-    "name_latin": "Montreal dental clinic",
-    "area": "الزيتون",
-    "specialty": "أسنان",
-    "phone": "01277345451",
-    "whatsapp": "01277345451",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/montreal-dental-clinic.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "mrakzhyaallalagaltbyaawaltghzyaalalagyad",
-    "name": "مراكز حياة للعلاج الطبيعى والتغذية العلاجية د/أحمدعبدالعزيز",
-    "name_latin": "مراكز حياة للعلاج الطبيعى والتغذية العلا",
-    "area": "بدر",
-    "specialty": "علاج طبيعي وتأهيل",
-    "phone": "01144134367",
-    "whatsapp": "01144134367",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/mrakzhyaallalagaltbyaawaltghzyaalalagyad.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "mrkzabwalhsnltbalasnan",
-    "name": "مركز أبوالحسن لطب الأسنان",
-    "name_latin": "مركز أبوالحسن لطب الأسنان",
-    "area": "بولاق الدكرور",
-    "specialty": "أسنان",
-    "phone": "01021864825",
-    "whatsapp": "01021864825",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/mrkzabwalhsnltbalasnan.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "mrkzalahramllalagaltbyay",
-    "name": "مركز الأهرام للعلاج الطبيعي",
-    "name_latin": "مركز الأهرام للعلاج الطبيعي",
-    "area": "الجيزة",
-    "specialty": "علاج طبيعي وتأهيل",
-    "phone": "01099502210",
-    "whatsapp": "01099502210",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/mrkzalahramllalagaltbyay.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "mrkzaldktwrbshragrgsllalagaltbyay",
-    "name": "مركز الدكتور بشرى جرجس للعلاج الطبيعي",
-    "name_latin": "مركز الدكتور بشرى جرجس للعلاج الطبيعي",
-    "area": "روض الفرج",
-    "specialty": "علاج طبيعي وتأهيل",
-    "phone": "01272774646",
-    "whatsapp": "01272774646",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/mrkzaldktwrbshragrgsllalagaltbyay.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "mrkzalnsrllalagaltbyaawaltkhsys",
-    "name": "مركز النصر للعلاج الطبيعى والتخسيس",
-    "name_latin": "مركز النصر للعلاج الطبيعى والتخسيس",
-    "area": "منشية ناصر",
-    "specialty": "علاج طبيعي وتأهيل",
-    "phone": "01001117014",
-    "whatsapp": "01001117014",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/mrkzalnsrllalagaltbyaawaltkhsys.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "mrkzalshnawallalagaltbyaawaltkhsys",
-    "name": "مركز الشناوى للعلاج الطبيعى والتخسيس",
-    "name_latin": "مركز الشناوى للعلاج الطبيعى والتخسيس",
-    "area": "فيصل",
-    "specialty": "علاج طبيعي وتأهيل",
-    "phone": "01092070555",
-    "whatsapp": "01092070555",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/mrkzalshnawallalagaltbyaawaltkhsys.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "mrkzbtlalhkayallalagaltbyayalmkthfwtahyl",
-    "name": "مركز بطل الحكاية للعلاج الطبيعي المكثف وتأهيل الأطفال",
-    "name_latin": "مركز بطل الحكاية للعلاج الطبيعي المكثف و",
-    "area": "المهندسين",
-    "specialty": "علاج طبيعي وتأهيل",
-    "phone": "01025540197",
-    "whatsapp": "01025540197",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/mrkzbtlalhkayallalagaltbyayalmkthfwtahyl.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "mrkzdktwrashamaztllgldyawaltgmylwallyzr",
-    "name": "مركز دكتورة سهام عزت للجلدية و التجميل و الليزر",
-    "name_latin": "مركز دكتورة سهام عزت للجلدية و التجميل و",
-    "area": "الهرم",
-    "specialty": "جلدية وليزر",
-    "phone": "01066585977",
-    "whatsapp": "01066585977",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/mrkzdktwrashamaztllgldyawaltgmylwallyzr.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "mrkzfyzywfaytllalagaltbyaywaltghzya",
-    "name": "مركز فيزيو فايت للعلاج الطبيعي و التغذية",
-    "name_latin": "مركز فيزيو فايت للعلاج الطبيعي و التغذية",
-    "area": "المرج",
-    "specialty": "علاج طبيعي وتأهيل",
-    "phone": "01559984551",
-    "whatsapp": "01559984551",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/mrkzfyzywfaytllalagaltbyaywaltghzya.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "mrkzhlywblysllalagaltbyay",
-    "name": "مركز هليوبليس للعلاج الطبيعي",
-    "name_latin": "مركز هليوبليس للعلاج الطبيعي",
-    "area": "مصر الجديدة",
-    "specialty": "علاج طبيعي وتأهيل",
-    "phone": "01205035016",
-    "whatsapp": "01205035016",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/mrkzhlywblysllalagaltbyay.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "mrkznwralhyahalgldyhwaltgmylwalalagaltby",
-    "name": "مركز نور الحياه الجلديه والتجميل والعلاج الطبيعى والتغذية العلاجيه",
-    "name_latin": "مركز نور الحياه الجلديه والتجميل والعلاج",
-    "area": "عين شمس",
-    "specialty": "جلدية وليزر",
-    "phone": "01156540441",
-    "whatsapp": "01156540441",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/mrkznwralhyahalgldyhwaltgmylwalalagaltby.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "mrkztmamllalagaltbyayalmkthfwtahylalatfa",
-    "name": "مركز \" تمام \" للعلاج الطبيعي المكثف وتأهيل الاطفال",
-    "name_latin": "مركز \" تمام \" للعلاج الطبيعي المكثف وتأه",
-    "area": "مدينة السلام",
-    "specialty": "علاج طبيعي وتأهيل",
-    "phone": "01043687556",
-    "whatsapp": "01043687556",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/mrkztmamllalagaltbyayalmkthfwtahylalatfa.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "mrkztmknllalagaltbyaywaltahyl",
-    "name": "مركز تمكن للعلاج الطبيعي والتأهيل",
-    "name_latin": "مركز تمكن للعلاج الطبيعي والتأهيل",
-    "area": "الدقي",
-    "specialty": "علاج طبيعي وتأهيل",
-    "phone": "01070700280",
-    "whatsapp": "01070700280",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/mrkztmknllalagaltbyaywaltahyl.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "mrkztrastllalagaltbyaywaltahylwaltghzyaa",
-    "name": "مركز تراست للعلاج الطبيعي والتأهيل والتغذية العلاجية",
-    "name_latin": "مركز تراست للعلاج الطبيعي والتأهيل والتغ",
-    "area": "عين شمس",
-    "specialty": "علاج طبيعي وتأهيل",
-    "phone": "01037841467",
-    "whatsapp": "01037841467",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/mrkztrastllalagaltbyaywaltahylwaltghzyaa.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "on-smile-dental-clinic",
-    "name": "On Smile Dental Clinic",
-    "name_latin": "On Smile Dental Clinic",
-    "area": "العجوزة",
-    "specialty": "أسنان",
-    "phone": "01111921893",
-    "whatsapp": "01111921893",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/on-smile-dental-clinic.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "oro-laser-and-derma-clinics",
-    "name": "ORO Laser and Derma Clinics - عيادات اورو للتجميل و الليزر",
-    "name_latin": "ORO Laser and Derma Clinics -",
-    "area": "الوراق",
-    "specialty": "جلدية وليزر",
-    "phone": "01104895181",
-    "whatsapp": "01104895181",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/oro-laser-and-derma-clinics.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "private-cosmotic-laser-clinic",
-    "name": "Private cosmotic & laser clinic",
-    "name_latin": "Private cosmotic & laser clinic",
-    "area": "الدقي",
-    "specialty": "جلدية وليزر",
-    "phone": "01100154302",
-    "whatsapp": "01100154302",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/private-cosmotic-laser-clinic.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "smile-dental-clinic",
-    "name": "smile dental clinic",
-    "name_latin": "smile dental clinic",
-    "area": "الشروق",
-    "specialty": "أسنان",
-    "phone": "01009099397",
-    "whatsapp": "01009099397",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/smile-dental-clinic.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "smile-house-dental",
-    "name": "Smile House Dental",
-    "name_latin": "Smile House Dental",
-    "area": "روض الفرج",
-    "specialty": "أسنان",
-    "phone": "01501566977",
-    "whatsapp": "01501566977",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/smile-house-dental.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "smile-makers",
-    "name": "Smile Makers صناع الابتسامه",
-    "name_latin": "Smile Makers",
-    "area": "المقطم",
-    "specialty": "أسنان",
-    "phone": "01154598877",
-    "whatsapp": "01154598877",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/smile-makers.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "socotra-dental-clinic",
-    "name": "Socotra dental clinic",
-    "name_latin": "Socotra dental clinic",
-    "area": "الجيزة",
-    "specialty": "أسنان",
-    "phone": "01114474774",
-    "whatsapp": "01114474774",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/socotra-dental-clinic.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "soheem-rehablitation-center",
-    "name": "Soheem Rehablitation Center مركز سحيم للعلاج الطبيعى والتخسيس وتنسيق ا",
-    "name_latin": "Soheem Rehablitation Center",
-    "area": "الرحاب",
-    "specialty": "علاج طبيعي وتأهيل",
-    "phone": "01224955087",
-    "whatsapp": "01224955087",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/soheem-rehablitation-center.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "super-smiles-4-kids-dr-amira-emad",
-    "name": "Super Smiles 4 Kids - Dr. Amira Emad",
-    "name_latin": "Super Smiles 4 Kids - Dr. Amira Emad",
-    "area": "مدينتي",
-    "specialty": "أسنان",
-    "phone": "01069765788",
-    "whatsapp": "01069765788",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/super-smiles-4-kids-dr-amira-emad.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "tahyla",
-    "name": "تأهيلى",
-    "name_latin": "تأهيلى",
-    "area": "العجوزة",
-    "specialty": "علاج طبيعي وتأهيل",
-    "phone": "01110561839",
-    "whatsapp": "01110561839",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/tahyla.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "up-and-running-center",
-    "name": "UP and Running Centerالمركز المصرى للعلاج الطبيعى",
-    "name_latin": "UP and Running Center",
-    "area": "6 أكتوبر",
-    "specialty": "علاج طبيعي وتأهيل",
-    "phone": "01515335939",
-    "whatsapp": "01515335939",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/up-and-running-center.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "you-can",
-    "name": "مركز You Can للعلاج الطبيعي و تأهيل الأطفال",
-    "name_latin": "You Can",
-    "area": "حلوان",
-    "specialty": "علاج طبيعي وتأهيل",
-    "phone": "01114083614",
-    "whatsapp": "01114083614",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/you-can.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  },
-  {
-    "slug": "zeina-clinics",
-    "name": "عيادات زينه التخصصية ،Zeina clinics",
-    "name_latin": "Zeina clinics",
-    "area": "وسط البلد",
-    "specialty": "جلدية وليزر",
-    "phone": "01559491877",
-    "whatsapp": "01559491877",
-    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/zeina-clinics.html",
-    "sections": [
-      "services",
-      "facts",
-      "booking",
-      "visit",
-      "faq"
-    ],
-    "generated_at": "2026-12-07T15:07:43+02:00"
-  }
+ {
+  "slug": "abu-elhasan-bulaq-dakrour",
+  "name": "مركز أبوالحسن لطب الأسنان",
+  "name_latin": "مركز أبوالحسن لطب الأسنان",
+  "area": "بولاق الدكرور",
+  "specialty": "أسنان",
+  "phone": "01021864825",
+  "whatsapp": "01021864825",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/abu-elhasan-bulaq-dakrour.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "adham-abdullah-madinaty",
+  "name": "Dr. Adham Abdullah Dental Clinic",
+  "name_latin": "Dr. Adham Abdullah Dental Clinic",
+  "area": "مدينتي",
+  "specialty": "أسنان",
+  "phone": "01008516124",
+  "whatsapp": "01008516124",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/adham-abdullah-madinaty.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "adham-mahmoud-hassan",
+  "name": "Dr/Adham Mahmoud Hassan-د/أدهم محمود حسن",
+  "name_latin": "Adham Mahmoud Hassan-",
+  "area": "المعادي",
+  "specialty": "أسنان",
+  "phone": "01008889978",
+  "whatsapp": "01008889978",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/adham-mahmoud-hassan.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "ahmed-abdelmobdy-helwan",
+  "name": "Dr.Ahmed Abdelmobdy Dental Clinic",
+  "name_latin": "Dr.Ahmed Abdelmobdy Dental Clinic",
+  "area": "حلوان",
+  "specialty": "أسنان",
+  "phone": "01141330005",
+  "whatsapp": "01141330005",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/ahmed-abdelmobdy-helwan.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "ahmed-ibrahim-haram",
+  "name": "Dr Ahmed Ibrahim",
+  "name_latin": "Dr Ahmed Ibrahim",
+  "area": "الهرم",
+  "specialty": "علاج طبيعي وتأهيل",
+  "phone": "01124490057",
+  "whatsapp": "01124490057",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/ahmed-ibrahim-haram.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "ahram-giza",
+  "name": "مركز الأهرام للعلاج الطبيعي",
+  "name_latin": "مركز الأهرام للعلاج الطبيعي",
+  "area": "الجيزة",
+  "specialty": "علاج طبيعي وتأهيل",
+  "phone": "01099502210",
+  "whatsapp": "01099502210",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/ahram-giza.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "al-massoud-misr-el-qadima",
+  "name": "Al Massoud",
+  "name_latin": "Al Massoud",
+  "area": "مصر القديمة",
+  "specialty": "أسنان",
+  "phone": "01145526942",
+  "whatsapp": "01145526942",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/al-massoud-misr-el-qadima.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "al-nokhba-gesr-el-suez",
+  "name": "Al Nokhba Center مركز النخبة",
+  "name_latin": "Al Nokhba Center",
+  "area": "جسر السويس",
+  "specialty": "علاج طبيعي وتأهيل",
+  "phone": "01118840044",
+  "whatsapp": "01118840044",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/al-nokhba-gesr-el-suez.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "alaa-shalbi-darb-ahmar",
+  "name": "مركز د/ علاء شلبي للسمنة والنحافة والعلاج الطبيعي - Alaa Shalbi clinic",
+  "name_latin": "Alaa Shalbi clinic",
+  "area": "الدرب الأحمر",
+  "specialty": "علاج طبيعي وتأهيل",
+  "phone": "01065871674",
+  "whatsapp": "01065871674",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/alaa-shalbi-darb-ahmar.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "aman-nozha",
+  "name": "Aman clinic",
+  "name_latin": "Aman clinic",
+  "area": "النزهة",
+  "specialty": "جلدية وليزر",
+  "phone": "01156040960",
+  "whatsapp": "01156040960",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/aman-nozha.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "amira-eid-skin-care",
+  "name": "Dr Amira Eid Skin Care clinic",
+  "name_latin": "Dr Amira Eid Skin Care clinic",
+  "area": "حلوان",
+  "specialty": "جلدية وليزر",
+  "phone": "01118204222",
+  "whatsapp": "01118204222",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/amira-eid-skin-care.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "amira-fayez-agouza",
+  "name": "Dr Amira Fayez El Agoza العجوزه ديرما كلينيك",
+  "name_latin": "Dr Amira Fayez El Agoza",
+  "area": "العجوزة",
+  "specialty": "جلدية وليزر",
+  "phone": "01030221018",
+  "whatsapp": "01030221018",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/amira-fayez-agouza.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "amr-abdelfattah-mohandessin",
+  "name": "Dr Amr Abdelfattah Dental Clinic",
+  "name_latin": "Dr Amr Abdelfattah Dental Clinic",
+  "area": "المهندسين",
+  "specialty": "أسنان",
+  "phone": "01148758889",
+  "whatsapp": "01148758889",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/amr-abdelfattah-mohandessin.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "amr-hesham-ouda-dokki",
+  "name": "دكتور عمرو هشام عوده لزراعه وتجميل الاسنان",
+  "name_latin": "دكتور عمرو هشام عوده لزراعه وتجميل الاسن",
+  "area": "الدقي",
+  "specialty": "أسنان",
+  "phone": "01033283322",
+  "whatsapp": "01033283322",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/amr-hesham-ouda-dokki.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "amr-sadek-nozha",
+  "name": "Dr. Amr Sadek - Dental clinic",
+  "name_latin": "Dr. Amr Sadek - Dental clinic",
+  "area": "النزهة",
+  "specialty": "أسنان",
+  "phone": "01009944256",
+  "whatsapp": "01009944256",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/amr-sadek-nozha.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "amr-wally-matareya",
+  "name": "Dr Amr wally",
+  "name_latin": "Dr Amr wally",
+  "area": "المطرية",
+  "specialty": "أسنان",
+  "phone": "01096502800",
+  "whatsapp": "01096502800",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/amr-wally-matareya.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "aphro-derma-heliopolis",
+  "name": "Aphro Derma Clinic",
+  "name_latin": "Aphro Derma Clinic",
+  "area": "مصر الجديدة",
+  "specialty": "جلدية وليزر",
+  "phone": "01026449147",
+  "whatsapp": "01026449147",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/aphro-derma-heliopolis.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "apple-skin-laser",
+  "name": "Apple Skin Laser Clinic",
+  "name_latin": "Apple Skin Laser Clinic",
+  "area": "النزهة",
+  "specialty": "جلدية وليزر",
+  "phone": "01143030307",
+  "whatsapp": "01143030307",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/apple-skin-laser.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "arga-nasr-city",
+  "name": "ARGA Dental Clinic",
+  "name_latin": "ARGA Dental Clinic",
+  "area": "مدينة نصر",
+  "specialty": "أسنان",
+  "phone": "01146063272",
+  "whatsapp": "01146063272",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/arga-nasr-city.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "asmaa-elfitouri-downtown",
+  "name": "د.اسماء الفيتوري",
+  "name_latin": "د.اسماء الفيتوري",
+  "area": "وسط البلد",
+  "specialty": "جلدية وليزر",
+  "phone": "01056771036",
+  "whatsapp": "01056771036",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/asmaa-elfitouri-downtown.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "asnan-madinet-el-salam",
+  "name": "Asnan clinic",
+  "name_latin": "Asnan clinic",
+  "area": "مدينة السلام",
+  "specialty": "أسنان",
+  "phone": "01022599183",
+  "whatsapp": "01022599183",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/asnan-madinet-el-salam.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "asnan-warraq",
+  "name": "Asnan Dental Clinic د.أحمد إبراهيم حسنين",
+  "name_latin": "Asnan Dental Clinic",
+  "area": "الوراق",
+  "specialty": "أسنان",
+  "phone": "01021024235",
+  "whatsapp": "01021024235",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/asnan-warraq.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "aura-derma-6-october",
+  "name": "AURA Derma Clinic",
+  "name_latin": "AURA Derma Clinic",
+  "area": "6 أكتوبر",
+  "specialty": "جلدية وليزر",
+  "phone": "01007729159",
+  "whatsapp": "01007729159",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/aura-derma-6-october.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "ava-hadayek-ahram",
+  "name": "Ava Clinic",
+  "name_latin": "Ava Clinic",
+  "area": "حدائق الأهرام",
+  "specialty": "جلدية وليزر",
+  "phone": "01069773566",
+  "whatsapp": "01069773566",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/ava-hadayek-ahram.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "balance-physio-nutrition",
+  "name": "Balance physio and nutrition clinic",
+  "name_latin": "Balance physio and nutrition clinic",
+  "area": "مدينة نصر",
+  "specialty": "علاج طبيعي وتأهيل",
+  "phone": "01007654113",
+  "whatsapp": "01007654113",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/balance-physio-nutrition.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "banun-talbiya",
+  "name": "عيادات بنون التخصصية",
+  "name_latin": "عيادات بنون التخصصية",
+  "area": "الطالبية",
+  "specialty": "أسنان",
+  "phone": "01029925633",
+  "whatsapp": "01029925633",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/banun-talbiya.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "batal-elhekaya-mohandessin",
+  "name": "مركز بطل الحكاية للعلاج الطبيعي المكثف وتأهيل الأطفال",
+  "name_latin": "مركز بطل الحكاية للعلاج الطبيعي المكثف و",
+  "area": "المهندسين",
+  "specialty": "علاج طبيعي وتأهيل",
+  "phone": "01025540197",
+  "whatsapp": "01025540197",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/batal-elhekaya-mohandessin.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "bella-derma-laser-nutrition",
+  "name": "Bella Derma Laser Nutrition Clinic - عيادة بيلّا للجلدية و الليزر و ال",
+  "name_latin": "Bella Derma Laser Nutrition Clinic -",
+  "area": "الزيتون",
+  "specialty": "جلدية وليزر",
+  "phone": "01274705544",
+  "whatsapp": "01274705544",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/bella-derma-laser-nutrition.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "boshra-girgis-rod-el-farag",
+  "name": "مركز الدكتور بشرى جرجس للعلاج الطبيعي",
+  "name_latin": "مركز الدكتور بشرى جرجس للعلاج الطبيعي",
+  "area": "روض الفرج",
+  "specialty": "علاج طبيعي وتأهيل",
+  "phone": "01272774646",
+  "whatsapp": "01272774646",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/boshra-girgis-rod-el-farag.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "bravo-marg",
+  "name": "Bravo Dental Clinic-عيادة براڤو لطب الفم و الأسنان",
+  "name_latin": "Bravo Dental Clinic-",
+  "area": "المرج",
+  "specialty": "أسنان",
+  "phone": "01027384834",
+  "whatsapp": "01027384834",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/bravo-marg.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "dar-alshifa-sayeda-zeinab",
+  "name": "دار الشفاء للعلاج الطبيعي للكبار و التأهيل المكثف للاطفال دكتور أحمد ف",
+  "name_latin": "دار الشفاء للعلاج الطبيعي للكبار و التأه",
+  "area": "السيدة زينب",
+  "specialty": "علاج طبيعي وتأهيل",
+  "phone": "01285858249",
+  "whatsapp": "01285858249",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dar-alshifa-sayeda-zeinab.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "dar-alshifa-sheikh-zayed",
+  "name": "دار الشفاء للعلاج الطبيعي والتخسيس بالشيخ زايد",
+  "name_latin": "دار الشفاء للعلاج الطبيعي والتخسيس بالشي",
+  "area": "الشيخ زايد",
+  "specialty": "علاج طبيعي وتأهيل",
+  "phone": "01115519894",
+  "whatsapp": "01115519894",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dar-alshifa-sheikh-zayed.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "dental-house-omraneya",
+  "name": "Dental House - Dr Peter Ibrahim Halim",
+  "name_latin": "Dental House - Dr Peter Ibrahim Halim",
+  "area": "العمرانية",
+  "specialty": "أسنان",
+  "phone": "01553528224",
+  "whatsapp": "01553528224",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dental-house-omraneya.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "derma-allen",
+  "name": "ديرما ألين",
+  "name_latin": "Derma Allen",
+  "area": "شبرا",
+  "specialty": "جلدية وتجميل وليزر",
+  "phone": "01095299840",
+  "whatsapp": "01095299840",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/derma-allen.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T14:57:38+02:00"
+ },
+ {
+  "slug": "derma-doctors-sheikh-zayed",
+  "name": "Derma Doctors Clinic",
+  "name_latin": "Derma Doctors Clinic",
+  "area": "الشيخ زايد",
+  "specialty": "جلدية وليزر",
+  "phone": "01597508484",
+  "whatsapp": "01597508484",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/derma-doctors-sheikh-zayed.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "doaa-shabaan-imbaba",
+  "name": "Dr. Doaa Shabaan Clinic عيادة د. دعاء شعبان لأمراض الجلدية والتجميل",
+  "name_latin": "Dr. Doaa Shabaan Clinic",
+  "area": "إمبابة",
+  "specialty": "جلدية وليزر",
+  "phone": "01147828574",
+  "whatsapp": "01147828574",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/doaa-shabaan-imbaba.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "downtown-dental-care",
+  "name": "Downtown Dental Care",
+  "name_latin": "Downtown Dental Care",
+  "area": "وسط البلد",
+  "specialty": "أسنان",
+  "phone": "01218689267",
+  "whatsapp": "01218689267",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/downtown-dental-care.html",
+  "sections": [
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "dr-hasan-dental",
+  "name": "د. حسن للأسنان",
+  "name_latin": "Dr. Hasan Dental",
+  "area": "مدينة نصر",
+  "specialty": "أسنان",
+  "phone": "01159097078",
+  "whatsapp": "01159097078",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-hasan-dental.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T14:57:38+02:00"
+ },
+ {
+  "slug": "dr-rasha-mohandessin",
+  "name": "D/Rasha clinic",
+  "name_latin": "Rasha clinic",
+  "area": "المهندسين",
+  "specialty": "جلدية وليزر",
+  "phone": "01212083399",
+  "whatsapp": "01212083399",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-rasha-mohandessin.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "dr-sara-elsisi",
+  "name": "د. سارة السيسي",
+  "name_latin": "Dr. Sara Elsisi",
+  "area": "العباسية",
+  "specialty": "جلدية وتجميل وليزر",
+  "phone": "01220722774",
+  "whatsapp": "01220722774",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-sara-elsisi.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T14:57:38+02:00"
+ },
+ {
+  "slug": "egylase-matareya",
+  "name": "Egylase",
+  "name_latin": "Egylase",
+  "area": "المطرية",
+  "specialty": "جلدية وليزر",
+  "phone": "01096311132",
+  "whatsapp": "01096311132",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/egylase-matareya.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "el-baron-care-ayoub",
+  "name": "El Baron Dental Care - Dr. Ayoub Omar",
+  "name_latin": "El Baron Dental Care - Dr. Ayoub Omar",
+  "area": "فيصل",
+  "specialty": "أسنان",
+  "phone": "01105145414",
+  "whatsapp": "01105145414",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/el-baron-care-ayoub.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "elmesery-dental-6-october",
+  "name": "Elmeserydentalclinic",
+  "name_latin": "Elmeserydentalclinic",
+  "area": "6 أكتوبر",
+  "specialty": "أسنان",
+  "phone": "01140806828",
+  "whatsapp": "01140806828",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/elmesery-dental-6-october.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "elnasr-manshiyet-nasr",
+  "name": "مركز النصر للعلاج الطبيعى والتخسيس",
+  "name_latin": "مركز النصر للعلاج الطبيعى والتخسيس",
+  "area": "منشية ناصر",
+  "specialty": "علاج طبيعي وتأهيل",
+  "phone": "01001117014",
+  "whatsapp": "01001117014",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/elnasr-manshiyet-nasr.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "elshinawy-faisal",
+  "name": "مركز الشناوى للعلاج الطبيعى والتخسيس",
+  "name_latin": "مركز الشناوى للعلاج الطبيعى والتخسيس",
+  "area": "فيصل",
+  "specialty": "علاج طبيعي وتأهيل",
+  "phone": "01092070555",
+  "whatsapp": "01092070555",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/elshinawy-faisal.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "eltoka-physio-maadi",
+  "name": "Eltoka center for physiotherapy & obesity manegement",
+  "name_latin": "Eltoka center for physiotherapy & obesit",
+  "area": "المعادي",
+  "specialty": "علاج طبيعي وتأهيل",
+  "phone": "01110008110",
+  "whatsapp": "01110008110",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/eltoka-physio-maadi.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "emam-physio-shubra",
+  "name": "Dr Emam physio clinic",
+  "name_latin": "Dr Emam physio clinic",
+  "area": "شبرا",
+  "specialty": "علاج طبيعي وتأهيل",
+  "phone": "01283267476",
+  "whatsapp": "01283267476",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/emam-physio-shubra.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "eman-ibrahim-mokattam",
+  "name": "Dr. Eman Ibrahim Clinic",
+  "name_latin": "Dr. Eman Ibrahim Clinic",
+  "area": "المقطم",
+  "specialty": "علاج طبيعي وتأهيل",
+  "phone": "01500175440",
+  "whatsapp": "01500175440",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/eman-ibrahim-mokattam.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "enawy-abbasiya",
+  "name": "Enawy Dental Clinic",
+  "name_latin": "Enawy Dental Clinic",
+  "area": "العباسية",
+  "specialty": "أسنان",
+  "phone": "01063797298",
+  "whatsapp": "01063797298",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/enawy-abbasiya.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "fadia-elmenshawy-hadayek-qobba",
+  "name": "Dr. Fadia Elmenshawy Dental clinic",
+  "name_latin": "Dr. Fadia Elmenshawy Dental clinic",
+  "area": "حدائق القبة",
+  "specialty": "أسنان",
+  "phone": "01020664672",
+  "whatsapp": "01020664672",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/fadia-elmenshawy-hadayek-qobba.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "family-care-basem-atteya",
+  "name": "Family Dental Care Dr. Basem Atteya",
+  "name_latin": "Family Dental Care Dr. Basem Atteya",
+  "area": "مدينتي",
+  "specialty": "أسنان",
+  "phone": "01278255552",
+  "whatsapp": "01278255552",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/family-care-basem-atteya.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "fascia-abbasiya",
+  "name": "Fascia Clinic - د/ عمرو علاء",
+  "name_latin": "Fascia Clinic -",
+  "area": "العباسية",
+  "specialty": "علاج طبيعي وتأهيل",
+  "phone": "01090508271",
+  "whatsapp": "01090508271",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/fascia-abbasiya.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "fayez-ezzat-imbaba",
+  "name": "Dr Fayez Ezzat Dental Clinic",
+  "name_latin": "Dr Fayez Ezzat Dental Clinic",
+  "area": "إمبابة",
+  "specialty": "أسنان",
+  "phone": "01117732027",
+  "whatsapp": "01117732027",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/fayez-ezzat-imbaba.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "ghada-elsharawi-faisal",
+  "name": "د.غادة الشعراوي جلدية وتجميل وليزر",
+  "name_latin": "د.غادة الشعراوي جلدية وتجميل وليزر",
+  "area": "فيصل",
+  "specialty": "جلدية وليزر",
+  "phone": "01069971014",
+  "whatsapp": "01069971014",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/ghada-elsharawi-faisal.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "giovanni-hadayek-ahram",
+  "name": "Dr.Giovanni Dental clinic",
+  "name_latin": "Dr.Giovanni Dental clinic",
+  "area": "حدائق الأهرام",
+  "specialty": "أسنان",
+  "phone": "01205206649",
+  "whatsapp": "01205206649",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/giovanni-hadayek-ahram.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "glowy-slim-giza",
+  "name": "Glowy & slim",
+  "name_latin": "Glowy & slim",
+  "area": "الجيزة",
+  "specialty": "جلدية وليزر",
+  "phone": "01021632732",
+  "whatsapp": "01021632732",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/glowy-slim-giza.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "hayah-badr",
+  "name": "مراكز حياة للعلاج الطبيعى والتغذية العلاجية د/أحمدعبدالعزيز",
+  "name_latin": "مراكز حياة للعلاج الطبيعى والتغذية العلا",
+  "area": "بدر",
+  "specialty": "علاج طبيعي وتأهيل",
+  "phone": "01144134367",
+  "whatsapp": "01144134367",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/hayah-badr.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "healthy-derma-maadi",
+  "name": "Healthy Derma Clinic",
+  "name_latin": "Healthy Derma Clinic",
+  "area": "المعادي",
+  "specialty": "جلدية وليزر",
+  "phone": "01271144490",
+  "whatsapp": "01271144490",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/healthy-derma-maadi.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "heliopolis-physio",
+  "name": "مركز هليوبليس للعلاج الطبيعي",
+  "name_latin": "مركز هليوبليس للعلاج الطبيعي",
+  "area": "مصر الجديدة",
+  "specialty": "علاج طبيعي وتأهيل",
+  "phone": "01205035016",
+  "whatsapp": "01205035016",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/heliopolis-physio.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "hemaya-dental-rehab",
+  "name": "Hemaya Dental Center",
+  "name_latin": "Hemaya Dental Center",
+  "area": "الرحاب",
+  "specialty": "أسنان",
+  "phone": "01141107444",
+  "whatsapp": "01141107444",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/hemaya-dental-rehab.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "hosam-jenwah-matareya",
+  "name": "Dr/Hosam jenwah - مركز الخبراء للعلاج الطبيعي",
+  "name_latin": "Hosam jenwah -",
+  "area": "المطرية",
+  "specialty": "علاج طبيعي وتأهيل",
+  "phone": "01223727200",
+  "whatsapp": "01223727200",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/hosam-jenwah-matareya.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "ibrahim-etman-hadayek-ahram",
+  "name": "Dr.ibrahim Etman Dental Clinic",
+  "name_latin": "Dr.ibrahim Etman Dental Clinic",
+  "area": "حدائق الأهرام",
+  "specialty": "أسنان",
+  "phone": "01060066206",
+  "whatsapp": "01060066206",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/ibrahim-etman-hadayek-ahram.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "jessy-beauty-mokattam",
+  "name": "Jessy Beauty clinic",
+  "name_latin": "Jessy Beauty clinic",
+  "area": "المقطم",
+  "specialty": "جلدية وليزر",
+  "phone": "01080163262",
+  "whatsapp": "01080163262",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/jessy-beauty-mokattam.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "karma-nader-el-mankabady",
+  "name": "Karma Dental Clinic - Dr Nader El Mankabady",
+  "name_latin": "Karma Dental Clinic - Dr Nader El Mankab",
+  "area": "مصر الجديدة",
+  "specialty": "أسنان",
+  "phone": "01090420920",
+  "whatsapp": "01090420920",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/karma-nader-el-mankabady.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "laser-madness",
+  "name": "ليزر مادنس",
+  "name_latin": "Laser Madness",
+  "area": "الزمالك",
+  "specialty": "ليزر وجلدية",
+  "phone": "01274464412",
+  "whatsapp": "01274464412",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/laser-madness.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T14:57:38+02:00"
+ },
+ {
+  "slug": "maghraby-skin-nutrition",
+  "name": "Maghraby Skin & Nutrition Clinic عيادة المغربي للتجميل والتغذية",
+  "name_latin": "Maghraby Skin & Nutrition Clinic",
+  "area": "الزمالك",
+  "specialty": "جلدية وليزر",
+  "phone": "01002588170",
+  "whatsapp": "01002588170",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/maghraby-skin-nutrition.html",
+  "sections": [
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "mai-abdallah-obour",
+  "name": "Dr Mai Abdallah - دكتورة مي عبد الله",
+  "name_latin": "Dr Mai Abdallah -",
+  "area": "العبور",
+  "specialty": "جلدية وليزر",
+  "phone": "01094928007",
+  "whatsapp": "01094928007",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/mai-abdallah-obour.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "mai-fawzy-elkordi",
+  "name": "Dr: Mai fawzy Elkordi clinic",
+  "name_latin": "Mai fawzy Elkordi clinic",
+  "area": "المرج",
+  "specialty": "جلدية وليزر",
+  "phone": "01211208085",
+  "whatsapp": "01211208085",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/mai-fawzy-elkordi.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "manal-soliman-shubra",
+  "name": "عيادة د/منال سليمان للجلدية و الليزر و تجميل البشرة",
+  "name_latin": "عيادة د/منال سليمان للجلدية و الليزر و ت",
+  "area": "شبرا",
+  "specialty": "جلدية وليزر",
+  "phone": "01282061691",
+  "whatsapp": "01282061691",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/manal-soliman-shubra.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "marwa-hussein-obour",
+  "name": "Dr Marwa Hussein Clinic",
+  "name_latin": "Dr Marwa Hussein Clinic",
+  "area": "العبور",
+  "specialty": "علاج طبيعي وتأهيل",
+  "phone": "01066558085",
+  "whatsapp": "01066558085",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/marwa-hussein-obour.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "masa-nasr-city",
+  "name": "Masa clinics",
+  "name_latin": "Masa clinics",
+  "area": "مدينة نصر",
+  "specialty": "جلدية وليزر",
+  "phone": "01062790047",
+  "whatsapp": "01062790047",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/masa-nasr-city.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "mina-safwat-shubra",
+  "name": "Dental center - Dr . Mina Safwat",
+  "name_latin": "Dental center - Dr . Mina Safwat",
+  "area": "شبرا",
+  "specialty": "أسنان",
+  "phone": "01228467873",
+  "whatsapp": "01228467873",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/mina-safwat-shubra.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "mohamed-ali-reda-derma",
+  "name": "Dr. Mohamed Ali Reda Derma & Laser Clinic",
+  "name_latin": "Dr. Mohamed Ali Reda Derma & Laser Clini",
+  "area": "الشروق",
+  "specialty": "جلدية وليزر",
+  "phone": "01004277277",
+  "whatsapp": "01004277277",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/mohamed-ali-reda-derma.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "mohamed-sharaby-badr",
+  "name": "Dr. Mohamed Sharaby Dental clinic / عيادة الدكتور محمد شرابي للأسنان",
+  "name_latin": "Dr. Mohamed Sharaby Dental clinic",
+  "area": "بدر",
+  "specialty": "أسنان",
+  "phone": "01553323763",
+  "whatsapp": "01553323763",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/mohamed-sharaby-badr.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "mona-radwan-sayeda-zeinab",
+  "name": "Dr.Mona Radwan Clinic اخصائى الجلدية و التجميل",
+  "name_latin": "Dr.Mona Radwan Clinic",
+  "area": "السيدة زينب",
+  "specialty": "جلدية وليزر",
+  "phone": "01110082994",
+  "whatsapp": "01110082994",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/mona-radwan-sayeda-zeinab.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "montreal-zaytoun",
+  "name": "Montreal dental clinic",
+  "name_latin": "Montreal dental clinic",
+  "area": "الزيتون",
+  "specialty": "أسنان",
+  "phone": "01277345451",
+  "whatsapp": "01277345451",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/montreal-zaytoun.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "nashaat-sharabiya",
+  "name": "Dr Nashaat dental clinic نشأت مسعود لطب و جراحة الفم و الاسنان",
+  "name_latin": "Dr Nashaat dental clinic",
+  "area": "الشرابية",
+  "specialty": "أسنان",
+  "phone": "01226776681",
+  "whatsapp": "01226776681",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/nashaat-sharabiya.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "noor-elhayah-ain-shams",
+  "name": "مركز نور الحياه الجلديه والتجميل والعلاج الطبيعى والتغذية العلاجيه",
+  "name_latin": "مركز نور الحياه الجلديه والتجميل والعلاج",
+  "area": "عين شمس",
+  "specialty": "جلدية وليزر",
+  "phone": "01156540441",
+  "whatsapp": "01156540441",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/noor-elhayah-ain-shams.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "on-smile-agouza",
+  "name": "On Smile Dental Clinic",
+  "name_latin": "On Smile Dental Clinic",
+  "area": "العجوزة",
+  "specialty": "أسنان",
+  "phone": "01111921893",
+  "whatsapp": "01111921893",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/on-smile-agouza.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "oro-laser-derma",
+  "name": "ORO Laser and Derma Clinics - عيادات اورو للتجميل و الليزر",
+  "name_latin": "ORO Laser and Derma Clinics -",
+  "area": "الوراق",
+  "specialty": "جلدية وليزر",
+  "phone": "01104895181",
+  "whatsapp": "01104895181",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/oro-laser-derma.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "osama-elokby-abbasiya",
+  "name": "Dr. Osama ElOkby Denture referral Clinic",
+  "name_latin": "Dr. Osama ElOkby Denture referral Clinic",
+  "area": "العباسية",
+  "specialty": "أسنان",
+  "phone": "01022615152",
+  "whatsapp": "01022615152",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/osama-elokby-abbasiya.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "physio-fit-marg",
+  "name": "مركز فيزيو فايت للعلاج الطبيعي و التغذية",
+  "name_latin": "مركز فيزيو فايت للعلاج الطبيعي و التغذية",
+  "area": "المرج",
+  "specialty": "علاج طبيعي وتأهيل",
+  "phone": "01559984551",
+  "whatsapp": "01559984551",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/physio-fit-marg.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "physio-masr",
+  "name": "فيزيو مصر",
+  "name_latin": "Physio Masr",
+  "area": "المقطم",
+  "specialty": "علاج طبيعي وتأهيل",
+  "phone": "01208444124",
+  "whatsapp": "01208444124",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/physio-masr.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T14:57:38+02:00"
+ },
+ {
+  "slug": "private-cosmetic-laser-dokki",
+  "name": "Private cosmotic & laser clinic",
+  "name_latin": "Private cosmotic & laser clinic",
+  "area": "الدقي",
+  "specialty": "جلدية وليزر",
+  "phone": "01100154302",
+  "whatsapp": "01100154302",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/private-cosmetic-laser-dokki.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "rabia-aboalazm-zamalek",
+  "name": "عيادة د.رابيه ابوالعزم لطب الأسنان Dr.Rabia Aboalazm Dental Clinic",
+  "name_latin": "Dr.Rabia Aboalazm Dental Clinic",
+  "area": "الزمالك",
+  "specialty": "أسنان",
+  "phone": "01282174467",
+  "whatsapp": "01282174467",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/rabia-aboalazm-zamalek.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "rania-moawad-ain-shams",
+  "name": "Dr.Rania Moawad Dental Clinics",
+  "name_latin": "Dr.Rania Moawad Dental Clinics",
+  "area": "عين شمس",
+  "specialty": "أسنان",
+  "phone": "01203459663",
+  "whatsapp": "01203459663",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/rania-moawad-ain-shams.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "refaat-ragab-haram",
+  "name": "Dr. Refaat Ragab Dental Clinic - د . رفعت رجب لطب وجراحة وزراعة الأسنا",
+  "name_latin": "Dr. Refaat Ragab Dental Clinic -",
+  "area": "الهرم",
+  "specialty": "أسنان",
+  "phone": "01141100421",
+  "whatsapp": "01141100421",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/refaat-ragab-haram.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "sabah-hussein-hadayek-qobba",
+  "name": "Dr-Sabah Hussein Skin Care Center",
+  "name_latin": "Dr-Sabah Hussein Skin Care Center",
+  "area": "حدائق القبة",
+  "specialty": "جلدية وليزر",
+  "phone": "01224389362",
+  "whatsapp": "01224389362",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/sabah-hussein-hadayek-qobba.html",
+  "sections": [
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "smile-house-rod-el-farag",
+  "name": "Smile House Dental",
+  "name_latin": "Smile House Dental",
+  "area": "روض الفرج",
+  "specialty": "أسنان",
+  "phone": "01501566977",
+  "whatsapp": "01501566977",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/smile-house-rod-el-farag.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "smile-makers-mokattam",
+  "name": "Smile Makers صناع الابتسامه",
+  "name_latin": "Smile Makers",
+  "area": "المقطم",
+  "specialty": "أسنان",
+  "phone": "01154598877",
+  "whatsapp": "01154598877",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/smile-makers-mokattam.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "smile-shorouk",
+  "name": "smile dental clinic",
+  "name_latin": "smile dental clinic",
+  "area": "الشروق",
+  "specialty": "أسنان",
+  "phone": "01009099397",
+  "whatsapp": "01009099397",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/smile-shorouk.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "socotra-giza",
+  "name": "Socotra dental clinic",
+  "name_latin": "Socotra dental clinic",
+  "area": "الجيزة",
+  "specialty": "أسنان",
+  "phone": "01114474774",
+  "whatsapp": "01114474774",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/socotra-giza.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "soham-ezzat-haram",
+  "name": "مركز دكتورة سهام عزت للجلدية و التجميل و الليزر",
+  "name_latin": "مركز دكتورة سهام عزت للجلدية و التجميل و",
+  "area": "الهرم",
+  "specialty": "جلدية وليزر",
+  "phone": "01066585977",
+  "whatsapp": "01066585977",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/soham-ezzat-haram.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "soheem-rehab",
+  "name": "Soheem Rehablitation Center مركز سحيم للعلاج الطبيعى والتخسيس وتنسيق ا",
+  "name_latin": "Soheem Rehablitation Center",
+  "area": "الرحاب",
+  "specialty": "علاج طبيعي وتأهيل",
+  "phone": "01224955087",
+  "whatsapp": "01224955087",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/soheem-rehab.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "star-obour",
+  "name": "Dental Star Clinic",
+  "name_latin": "Dental Star Clinic",
+  "area": "العبور",
+  "specialty": "أسنان",
+  "phone": "01118873975",
+  "whatsapp": "01118873975",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/star-obour.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "super-smiles-4-kids",
+  "name": "Super Smiles 4 Kids - Dr. Amira Emad",
+  "name_latin": "Super Smiles 4 Kids - Dr. Amira Emad",
+  "area": "مدينتي",
+  "specialty": "أسنان",
+  "phone": "01069765788",
+  "whatsapp": "01069765788",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/super-smiles-4-kids.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "tadros-zaytoun",
+  "name": "Dr. Tadros Dental Clinic",
+  "name_latin": "Dr. Tadros Dental Clinic",
+  "area": "الزيتون",
+  "specialty": "أسنان",
+  "phone": "01116977779",
+  "whatsapp": "01116977779",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/tadros-zaytoun.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "tahili-agouza",
+  "name": "تأهيلى",
+  "name_latin": "تأهيلى",
+  "area": "العجوزة",
+  "specialty": "علاج طبيعي وتأهيل",
+  "phone": "01110561839",
+  "whatsapp": "01110561839",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/tahili-agouza.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "tamakun-dokki",
+  "name": "مركز تمكن للعلاج الطبيعي والتأهيل",
+  "name_latin": "مركز تمكن للعلاج الطبيعي والتأهيل",
+  "area": "الدقي",
+  "specialty": "علاج طبيعي وتأهيل",
+  "phone": "01070700280",
+  "whatsapp": "01070700280",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/tamakun-dokki.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "tamam-madinet-el-salam",
+  "name": "مركز \" تمام \" للعلاج الطبيعي المكثف وتأهيل الاطفال",
+  "name_latin": "مركز \" تمام \" للعلاج الطبيعي المكثف وتأه",
+  "area": "مدينة السلام",
+  "specialty": "علاج طبيعي وتأهيل",
+  "phone": "01043687556",
+  "whatsapp": "01043687556",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/tamam-madinet-el-salam.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "trust-ain-shams",
+  "name": "مركز تراست للعلاج الطبيعي والتأهيل والتغذية العلاجية",
+  "name_latin": "مركز تراست للعلاج الطبيعي والتأهيل والتغ",
+  "area": "عين شمس",
+  "specialty": "علاج طبيعي وتأهيل",
+  "phone": "01037841467",
+  "whatsapp": "01037841467",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/trust-ain-shams.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "up-running-6-october",
+  "name": "UP and Running Centerالمركز المصرى للعلاج الطبيعى",
+  "name_latin": "UP and Running Center",
+  "area": "6 أكتوبر",
+  "specialty": "علاج طبيعي وتأهيل",
+  "phone": "01515335939",
+  "whatsapp": "01515335939",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/up-running-6-october.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "you-can-helwan",
+  "name": "مركز You Can للعلاج الطبيعي و تأهيل الأطفال",
+  "name_latin": "You Can",
+  "area": "حلوان",
+  "specialty": "علاج طبيعي وتأهيل",
+  "phone": "01114083614",
+  "whatsapp": "01114083614",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/you-can-helwan.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "zeina-downtown",
+  "name": "عيادات زينه التخصصية ،Zeina clinics",
+  "name_latin": "Zeina clinics",
+  "area": "وسط البلد",
+  "specialty": "جلدية وليزر",
+  "phone": "01559491877",
+  "whatsapp": "01559491877",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/zeina-downtown.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ },
+ {
+  "slug": "zinab-el-emam-sheikh-zayed",
+  "name": "Dr/Zinab El Emam Dental Clinic",
+  "name_latin": "Zinab El Emam Dental Clinic",
+  "area": "الشيخ زايد",
+  "specialty": "أسنان",
+  "phone": "01200563894",
+  "whatsapp": "01200563894",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/zinab-el-emam-sheikh-zayed.html",
+  "sections": [
+   "services",
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T15:11:24+02:00"
+ }
 ]
