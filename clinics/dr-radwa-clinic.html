@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Marcellus&display=swap" rel="stylesheet" />
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalClinic", "name": "د. رضوي كلينك", "telephone": "+201554563921", "address": {"@type": "PostalAddress", "streetAddress": "in front of Tibarak compound, El-Horeya St, above Yaqout pharmacy, 5th floor", "addressCountry": "EG", "addressLocality": "زهراء المعادي"}, "areaServed": "زهراء المعادي"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalClinic", "name": "د. رضوي كلينك", "telephone": "+201554563921", "address": {"@type": "PostalAddress", "streetAddress": "in front of Tibarak compound, El-Horeya St, above Yaqout pharmacy, 5th floor", "addressCountry": "EG", "addressLocality": "زهراء المعادي، القاهرة"}, "areaServed": "زهراء المعادي، القاهرة"}</script>
 <style>
 :root{
   --bg:#F5F8FE; --ink:#101A2B; --muted:#5C6B85; --line:#DCE4F2;
@@ -89,10 +89,13 @@ nav.main-nav a:hover::after{width:100%}
 .art .mono{font-family:"Marcellus",Georgia,serif;font-size:clamp(2.6rem,7.5vw,4rem);color:var(--rose-deep);letter-spacing:.05em;position:relative;z-index:1}
 .art .ring{position:absolute;inset:0;border-radius:50%;border:1px solid var(--g35);transform:scale(1.06)}
 .brand .mark.logo{background:none;object-fit:cover;border-radius:11px;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.brand .mark.logo.logo-contain{width:auto;max-width:190px;height:34px;padding:4px 7px;background:#fff;object-fit:contain;border-radius:9px;box-shadow:0 2px 10px rgba(0,0,0,.22)}
 .art .logo-mono{width:100%;height:100%;aspect-ratio:1;object-fit:cover;border-radius:30%;position:relative;z-index:1}
 .art.logo-art{width:min(58%,210px);border-radius:30%;background:linear-gradient(150deg,var(--tint),var(--cream));box-shadow:0 0 0 7px #fff,0 22px 46px -24px rgba(6,26,60,.42);overflow:hidden}
 .art.logo-art::before,.art.logo-art::after,.art.logo-art .ring{display:none}
-@media (max-width:860px){.hero-inner{grid-template-columns:1fr;text-align:center}.hero .lead{margin-inline:auto}.hero-ctas,.hours-card{justify-content:center}.pill-book{margin-inline-start:0}.art{width:min(62%,230px);order:-1;margin-top:1.7rem}}
+.art.logo-art.logo-contain{background:#fff;padding:0;width:min(62%,230px)}
+.art.logo-art.logo-contain .logo-mono{aspect-ratio:auto;object-fit:contain;border-radius:0;height:auto;width:100%;max-height:100%}
+@media (max-width:860px){.hero-inner{grid-template-columns:1fr;text-align:center}.hero .lead{margin-inline:auto}.hero-ctas,.hours-card{justify-content:center}.pill-book{margin-inline-start:0}.art{width:min(62%,230px);margin-top:1.7rem}}
 
 /* section head */
 .sec-head{text-align:center;max-width:640px;margin:0 auto 2.2rem}
@@ -103,6 +106,10 @@ nav.main-nav a:hover::after{width:100%}
 
 /* services */
 .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:1rem}
+.about-card{max-width:780px;margin-inline:auto;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:1.5rem 1.4rem;text-align:center}
+.about-card p{color:var(--muted);font-size:.98rem;line-height:2}
+.map-link{display:inline-flex;align-items:center;gap:.4rem;margin-top:1rem;font-weight:800;font-size:.85rem;color:var(--rose-deep);text-decoration:none;border-bottom:1px solid var(--a28);padding-bottom:2px}
+.map-link svg{width:16px;height:16px}
 .service-card{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.35rem 1.15rem;transition:transform .18s ease,box-shadow .18s ease,border-color .2s}
 .service-card::before{content:"";position:absolute;top:0;inset-inline-start:0;width:100%;height:3px;background:linear-gradient(90deg,var(--rose),var(--gold-2));transform:scaleX(0);transition:transform .3s ease}
 .service-card:hover{transform:translateY(-4px);box-shadow:0 14px 30px -18px rgba(58,38,28,.45);border-color:var(--tint-line)}
@@ -198,7 +205,7 @@ html.anim .reveal.in{opacity:1;transform:none}
 </head>
 <body>
 
-<div class="demo-strip">نموذج مقترح من <b>TITAN Digital</b> — تصميم تجريبي، مش الموقع الرسمي لـعيادة د. رضوي كلينك</div>
+
 
 <header>
   <div class="container header-inner">
@@ -210,7 +217,7 @@ html.anim .reveal.in{opacity:1;transform:none}
       </span>
     </a>
     <nav class="main-nav">
-      
+      <a href="#services">الخدمات</a>
       <a href="#why">ليه د. رضوي كلينك</a>
       <a href="#booking">الحجز</a>
       <a href="#visit">المكان والمواعيد</a>
@@ -230,7 +237,7 @@ html.anim .reveal.in{opacity:1;transform:none}
         
         <span class="badge">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
-          زهراء المعادي
+          زهراء المعادي، القاهرة
         </span>
         
         <h1>مركز علاج طبيعي وتخسيس<br><span class="accent">في زهراء المعادي</span></h1>
@@ -238,16 +245,82 @@ html.anim .reveal.in{opacity:1;transform:none}
         <div class="hero-ctas">
           <a class="btn btn-rose" href="https://wa.me/201554563921?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D9%86%D8%A7%20%D8%AC%D8%A7%D9%8A%D8%A9%20%D9%85%D9%86%20%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%D8%A9%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%AA%D9%82%D9%8A%D9%8A%D9%85." target="_blank" rel="noopener">احجزي استشارة</a>
           
-          
+          <a class="btn btn-ghost" href="#services">الخدمات</a>
         </div>
         
-        </div>
-        <!--/IF-->
       </div>
       <div class="art logo-art" aria-hidden="true"><span class="ring"></span><img class="logo-mono" src="assets/dr-radwa-clinic-logo.png" alt="" /></div>
     </div>
   </section>
 
+  
+  <section id="about">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="kicker">عن العيادة</span>
+        <h2>عن عيادة د. رضوي كلينك</h2>
+      </div>
+      <div class="about-card reveal"><p>مركز علاج طبيعي وتأهيل في زهراء المعادي، أمام كومباوند تبارك. بنشتغل على العلاج الطبيعي والتأهيل، التغذية والتخسيس، إصابات الملاعب، الحجامة، جلسات الاستشفاء، والمساج الليمفاوي والعلاجي.</p></div>
+    </div>
+  </section>
+  
+
+  
+  <section id="services">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="kicker">الخدمات</span>
+        <h2>الخدمات</h2>
+        <p>الخدمات اللي بتقدمها عيادة د. رضوي كلينك.</p>
+      </div>
+      <div class="services-grid">
+        
+        <article class="service-card reveal">
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 5c6 0 10 4 10 10M8 3c6 0 12 5 12 13M4 12c3 0 5 2 5 5"/></svg></span>
+          <h3>العلاج الطبيعي والتأهيل</h3>
+          <p>تقييم للحالة وخطة علاج للآلام ومشاكل الحركة: تمارين إطالة وتقوية، علاج يدوي، وتصحيح لوضعية الجسم.</p>
+        </article>
+        
+        <article class="service-card reveal">
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12 2.5-6h5"/></svg></span>
+          <h3>التغذية والتخسيس</h3>
+          <p>كشف وتقييم، خطة غذائية مناسبة لحالتك، ومتابعة دورية للوزن.</p>
+        </article>
+        
+        <article class="service-card reveal">
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 7a2.2 2.2 0 1 0-2.8 2.8 2.2 2.2 0 1 0 2.8 2.8L14.6 20a2.2 2.2 0 1 0 2.8-2.8 2.2 2.2 0 1 0-2.8-2.8Z"/></svg></span>
+          <h3>إصابات الملاعب</h3>
+          
+        </article>
+        
+        <article class="service-card reveal">
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3c3.2 4.2 5 6.7 5 9a5 5 0 0 1-10 0c0-2.3 1.8-4.8 5-9Z"/></svg></span>
+          <h3>الحجامة</h3>
+          <p>بتتحدد بعد تقييم الحالة والتأكد إنها مناسبة ليك.</p>
+        </article>
+        
+        <article class="service-card reveal">
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m12 3 2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4Z"/></svg></span>
+          <h3>جلسات الاستشفاء</h3>
+          
+        </article>
+        
+        <article class="service-card reveal">
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3 4 6v6c0 4.4 3.4 8.2 8 9 4.6-.8 8-4.6 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <h3>المساج الليمفاوي</h3>
+          <p>للمساعدة في تقليل التورم وتحسين تصريف السوائل حسب الحالة.</p>
+        </article>
+        
+        <article class="service-card reveal">
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="14" r="5"/><path d="m8 3 4 6 4-6"/></svg></span>
+          <h3>المساج العلاجي</h3>
+          
+        </article>
+        
+      </div>
+      <p class="note">الأسعار والتفاصيل بتتأكد مع العيادة على واتساب.</p>
+    </div>
+  </section>
   
 
   
@@ -256,7 +329,7 @@ html.anim .reveal.in{opacity:1;transform:none}
       <div class="sec-head reveal">
         <span class="kicker">ليه د. رضوي كلينك</span>
         <h2>د. رضوي كلينك — المعلومات الأساسية</h2>
-        <p>كل اللي مكتوب هنا منشور على صفحة العيادة.</p>
+        <p>أهم حاجات محتاجة تعرفها قبل ما تحجز.</p>
       </div>
       <div class="why-grid">
         
@@ -267,7 +340,12 @@ html.anim .reveal.in{opacity:1;transform:none}
         
         <div class="why-card reveal">
           <span class="medal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
-          <div><h3>مكان محدد</h3><p>زهراء المعادي.</p></div>
+          <div><h3>مكان محدد</h3><p>زهراء المعادي — القاهرة.</p></div>
+        </div>
+        
+        <div class="why-card reveal">
+          <span class="medal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg></span>
+          <div><h3>خدمات في مكان واحد</h3><p>الخدمات اللي بتقدمها العيادة موجودة فوق بالتفصيل.</p></div>
         </div>
         
       </div>
@@ -284,14 +362,14 @@ html.anim .reveal.in{opacity:1;transform:none}
         <p>خطوات بسيطة، والحجز كله على واتساب.</p>
       </div>
       <div class="steps-grid">
-        <div class="step reveal"><div class="num">١</div><h3>ابعتيلنا على واتساب</h3><p>اكتبي اسمك واسألي عن أي حاجة محتاجة تعرفيها، وهنرد عليك في أسرع وقت.</p></div>
+        <div class="step reveal"><div class="num">١</div><h3>ابعتيلنا على واتساب</h3><p>اكتبي اسمك والخدمة اللي مهتمة بيها، وهنرد عليك في أسرع وقت.</p></div>
         <div class="step reveal"><div class="num">٢</div><h3>تحديد الميعاد</h3><p>بنحدد الميعاد المناسب ونشرحلك تفاصيل الجلسة قبل الحجز.</p></div>
         <div class="step reveal"><div class="num">٣</div><h3>الجلسة في العيادة</h3><p>العيادة في زهراء المعادي — العنوان تحت.</p></div>
       </div>
       <div class="steps-cta">
         <a class="btn btn-rose" href="https://wa.me/201554563921?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D9%86%D8%A7%20%D8%AC%D8%A7%D9%8A%D8%A9%20%D9%85%D9%86%20%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%D8%A9%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%AA%D9%82%D9%8A%D9%8A%D9%85." target="_blank" rel="noopener">ابدئي الحجز على واتساب</a>
         
-        <small>الرقم: 01554563921 — نفس رقم العيادة المنشور.</small>
+        <small>الرقم: 01554563921</small>
       </div>
     </div>
   </section>
@@ -309,12 +387,13 @@ html.anim .reveal.in{opacity:1;transform:none}
         <div class="card visit-info reveal">
           
           <h3>العنوان</h3>
-          <p class="addr">in front of Tibarak compound, El-Horeya St, above Yaqout pharmacy, 5th floor</p>
+          <p class="addr"><span dir="auto">in front of Tibarak compound, El-Horeya St, above Yaqout pharmacy, 5th floor</span></p>
           
+          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=in%20front%20of%20Tibarak%20compound%2C%20El-Horeya%20St%2C%20above%20Yaqout%20pharmacy%2C%205th%20floor%D8%8C%20%D8%B2%D9%87%D8%B1%D8%A7%D8%A1%20%D8%A7%D9%84%D9%85%D8%B9%D8%A7%D8%AF%D9%8A%D8%8C%20%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg>الموقع على الخريطة</a>
           
           <div class="info-row">
             <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
-            <div><b>المنطقة</b><span>زهراء المعادي</span></div>
+            <div><b>المنطقة</b><span>زهراء المعادي، القاهرة</span></div>
           </div>
           
           
@@ -327,13 +406,10 @@ html.anim .reveal.in{opacity:1;transform:none}
           <a class="btn btn-rose" href="https://wa.me/201554563921?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D9%86%D8%A7%20%D8%AC%D8%A7%D9%8A%D8%A9%20%D9%85%D9%86%20%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%D8%A9%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%AA%D9%82%D9%8A%D9%8A%D9%85." target="_blank" rel="noopener">احجزي استشارة</a>
         </div>
         
-          
-          
-        </div>
       </div>
     </div>
   </section>
-  <!--/IF-->
+  
 
   
   <section id="faq">
@@ -351,7 +427,7 @@ html.anim .reveal.in{opacity:1;transform:none}
         
         <details open>
           <summary>فين مكان العيادة؟</summary>
-          <p>in front of Tibarak compound, El-Horeya St, above Yaqout pharmacy, 5th floor</p>
+          <p><span dir="auto">in front of Tibarak compound, El-Horeya St, above Yaqout pharmacy, 5th floor</span></p>
         </details>
         
       </div>
@@ -363,7 +439,7 @@ html.anim .reveal.in{opacity:1;transform:none}
     <div class="container">
       <div class="final-cta reveal">
         <h2>جاهزة تحجزي؟</h2>
-        <p>الحجز والاستفسار على واتساب على الرقم المنشور على صفحة العيادة.</p>
+        <p>الحجز والاستفسار على واتساب على 01554563921.</p>
         <a class="btn btn-rose" href="https://wa.me/201554563921?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D9%86%D8%A7%20%D8%AC%D8%A7%D9%8A%D8%A9%20%D9%85%D9%86%20%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%D8%A9%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%AA%D9%82%D9%8A%D9%8A%D9%85." target="_blank" rel="noopener">ابدئي الحجز على واتساب</a>
         
       </div>
@@ -375,8 +451,8 @@ html.anim .reveal.in{opacity:1;transform:none}
 <footer>
   <div class="container">
     <div class="fname">Dr Radwa Clinic</div>
-    <div>زهراء المعادي · 01554563921</div>
-    <p class="fnote">نموذج مقترح من TITAN Digital — تصميم تجريبي اتعمل من المعلومات المنشورة على صفحة عيادة د. رضوي كلينك العامة. مش الموقع الرسمي، ومفيش أي أسعار أو تقييمات أو صور مرضى من عندنا.</p>
+    <div>زهراء المعادي، القاهرة · 01554563921</div>
+    <p class="fnote">إعداد الصفحة: TITAN Digital</p>
   </div>
 </footer>
 

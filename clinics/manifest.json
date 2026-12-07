@@ -674,6 +674,8 @@
   "whatsapp": "01554563921",
   "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-radwa-clinic.html",
   "sections": [
+   "about",
+   "services",
    "facts",
    "booking",
    "visit",
@@ -1894,6 +1896,8 @@
   "whatsapp": "01017717150",
   "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/skin-life-heliopolis.html",
   "sections": [
+   "about",
+   "services",
    "facts",
    "booking",
    "visit",
