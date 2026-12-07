@@ -1622,21 +1622,22 @@
   },
   {
     "slug": "socotra-giza",
-    "name": "Socotra dental clinic",
-    "name_latin": "Socotra dental clinic",
+    "name": "Socotra Dental Clinic",
+    "name_latin": "Socotra Dental Clinic",
     "area": "الجيزة",
     "specialty": "أسنان",
     "phone": "01114474774",
     "whatsapp": "01114474774",
     "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/socotra-giza.html",
     "sections": [
+      "about",
       "services",
       "facts",
       "booking",
       "visit",
       "faq"
     ],
-    "generated_at": "2026-12-07T15:11:24+02:00"
+    "generated_at": "2026-12-07T19:35:36+02:00"
   },
   {
     "slug": "soham-ezzat-haram",
@@ -1658,21 +1659,22 @@
   },
   {
     "slug": "soheem-rehab",
-    "name": "Soheem Rehablitation Center مركز سحيم للعلاج الطبيعى والتخسيس وتنسيق ا",
-    "name_latin": "Soheem Rehablitation Center",
+    "name": "مركز سحيم للعلاج الطبيعي",
+    "name_latin": "Soheem Rehabilitation Center",
     "area": "الرحاب",
-    "specialty": "علاج طبيعي وتأهيل",
+    "specialty": "علاج طبيعي وتخسيس",
     "phone": "01224955087",
     "whatsapp": "01224955087",
     "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/soheem-rehab.html",
     "sections": [
+      "about",
       "services",
       "facts",
       "booking",
       "visit",
       "faq"
     ],
-    "generated_at": "2026-12-07T15:11:24+02:00"
+    "generated_at": "2026-12-07T19:35:36+02:00"
   },
   {
     "slug": "star-obour",

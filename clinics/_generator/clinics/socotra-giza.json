@@ -1,0 +1,53 @@
+{
+  "slug": "socotra-giza",
+  "name_ar": "Socotra Dental Clinic",
+  "name_latin": "Socotra Dental Clinic",
+  "monogram": "SC",
+  "ref_name": "Socotra",
+  "ref_of": "لـ Socotra",
+  "specialty": "أسنان",
+  "specialty_long": "عيادة أسنان",
+  "area": "الجيزة",
+  "city": "الجيزة",
+  "address": "الجيزة",
+  "phone": "01114474774",
+  "whatsapp": "01114474774",
+  "about": "Socotra مركز أسنان في الجيزة. الصفحة بتعرّفه كمركز أسنان محترف، وبتركّز في بوستاتها على الفينير بتصميم رقمي ثلاثي الأبعاد.",
+  "services": [
+    {
+      "title": "الفينير",
+      "desc": "فينير بتصميم رقمي ثلاثي الأبعاد يناسب ملامح الوجه.",
+      "icon": "sparkle"
+    },
+    {
+      "title": "زراعة الأسنان",
+      "desc": "زراعة أسنان.",
+      "icon": "tooth"
+    },
+    {
+      "title": "التقويم",
+      "desc": "تقويم أسنان.",
+      "icon": "layers"
+    },
+    {
+      "title": "الحشو",
+      "desc": "حشو أسنان.",
+      "icon": "shield"
+    },
+    {
+      "title": "تنظيف الأسنان",
+      "desc": "تنظيف الأسنان.",
+      "icon": "drop"
+    }
+  ],
+  "lead": "Socotra Dental Clinic — مركز أسنان في الجيزة. فينير، زراعة، تقويم وحشو.",
+  "hero_h1": "أسنان<br><span class=\"accent\">في الجيزة</span>",
+  "palette": {
+    "palette_base": "teal",
+    "accent": "#1F7A8C",
+    "accentDeep": "#175E6C"
+  },
+  "meta_type": "Dentist",
+  "voice": "m",
+  "wa_text": "السلام عليكم، أنا جاي من الموقع وعايز أحجز كشف."
+}
