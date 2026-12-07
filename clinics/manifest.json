@@ -665,6 +665,23 @@
   "generated_at": "2026-12-07T14:57:38+02:00"
  },
  {
+  "slug": "dr-radwa-clinic",
+  "name": "Dr. Radwa Clinic",
+  "name_latin": "Dr Radwa Clinic",
+  "area": "",
+  "specialty": "أسنان",
+  "phone": "01554563921",
+  "whatsapp": "01554563921",
+  "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-radwa-clinic.html",
+  "sections": [
+   "facts",
+   "booking",
+   "visit",
+   "faq"
+  ],
+  "generated_at": "2026-12-07T17:26:10+02:00"
+ },
+ {
   "slug": "dr-rasha-mohandessin",
   "name": "D/Rasha clinic",
   "name_latin": "Rasha clinic",
