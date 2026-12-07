@@ -688,21 +688,22 @@
   },
   {
     "slug": "egylase-matareya",
-    "name": "Egylase",
+    "name": "إيجي ليز — المطرية",
     "name_latin": "Egylase",
     "area": "المطرية",
-    "specialty": "جلدية وليزر",
+    "specialty": "جلدية وتجميل",
     "phone": "01096311132",
     "whatsapp": "01096311132",
     "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/egylase-matareya.html",
     "sections": [
+      "about",
       "services",
       "facts",
       "booking",
       "visit",
       "faq"
     ],
-    "generated_at": "2026-12-07T15:11:24+02:00"
+    "generated_at": "2026-12-07T19:44:35+02:00"
   },
   {
     "slug": "el-baron-care-ayoub",
@@ -997,18 +998,19 @@
     "name": "Healthy Derma Clinic",
     "name_latin": "Healthy Derma Clinic",
     "area": "المعادي",
-    "specialty": "جلدية وليزر",
+    "specialty": "جلدية وتجميل",
     "phone": "01271144490",
     "whatsapp": "01271144490",
     "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/healthy-derma-maadi.html",
     "sections": [
+      "about",
       "services",
       "facts",
       "booking",
       "visit",
       "faq"
     ],
-    "generated_at": "2026-12-07T15:11:24+02:00"
+    "generated_at": "2026-12-07T19:44:35+02:00"
   },
   {
     "slug": "heba-arabi-imbaba",
@@ -2298,5 +2300,62 @@
       "faq"
     ],
     "generated_at": "2026-12-07T19:41:52+02:00"
+  },
+  {
+    "slug": "dr-adham-mahmoud-maadi",
+    "name": "د. أدهم محمود حسن",
+    "name_latin": "Dr. Adham Mahmoud Hassan",
+    "area": "المعادي",
+    "specialty": "أسنان",
+    "phone": "01008889978",
+    "whatsapp": "01008889978",
+    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-adham-mahmoud-maadi.html",
+    "sections": [
+      "about",
+      "services",
+      "facts",
+      "booking",
+      "visit",
+      "faq"
+    ],
+    "generated_at": "2026-12-07T19:44:35+02:00"
+  },
+  {
+    "slug": "dr-amr-wally-matareya",
+    "name": "د. عمرو والي",
+    "name_latin": "Dr. Amr Wally",
+    "area": "المطرية",
+    "specialty": "أسنان",
+    "phone": "01096502800",
+    "whatsapp": "01096502800",
+    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-amr-wally-matareya.html",
+    "sections": [
+      "about",
+      "services",
+      "facts",
+      "booking",
+      "visit",
+      "faq"
+    ],
+    "generated_at": "2026-12-07T19:44:35+02:00"
+  },
+  {
+    "slug": "experts-physio-matareya",
+    "name": "مركز الخبراء للعلاج الطبيعي",
+    "name_latin": "Experts Physiotherapy Center",
+    "area": "المطرية",
+    "specialty": "علاج طبيعي وتأهيل",
+    "phone": "01223727200",
+    "whatsapp": "01223727200",
+    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/experts-physio-matareya.html",
+    "sections": [
+      "about",
+      "services",
+      "facts",
+      "booking",
+      "visit",
+      "faq"
+    ],
+    "generated_at": "2026-12-07T19:44:35+02:00"
   }
 ]

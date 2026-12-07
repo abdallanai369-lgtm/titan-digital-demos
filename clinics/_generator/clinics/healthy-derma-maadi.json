@@ -1,0 +1,50 @@
+{
+  "slug": "healthy-derma-maadi",
+  "name_ar": "Healthy Derma Clinic",
+  "name_latin": "Healthy Derma Clinic",
+  "monogram": "HD",
+  "ref_name": "Healthy Derma Clinic",
+  "ref_of": "لـ Healthy Derma Clinic",
+  "specialty": "جلدية وتجميل",
+  "specialty_long": "عيادة جلدية وتجميل",
+  "area": "المعادي",
+  "city": "القاهرة",
+  "address": "شارع كارفور المعادي الرئيسي، خلف كنتاكي، عمارة ١٠٠٧٧، الدور الأول، شقة ١١",
+  "phone": "01271144490",
+  "whatsapp": "01271144490",
+  "mapUrl": "https://maps.app.goo.gl/fA9Hrw11bMwxMBtD8",
+  "about": "Healthy Derma Clinic مع د. أميرة صابر: عناية متكاملة بالبشرة بأحدث الأجهزة، ونتائج طبيعية.",
+  "services": [
+    {
+      "title": "البوتوكس",
+      "desc": "جلسات بوتوكس بإيد دكتورة متخصصة.",
+      "icon": "drop"
+    },
+    {
+      "title": "الليزر وإزالة الشعر",
+      "desc": "ليزر وجه واندر آرم وجلسات إزالة شعر.",
+      "icon": "needle"
+    },
+    {
+      "title": "علاج الحبوب وآثارها",
+      "desc": "علاج الحبوب وآثارها.",
+      "icon": "shield"
+    },
+    {
+      "title": "نضارة البشرة والتصبغات",
+      "desc": "نضارة وعلاج البهتان والتصبغات والمسام.",
+      "icon": "sparkle"
+    },
+    {
+      "title": "تنظيف البشرة",
+      "desc": "تنظيف وعناية بالبشرة.",
+      "icon": "layers"
+    }
+  ],
+  "lead": "Healthy Derma Clinic — جلدية وتجميل في المعادي، شارع كارفور الرئيسي خلف كنتاكي.",
+  "hero_h1": "جلدية وتجميل<br><span class=\"accent\">في المعادي</span>",
+  "palette": "rosewood",
+  "meta_type": "MedicalClinic",
+  "voice": "f",
+  "wa_text": "السلام عليكم، أنا جاية من الموقع وعايزة أحجز استشارة."
+}
