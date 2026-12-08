@@ -1,0 +1,54 @@
+{
+  "slug": "karma-dental-heliopolis",
+  "name_ar": "Karma Dental",
+  "name_latin": "Karma Dental",
+  "monogram": "KD",
+  "ref_name": "عيادة Karma Dental",
+  "ref_of": "لعيادة Karma Dental",
+  "specialty": "أسنان",
+  "specialty_long": "عيادة أسنان",
+  "area": "مصر الجديدة",
+  "city": "القاهرة",
+  "address": "٧٦ شارع الحجاز، مصر الجديدة، أمام محطة مترو هليوبوليس",
+  "phone": "01090420920",
+  "whatsapp": "01090420920",
+  "about": "عيادة Karma Dental مع د. نادر المنقبادي، فريق من أخصائيي طب الأسنان من جامعة القاهرة، في شارع الحجاز بمصر الجديدة.",
+  "services": [
+    {
+      "title": "الحشو التجميلي",
+      "desc": "حشوات كومبوزيت بعزل بالحاجز المطاطي.",
+      "icon": "tooth"
+    },
+    {
+      "title": "العلاج التحفظي",
+      "desc": "علاج التسوس والحفاظ على أكبر قدر من السن الطبيعي.",
+      "icon": "shield"
+    },
+    {
+      "title": "علاج لب الضرس",
+      "desc": "بروتوكول Vital Pulp Therapy للحفاظ على حيوية الضرس.",
+      "icon": "needle"
+    },
+    {
+      "title": "التركيبات",
+      "desc": "تركيبات سيراميك وبورسلين.",
+      "icon": "layers"
+    },
+    {
+      "title": "الأشعة الديجيتال",
+      "desc": "أشعة ديجيتال ومجسمات لشرح خطة العلاج.",
+      "icon": "sparkle"
+    },
+    {
+      "title": "تنظيف الجير واللثة",
+      "desc": "تنظيف لثة وإزالة الجير.",
+      "icon": "drop"
+    }
+  ],
+  "lead": "عيادة Karma Dental — أسنان في مصر الجديدة، ٧٦ شارع الحجاز، أمام مترو هليوبوليس.",
+  "hero_h1": "أسنان<br><span class=\"accent\">في مصر الجديدة</span>",
+  "palette": "teal",
+  "meta_type": "Dentist",
+  "voice": "m",
+  "wa_text": "السلام عليكم، أنا جاي من الموقع وعايز أحجز كشف."
+}

@@ -271,21 +271,22 @@
   },
   {
     "slug": "aphro-derma-heliopolis",
-    "name": "Aphro Derma Clinic",
-    "name_latin": "Aphro Derma Clinic",
+    "name": "عيادة أفروديت ديرما",
+    "name_latin": "Aphro Derma",
     "area": "مصر الجديدة",
-    "specialty": "جلدية وليزر",
+    "specialty": "جلدية وتجميل",
     "phone": "01026449147",
     "whatsapp": "01026449147",
     "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/aphro-derma-heliopolis.html",
     "sections": [
+      "about",
       "services",
       "facts",
       "booking",
       "visit",
       "faq"
     ],
-    "generated_at": "2026-12-07T15:11:24+02:00"
+    "generated_at": "2026-12-08T11:29:40+02:00"
   },
   {
     "slug": "apple-skin-laser",
@@ -2760,5 +2761,81 @@
       "faq"
     ],
     "generated_at": "2026-12-08T11:26:08+02:00"
+  },
+  {
+    "slug": "al-nasr-physio-maadi",
+    "name": "مركز النصر",
+    "name_latin": "Al Nasr Center",
+    "area": "المعادي الجديدة",
+    "specialty": "علاج طبيعي وتخسيس",
+    "phone": "01001117014",
+    "whatsapp": "01001117014",
+    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/al-nasr-physio-maadi.html",
+    "sections": [
+      "about",
+      "services",
+      "facts",
+      "booking",
+      "visit",
+      "faq"
+    ],
+    "generated_at": "2026-12-08T11:29:40+02:00"
+  },
+  {
+    "slug": "balance-physio-nasrcity",
+    "name": "مركز Balance",
+    "name_latin": "Balance Physio",
+    "area": "مدينة نصر",
+    "specialty": "علاج طبيعي وتغذية",
+    "phone": "01007654113",
+    "whatsapp": "01007654113",
+    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/balance-physio-nasrcity.html",
+    "sections": [
+      "about",
+      "services",
+      "facts",
+      "booking",
+      "visit",
+      "faq"
+    ],
+    "generated_at": "2026-12-08T11:29:40+02:00"
+  },
+  {
+    "slug": "heliopolis-physio-heliopolis",
+    "name": "مركز هليوبليس للعلاج الطبيعي",
+    "name_latin": "Heliopolis Physio",
+    "area": "مصر الجديدة",
+    "specialty": "علاج طبيعي",
+    "phone": "01205035016",
+    "whatsapp": "01205035016",
+    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/heliopolis-physio-heliopolis.html",
+    "sections": [
+      "about",
+      "services",
+      "facts",
+      "booking",
+      "visit",
+      "faq"
+    ],
+    "generated_at": "2026-12-08T11:29:40+02:00"
+  },
+  {
+    "slug": "karma-dental-heliopolis",
+    "name": "Karma Dental",
+    "name_latin": "Karma Dental",
+    "area": "مصر الجديدة",
+    "specialty": "أسنان",
+    "phone": "01090420920",
+    "whatsapp": "01090420920",
+    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/karma-dental-heliopolis.html",
+    "sections": [
+      "about",
+      "services",
+      "facts",
+      "booking",
+      "visit",
+      "faq"
+    ],
+    "generated_at": "2026-12-08T11:29:40+02:00"
   }
 ]
