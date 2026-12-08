@@ -2398,5 +2398,100 @@
       "faq"
     ],
     "generated_at": "2026-12-07T19:57:14+02:00"
+  },
+  {
+    "slug": "al-nokhba-gesr-elsuez",
+    "name": "مركز النخبة",
+    "name_latin": "Al Nokhba Center",
+    "area": "جسر السويس",
+    "specialty": "علاج طبيعي وتغذية",
+    "phone": "01118840044",
+    "whatsapp": "01118840044",
+    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/al-nokhba-gesr-elsuez.html",
+    "sections": [
+      "about",
+      "services",
+      "facts",
+      "booking",
+      "visit",
+      "faq"
+    ],
+    "generated_at": "2026-12-08T11:16:39+02:00"
+  },
+  {
+    "slug": "aman-clinic-nozha",
+    "name": "مركز أمان الطبي",
+    "name_latin": "Aman Clinic",
+    "area": "النزهة",
+    "specialty": "جلدية وتجميل",
+    "phone": "01156040960",
+    "whatsapp": "01156040960",
+    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/aman-clinic-nozha.html",
+    "sections": [
+      "about",
+      "services",
+      "facts",
+      "booking",
+      "visit",
+      "faq"
+    ],
+    "generated_at": "2026-12-08T11:16:39+02:00"
+  },
+  {
+    "slug": "dr-fadia-elmenshawy-hadayek-qobba",
+    "name": "د. فادية المنشاوي",
+    "name_latin": "Dr. Fadia Elmenshawy",
+    "area": "حدائق القبة",
+    "specialty": "أسنان",
+    "phone": "01020664672",
+    "whatsapp": "01020664672",
+    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-fadia-elmenshawy-hadayek-qobba.html",
+    "sections": [
+      "about",
+      "services",
+      "facts",
+      "booking",
+      "visit",
+      "faq"
+    ],
+    "generated_at": "2026-12-08T11:16:39+02:00"
+  },
+  {
+    "slug": "dr-mohamed-sharaby-badr",
+    "name": "د. محمد شرابي",
+    "name_latin": "Dr. Mohamed Sharaby",
+    "area": "مدينة بدر",
+    "specialty": "أسنان",
+    "phone": "01553323763",
+    "whatsapp": "01553323763",
+    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-mohamed-sharaby-badr.html",
+    "sections": [
+      "about",
+      "services",
+      "facts",
+      "booking",
+      "visit",
+      "faq"
+    ],
+    "generated_at": "2026-12-08T11:16:39+02:00"
+  },
+  {
+    "slug": "hayah-center-badr",
+    "name": "مراكز حياة",
+    "name_latin": "Hayah Center",
+    "area": "مدينة بدر",
+    "specialty": "علاج طبيعي وتغذية",
+    "phone": "01144134367",
+    "whatsapp": "01144134367",
+    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/hayah-center-badr.html",
+    "sections": [
+      "about",
+      "services",
+      "facts",
+      "booking",
+      "visit",
+      "faq"
+    ],
+    "generated_at": "2026-12-08T11:16:40+02:00"
   }
 ]
