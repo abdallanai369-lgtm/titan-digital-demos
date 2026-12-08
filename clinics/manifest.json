@@ -2570,5 +2570,100 @@
       "faq"
     ],
     "generated_at": "2026-12-08T11:19:49+02:00"
+  },
+  {
+    "slug": "dr-emam-physio-shubra",
+    "name": "عيادة د. أحمد إمام",
+    "name_latin": "Dr. Emam Physio",
+    "area": "شبرا",
+    "specialty": "علاج طبيعي",
+    "phone": "01283267476",
+    "whatsapp": "01283267476",
+    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-emam-physio-shubra.html",
+    "sections": [
+      "about",
+      "services",
+      "facts",
+      "booking",
+      "visit",
+      "faq"
+    ],
+    "generated_at": "2026-12-08T11:22:44+02:00"
+  },
+  {
+    "slug": "dr-manal-soliman-shubra",
+    "name": "د. منال سليمان",
+    "name_latin": "Dr. Manal Soliman",
+    "area": "شبرا",
+    "specialty": "جلدية وتجميل",
+    "phone": "01282061691",
+    "whatsapp": "01282061691",
+    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-manal-soliman-shubra.html",
+    "sections": [
+      "about",
+      "services",
+      "facts",
+      "booking",
+      "visit",
+      "faq"
+    ],
+    "generated_at": "2026-12-08T11:22:44+02:00"
+  },
+  {
+    "slug": "dr-mina-safwat-shubra",
+    "name": "د. مينا صفوت",
+    "name_latin": "Dr. Mina Safwat",
+    "area": "شبرا",
+    "specialty": "تقويم أسنان",
+    "phone": "01228467873",
+    "whatsapp": "01228467873",
+    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-mina-safwat-shubra.html",
+    "sections": [
+      "about",
+      "services",
+      "facts",
+      "booking",
+      "visit",
+      "faq"
+    ],
+    "generated_at": "2026-12-08T11:22:44+02:00"
+  },
+  {
+    "slug": "dr-rania-moawad-ainshams",
+    "name": "مركز د. رانيا معوض",
+    "name_latin": "Dr. Rania Moawad",
+    "area": "عين شمس",
+    "specialty": "أسنان",
+    "phone": "01203459663",
+    "whatsapp": "01043106992",
+    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-rania-moawad-ainshams.html",
+    "sections": [
+      "about",
+      "services",
+      "facts",
+      "booking",
+      "visit",
+      "faq"
+    ],
+    "generated_at": "2026-12-08T11:22:44+02:00"
+  },
+  {
+    "slug": "nour-alhayah-ainshams",
+    "name": "مركز نور الحياة",
+    "name_latin": "Nour Al-Hayah",
+    "area": "عين شمس",
+    "specialty": "جلدية وتجميل",
+    "phone": "01156540441",
+    "whatsapp": "01156540441",
+    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/nour-alhayah-ainshams.html",
+    "sections": [
+      "about",
+      "services",
+      "facts",
+      "booking",
+      "visit",
+      "faq"
+    ],
+    "generated_at": "2026-12-08T11:22:44+02:00"
   }
 ]
