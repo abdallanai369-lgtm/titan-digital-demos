@@ -1,0 +1,48 @@
+{
+  "id": "/en/",
+  "name": "Dr. Ziad Khalil — Orthodontist",
+  "short_name": "Dr. Ziad Khalil",
+  "description": "Dr. Ziad Khalil, orthodontist at Ozone Medical Mall, Fifth Settlement, New Cairo (Bloom Clinic). By appointment only, 2 PM – 10 PM.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/en/",
+  "scope": "/en/",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait",
+  "background_color": "#F2E9D7",
+  "theme_color": "#F2E9D7",
+  "categories": [
+    "health",
+    "medical"
+  ],
+  "icons": [
+    {
+      "src": "/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

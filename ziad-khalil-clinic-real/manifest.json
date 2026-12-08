@@ -1,0 +1,48 @@
+{
+  "id": "/",
+  "name": "د. زياد خليل — أخصائي تقويم الأسنان",
+  "short_name": "د. زياد خليل",
+  "description": "د. زياد خليل، أخصائي تقويم الأسنان في مول أوزون الطبي، التجمع الخامس، القاهرة الجديدة (عيادة بلوم). بالحجز المسبق فقط من ٢ ظهراً حتى ١٠ مساءً.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait",
+  "background_color": "#F2E9D7",
+  "theme_color": "#F2E9D7",
+  "categories": [
+    "health",
+    "medical"
+  ],
+  "icons": [
+    {
+      "src": "/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
