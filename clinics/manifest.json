@@ -1758,21 +1758,22 @@
   },
   {
     "slug": "you-can-helwan",
-    "name": "مركز You Can للعلاج الطبيعي و تأهيل الأطفال",
-    "name_latin": "You Can",
+    "name": "مركز You Can",
+    "name_latin": "You Can Center",
     "area": "حلوان",
-    "specialty": "علاج طبيعي وتأهيل",
+    "specialty": "علاج طبيعي وتأهيل أطفال",
     "phone": "01114083614",
     "whatsapp": "01114083614",
     "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/you-can-helwan.html",
     "sections": [
+      "about",
       "services",
       "facts",
       "booking",
       "visit",
       "faq"
     ],
-    "generated_at": "2026-12-07T15:11:24+02:00"
+    "generated_at": "2026-12-08T11:19:49+02:00"
   },
   {
     "slug": "zeina-downtown",
@@ -2493,5 +2494,81 @@
       "faq"
     ],
     "generated_at": "2026-12-08T11:16:40+02:00"
+  },
+  {
+    "slug": "dr-ahmed-abdelmobdy-helwan",
+    "name": "د. أحمد عبدالمبدي",
+    "name_latin": "Dr. Ahmed Abdelmobdy",
+    "area": "حلوان",
+    "specialty": "أسنان",
+    "phone": "01141330005",
+    "whatsapp": "01141330005",
+    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-ahmed-abdelmobdy-helwan.html",
+    "sections": [
+      "about",
+      "services",
+      "facts",
+      "booking",
+      "visit",
+      "faq"
+    ],
+    "generated_at": "2026-12-08T11:19:49+02:00"
+  },
+  {
+    "slug": "dr-amira-eid-helwan",
+    "name": "د. أميرة عيد",
+    "name_latin": "Dr. Amira Eid",
+    "area": "حلوان",
+    "specialty": "جلدية وتجميل",
+    "phone": "01118204222",
+    "whatsapp": "01118204222",
+    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-amira-eid-helwan.html",
+    "sections": [
+      "about",
+      "services",
+      "facts",
+      "booking",
+      "visit",
+      "faq"
+    ],
+    "generated_at": "2026-12-08T11:19:49+02:00"
+  },
+  {
+    "slug": "dr-boushra-gerges-rod-elfarag",
+    "name": "مركز د. بشرى جرجس",
+    "name_latin": "Dr. Boushra Gerges",
+    "area": "روض الفرج",
+    "specialty": "علاج طبيعي وتغذية",
+    "phone": "01272774646",
+    "whatsapp": "01272774646",
+    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/dr-boushra-gerges-rod-elfarag.html",
+    "sections": [
+      "about",
+      "services",
+      "facts",
+      "booking",
+      "visit",
+      "faq"
+    ],
+    "generated_at": "2026-12-08T11:19:49+02:00"
+  },
+  {
+    "slug": "smile-house-rod-elfarag",
+    "name": "Smile House Dental",
+    "name_latin": "Smile House Dental",
+    "area": "روض الفرج",
+    "specialty": "أسنان",
+    "phone": "01501566977",
+    "whatsapp": "01501566977",
+    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/smile-house-rod-elfarag.html",
+    "sections": [
+      "about",
+      "services",
+      "facts",
+      "booking",
+      "visit",
+      "faq"
+    ],
+    "generated_at": "2026-12-08T11:19:49+02:00"
   }
 ]

@@ -1,0 +1,60 @@
+{
+  "slug": "smile-house-rod-elfarag",
+  "name_ar": "Smile House Dental",
+  "name_latin": "Smile House Dental",
+  "monogram": "SH",
+  "ref_name": "عيادة Smile House Dental",
+  "ref_of": "لعيادة Smile House Dental",
+  "specialty": "أسنان",
+  "specialty_long": "عيادة أسنان",
+  "area": "روض الفرج",
+  "city": "القاهرة",
+  "address": "٨٩ شارع روض الفرج، فوق Activ، بجوار إيتوال، أمام مترو روض الفرج، الدور الثالث، دوران شبرا",
+  "phone": "01501566977",
+  "whatsapp": "01501566977",
+  "about": "عيادة أسنان في قلب دوران شبرا مصر، فيها كل تخصصات طب الأسنان، ومتعاقدة مع النقابات وشركة مصر للتأمين.",
+  "services": [
+    {
+      "title": "تجميل الأسنان",
+      "desc": "تجميل الأسنان.",
+      "icon": "sparkle"
+    },
+    {
+      "title": "التقويم",
+      "desc": "تقويم الأسنان.",
+      "icon": "layers"
+    },
+    {
+      "title": "زراعة الأسنان",
+      "desc": "زراعة الأسنان.",
+      "icon": "needle"
+    },
+    {
+      "title": "علاج الجذور",
+      "desc": "علاج جذور الأسنان.",
+      "icon": "shield"
+    },
+    {
+      "title": "تركيبات الأسنان",
+      "desc": "تركيبات الأسنان.",
+      "icon": "layers"
+    },
+    {
+      "title": "تنظيف الجير",
+      "desc": "تنظيف الجير.",
+      "icon": "drop"
+    },
+    {
+      "title": "أسنان الأطفال",
+      "desc": "أسنان أطفال.",
+      "icon": "drop"
+    }
+  ],
+  "visit_note": "في رقم تاني للحجز: 01060939720، ورقم طوارئ وقت الألم المفاجئ: 01027065230.",
+  "lead": "Smile House Dental — أسنان في دوران شبرا، ٨٩ شارع روض الفرج، أمام مترو روض الفرج.",
+  "hero_h1": "كل خدمات الأسنان<br><span class=\"accent\">في دوران شبرا</span>",
+  "palette": "ink",
+  "meta_type": "Dentist",
+  "voice": "f",
+  "wa_text": "السلام عليكم، أنا جاية من الموقع وعايزة أحجز كشف."
+}
