@@ -2456,7 +2456,8 @@
       "visit",
       "faq"
     ],
-    "generated_at": "2026-12-08T11:16:39+02:00"
+    "generated_at": "2026-12-08T11:16:39+02:00",
+    "mismatch": "name published only in Latin (Dr. Fadia Elmenshawy); Arabic on the page is a transliteration"
   },
   {
     "slug": "dr-mohamed-sharaby-badr",
@@ -2589,7 +2590,9 @@
       "visit",
       "faq"
     ],
-    "generated_at": "2026-12-08T11:22:44+02:00"
+    "generated_at": "2026-12-08T11:22:44+02:00",
+    "thin": true,
+    "thin_reason": "4 services from educational video posts, no service list of their own"
   },
   {
     "slug": "dr-manal-soliman-shubra",
@@ -2608,7 +2611,8 @@
       "visit",
       "faq"
     ],
-    "generated_at": "2026-12-08T11:22:44+02:00"
+    "generated_at": "2026-12-08T11:22:44+02:00",
+    "mismatch": "directory hours are 4 days 5-10pm; her own post says every day 5-10pm except Sat and Sun; page follows her"
   },
   {
     "slug": "dr-mina-safwat-shubra",
@@ -2646,7 +2650,8 @@
       "visit",
       "faq"
     ],
-    "generated_at": "2026-12-08T11:22:44+02:00"
+    "generated_at": "2026-12-08T11:22:44+02:00",
+    "mismatch": "directory hours 2-10pm; their own post only gives the doctor's hours; page shows theirs as a note"
   },
   {
     "slug": "nour-alhayah-ainshams",
@@ -2665,7 +2670,9 @@
       "visit",
       "faq"
     ],
-    "generated_at": "2026-12-08T11:22:44+02:00"
+    "generated_at": "2026-12-08T11:22:44+02:00",
+    "thin": true,
+    "thin_reason": "newest posts are from 2024 and are all offer posts"
   },
   {
     "slug": "arga-dental-nasrcity",
@@ -2703,7 +2710,9 @@
       "visit",
       "faq"
     ],
-    "generated_at": "2026-12-08T11:26:08+02:00"
+    "generated_at": "2026-12-08T11:26:08+02:00",
+    "thin": true,
+    "thin_reason": "posts stop mid-2025, no service list of their own"
   },
   {
     "slug": "masa-clinics-nasrcity",
@@ -2760,7 +2769,8 @@
       "visit",
       "faq"
     ],
-    "generated_at": "2026-12-08T11:26:08+02:00"
+    "generated_at": "2026-12-08T11:26:08+02:00",
+    "mismatch": "list row pairs the عين شمس branch address with the شبرا الخيمة branch phone; page follows the عين شمس branch and its own number 01025478770, second branch noted"
   },
   {
     "slug": "al-nasr-physio-maadi",
@@ -2779,7 +2789,10 @@
       "visit",
       "faq"
     ],
-    "generated_at": "2026-12-08T11:29:40+02:00"
+    "generated_at": "2026-12-08T11:29:40+02:00",
+    "thin": true,
+    "thin_reason": "3 services only; one substantive post",
+    "mismatch": "list row says منشية ناصر, their own address is المعادي الجديدة; directory phone 01026884221 differs from their published 01001117014; page follows the clinic"
   },
   {
     "slug": "balance-physio-nasrcity",
@@ -2817,7 +2830,9 @@
       "visit",
       "faq"
     ],
-    "generated_at": "2026-12-08T11:29:40+02:00"
+    "generated_at": "2026-12-08T11:29:40+02:00",
+    "thin": true,
+    "thin_reason": "3 services only; their page has two posts from 2021"
   },
   {
     "slug": "karma-dental-heliopolis",

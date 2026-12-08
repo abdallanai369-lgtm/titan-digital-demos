@@ -1,0 +1,18 @@
+{
+  "thin_count": 5,
+  "thin_slugs": [
+    "al-nasr-physio-maadi",
+    "asnan-clinic-salam",
+    "dr-emam-physio-shubra",
+    "heliopolis-physio-heliopolis",
+    "nour-alhayah-ainshams"
+  ],
+  "mismatch_count": 5,
+  "mismatch_slugs": [
+    "al-nasr-physio-maadi",
+    "dr-fadia-elmenshawy-hadayek-qobba",
+    "dr-manal-soliman-shubra",
+    "dr-rania-moawad-ainshams",
+    "trust-physio-ainshams"
+  ]
+}
