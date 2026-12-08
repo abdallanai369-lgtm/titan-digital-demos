@@ -1,0 +1,32 @@
+{
+  "slug": "dr-fouad-elmaayergy-nasrcity",
+  "monogram": "FE",
+  "name_ar": "دكتور فؤاد المعايرجى",
+  "ref_name": "دكتور فؤاد المعايرجى",
+  "ref_of": "لـ دكتور فؤاد المعايرجى",
+  "specialty": "أطفال",
+  "specialty_long": "عيادة أطفال",
+  "phone": "0284692174",
+  "whatsapp": "0284692174",
+  "demo_strip": true,
+  "meta_type": "MedicalClinic",
+  "palette": "green",
+  "voice": "m",
+  "wa_text": "السلام عليكم، أنا جاي من الموقع وعايز أحجز كشف.",
+  "address": "29 شارع احمد قاسم جوده، مدينه نصر، القاهرة",
+  "city": "القاهرة",
+  "lead": "دكتور فؤاد المعايرجى — عيادة أطفال في مدينه نصر، القاهرة.",
+  "area": "مدينه نصر",
+  "whatsapp_extra": [
+    "01284692174"
+  ],
+  "services": [
+    {
+      "title": "طب الأطفال",
+      "icon": "activity"
+    }
+  ],
+  "services_sub": "الخدمات اللي بتقدمها دكتور فؤاد المعايرجى.",
+  "about": "دكتور فؤاد المعايرجى، عيادة أطفال في مدينه نصر، القاهرة.",
+  "hero_h1": "أطفال<br><span class=\"accent\">في مدينه نصر</span>"
+}
