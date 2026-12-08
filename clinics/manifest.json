@@ -2665,5 +2665,100 @@
       "faq"
     ],
     "generated_at": "2026-12-08T11:22:44+02:00"
+  },
+  {
+    "slug": "arga-dental-nasrcity",
+    "name": "عيادة أرجا دنتال",
+    "name_latin": "ARGA Dental",
+    "area": "مدينة نصر",
+    "specialty": "أسنان",
+    "phone": "01146063272",
+    "whatsapp": "01146063272",
+    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/arga-dental-nasrcity.html",
+    "sections": [
+      "about",
+      "services",
+      "facts",
+      "booking",
+      "visit",
+      "faq"
+    ],
+    "generated_at": "2026-12-08T11:26:08+02:00"
+  },
+  {
+    "slug": "asnan-clinic-salam",
+    "name": "عيادات أسناني",
+    "name_latin": "Asnan Clinic",
+    "area": "مدينة السلام",
+    "specialty": "أسنان",
+    "phone": "01022599183",
+    "whatsapp": "01022599183",
+    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/asnan-clinic-salam.html",
+    "sections": [
+      "about",
+      "services",
+      "facts",
+      "booking",
+      "visit",
+      "faq"
+    ],
+    "generated_at": "2026-12-08T11:26:08+02:00"
+  },
+  {
+    "slug": "masa-clinics-nasrcity",
+    "name": "Masa Clinics",
+    "name_latin": "Masa Clinics",
+    "area": "مدينة نصر",
+    "specialty": "جلدية وتجميل",
+    "phone": "01062790047",
+    "whatsapp": "01062790047",
+    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/masa-clinics-nasrcity.html",
+    "sections": [
+      "about",
+      "services",
+      "facts",
+      "booking",
+      "visit",
+      "faq"
+    ],
+    "generated_at": "2026-12-08T11:26:08+02:00"
+  },
+  {
+    "slug": "tamam-center-salam",
+    "name": "مركز تمام",
+    "name_latin": "Tamam Center",
+    "area": "مدينة السلام",
+    "specialty": "علاج طبيعي وتأهيل أطفال",
+    "phone": "01043687556",
+    "whatsapp": "01043687556",
+    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/tamam-center-salam.html",
+    "sections": [
+      "about",
+      "services",
+      "facts",
+      "booking",
+      "visit",
+      "faq"
+    ],
+    "generated_at": "2026-12-08T11:26:08+02:00"
+  },
+  {
+    "slug": "trust-physio-ainshams",
+    "name": "مركز تراست",
+    "name_latin": "Trust Center",
+    "area": "عين شمس",
+    "specialty": "علاج طبيعي وتغذية",
+    "phone": "01025478770",
+    "whatsapp": "01025478770",
+    "url": "https://abdallanai369-lgtm.github.io/titan-digital-demos/clinics/trust-physio-ainshams.html",
+    "sections": [
+      "about",
+      "services",
+      "facts",
+      "booking",
+      "visit",
+      "faq"
+    ],
+    "generated_at": "2026-12-08T11:26:08+02:00"
   }
 ]
