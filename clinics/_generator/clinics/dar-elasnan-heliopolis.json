@@ -1,0 +1,33 @@
+{
+  "slug": "dar-elasnan-heliopolis",
+  "monogram": "DE",
+  "name_ar": "دار الاسنان",
+  "ref_name": "دار الاسنان",
+  "ref_of": "لـ دار الاسنان",
+  "specialty": "أسنان",
+  "specialty_long": "عيادة أسنان",
+  "phone": "0140641519",
+  "whatsapp": "0140641519",
+  "demo_strip": true,
+  "meta_type": "Dentist",
+  "palette": "teal",
+  "voice": "m",
+  "wa_text": "السلام عليكم، أنا جاي من الموقع وعايز أحجز كشف.",
+  "address": "59 شارع النزهة، مصر الجديدة، القاهرة",
+  "city": "القاهرة",
+  "lead": "دار الاسنان — عيادة أسنان في مصر الجديده، القاهرة.",
+  "area": "مصر الجديده",
+  "whatsapp_extra": [
+    "01277377625",
+    "01140641519"
+  ],
+  "services": [
+    {
+      "title": "طب الأسنان",
+      "icon": "tooth"
+    }
+  ],
+  "services_sub": "الخدمات اللي بتقدمها دار الاسنان.",
+  "about": "دار الاسنان، عيادة أسنان في مصر الجديده، القاهرة.",
+  "hero_h1": "أسنان<br><span class=\"accent\">في مصر الجديده</span>"
+}
