@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أوكا كافيه ومطعم — الزمالك على النيل (نموذج مقترح)</title>
+<meta name="description" content="نموذج صفحة مقترح لأوكا كافيه ومطعم على النيل في الزمالك: العنوان، والحجز على واتساب.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--sand:#faf6ef;--sand-2:#f1e8db;--ink:#16211f;--ink-soft:#4d5a56;--terracotta:#c25a3a;--terracotta-dark:#a4482c;--teal:#14585c;--gold:#d8a34a;--white:#fff;--radius:22px;--shadow:0 18px 40px -24px rgba(22,33,31,.45)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Tajawal',system-ui,'Segoe UI',Tahoma,sans-serif;background:var(--sand);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none} img{display:block;max-width:100%}
+  .demo-bar{background:var(--ink);color:#f6efe4;text-align:center;font-size:11.5px;font-weight:500;padding:9px 16px;letter-spacing:.2px}
+  .demo-bar b{color:var(--gold)}
+  .hero{position:relative;min-height:82vh;display:flex;align-items:flex-end;overflow:hidden}
+  .hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 50%}
+  .hero img.bg-m{display:none}
+  @media(max-width:700px){.hero img.bg-d{display:none}.hero img.bg-m{display:block;object-position:center 50%}}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(12,20,19,.9) 4%,rgba(12,20,19,.5) 48%,rgba(12,20,19,.08) 100%)}
+  .hero-in{position:relative;z-index:2;width:100%;max-width:1180px;margin:0 auto;padding:0 20px 44px;color:#fff}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(6px);padding:7px 15px;border-radius:999px;margin-bottom:16px}
+  .eyebrow span.dot{width:7px;height:7px;border-radius:50%;background:var(--gold)}
+  h1{font-size:clamp(34px,8.6vw,72px);line-height:1.12;font-weight:800;letter-spacing:-1px}
+  h1 em{font-style:normal;color:var(--gold)}
+  .hero p{margin-top:14px;max-width:520px;font-size:clamp(15px,3.9vw,19px);color:#eae4da;font-weight:300}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:15px 26px;border-radius:999px;font-weight:700;font-size:15.5px;transition:transform .18s ease}
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:var(--terracotta);color:#fff;box-shadow:0 14px 30px -14px rgba(194,90,58,.9)}
+  .btn-primary:hover{background:var(--terracotta-dark)}
+  .btn-ghost{border:1.5px solid rgba(255,255,255,.55);color:#fff}
+  .btn-ghost:hover{background:rgba(255,255,255,.12)}
+  .strip{background:var(--white);border-bottom:1px solid #eee4d6}
+  .strip-in{max-width:1180px;margin:0 auto;padding:22px 20px;display:grid;grid-template-columns:repeat(2,1fr);gap:16px 14px}
+  .strip div b{display:block;font-size:15px;font-weight:800}
+  .strip div span{font-size:12.5px;color:var(--ink-soft)}
+  section{padding:56px 20px}
+  .wrap{max-width:1180px;margin:0 auto}
+  .sec-head{max-width:640px;margin-bottom:26px}
+  .kicker{display:inline-block;font-size:12px;font-weight:800;letter-spacing:1.5px;color:var(--terracotta);text-transform:uppercase;margin-bottom:10px}
+  h2{font-size:clamp(25px,6vw,40px);line-height:1.2;font-weight:800;letter-spacing:-.6px}
+  .sec-head p{margin-top:10px;color:var(--ink-soft);font-size:15px}
+  .gallery{display:grid;grid-template-columns:1fr;gap:12px}
+  .gallery figure{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);background:var(--sand-2)}
+  .gallery img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+  .branches{background:var(--sand-2)}
+  .cards{display:grid;grid-template-columns:1fr;gap:16px}
+  .card{background:var(--white);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);border:1px solid #efe6d8}
+  .card h3{font-size:20px;font-weight:800;margin-bottom:6px}
+  .card .addr{color:var(--ink-soft);font-size:14.5px;margin-bottom:18px}
+  .card .row{display:flex;flex-wrap:wrap;gap:10px}
+  .pill{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700;padding:11px 16px;border-radius:999px;background:var(--sand);border:1px solid #e8ddcb}
+  .pill.wa{background:#e7f8ee;border-color:#bfe8d1;color:#12673a}
+  .pill.call{background:var(--teal);border-color:var(--teal);color:#fff}
+  .pill.map{color:var(--ink-soft)}
+  .menu-card{display:grid;grid-template-columns:1fr;background:var(--white);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1px solid #efe6d8}
+  .menu-card .txt{padding:28px 24px}
+  .menu-card .txt h3{font-size:22px;font-weight:800;margin-bottom:10px}
+  .menu-card .txt p{color:var(--ink-soft);font-size:15px;margin-bottom:20px}
+  .menu-card img{width:100%;height:100%;object-fit:cover;min-height:220px}
+  .menu-list{display:grid;gap:9px;margin:18px 0 22px}
+  .menu-list span{display:flex;align-items:center;gap:9px;font-size:14.5px;font-weight:500}
+  .menu-list span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);flex:none}
+  .menuwrap{display:grid;grid-template-columns:1fr;gap:14px}
+  .ms{background:var(--white);border:1px solid #efe6d8;border-radius:18px;padding:20px 18px;box-shadow:var(--shadow)}
+  .ms h4{font-size:17px;font-weight:800;margin-bottom:12px;color:var(--teal)}
+  .ms ul{list-style:none;display:grid;gap:7px}
+  .ms li{display:flex;align-items:baseline;gap:8px;font-size:14px;direction:ltr;text-align:left}
+  .ms li .n{color:var(--ink);font-weight:500}
+  .ms li .d{flex:1;border-bottom:1px dotted #d9cdb9;transform:translateY(-3px)}
+  .ms li .p{font-weight:800;color:var(--terracotta);white-space:nowrap}
+  .book{background:var(--teal);color:#fff;text-align:center}
+  .book h2{color:#fff}
+  .book p{max-width:520px;margin:14px auto 26px;color:#d5e6e6;font-size:15.5px}
+  .book .btn-primary{background:var(--gold);color:#2a1f08;box-shadow:0 16px 34px -16px rgba(216,163,74,.95)}
+  .book .btn-primary:hover{background:#e6b45c}
+  footer{background:var(--ink);color:#cfd8d5;padding:34px 20px 40px;text-align:center;font-size:12.5px}
+  footer b{color:var(--gold)}
+  footer .brandline{font-size:15px;font-weight:800;color:#fff;margin-bottom:8px;letter-spacing:.3px}
+  .float-wa{position:fixed;bottom:16px;left:16px;z-index:50;background:#1fb45b;color:#fff;font-weight:800;font-size:14px;padding:14px 20px;border-radius:999px;display:flex;align-items:center;gap:8px;box-shadow:0 16px 32px -12px rgba(31,180,91,.9)}
+  @media(min-width:760px){
+    .hero{min-height:88vh}
+    .hero-in{padding:0 32px 64px}
+    .strip-in{grid-template-columns:repeat(4,1fr);padding:26px 32px}
+    section{padding:84px 32px}
+    .gallery{grid-template-columns:1.35fr 1fr;grid-template-rows:auto auto}
+    .gallery figure:first-child{grid-row:span 2}
+    .gallery img{aspect-ratio:auto;height:100%}
+    .gallery figure:first-child img{min-height:440px}
+    .cards{grid-template-columns:1fr 1fr}
+    .menu-card{grid-template-columns:1.15fr .85fr}
+    .menu-card .txt{padding:40px 38px}
+    .menuwrap{grid-template-columns:repeat(3,1fr);gap:16px}
+    .float-wa{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="demo-bar">نموذج مقترح من <b>TITAN Digital</b> — صفحة تجريبية للعرض فقط، وليست الموقع الرسمي للمكان</div>
+<header class="hero">
+  <img class="bg bg-d" src="https://lh3.googleusercontent.com/grass-cs/AABkmLeTHDpYXn3d_qzvK02iIrjcA_-UjeQA1Q31v-F3ljhw1CdmlXs2VN6tkAwG4g-JsJG9Wse0LTaL5bLRoXvsi0FOIn0BN7oiLDSKYzc66KyWADg3rzKSSuIXdqOF6mPAKF0bFysBLQ=w1600" alt="طواجن في أوكا كافيه" loading="eager" fetchpriority="high">
+  <img class="bg bg-m" src="https://lh3.googleusercontent.com/grass-cs/AABkmLeTHDpYXn3d_qzvK02iIrjcA_-UjeQA1Q31v-F3ljhw1CdmlXs2VN6tkAwG4g-JsJG9Wse0LTaL5bLRoXvsi0FOIn0BN7oiLDSKYzc66KyWADg3rzKSSuIXdqOF6mPAKF0bFysBLQ=w1600" alt="طواجن في أوكا كافيه" loading="eager">
+  <div class="hero-in">
+    <div class="eyebrow"><span class="dot"></span> الزمالك · ٣١ ش أبو الفدا</div>
+    <h1>قعدة على النيل<br><em>من الصبح لآخر اليوم</em></h1>
+    <p>كافيه ومطعم على كورنيش الزمالك. ابعت لنا على واتساب تحجز طرابيزتك أو تعرف منيو النهارده.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="https://wa.me/201278632223?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%B7%D8%B1%D8%A7%D8%A8%D9%8A%D8%B2%D8%A9%20%D9%81%D9%8A%20%D8%A3%D9%88%D9%83%D8%A7%20%D9%83%D8%A7%D9%81%D9%8A%D9%87" target="_blank" rel="noopener">احجز على واتساب</a>
+      <a class="btn btn-ghost" href="#branches">الفروع والأرقام</a>
+    </div>
+  </div>
+</header>
+<div class="strip"><div class="strip-in"><div><b>على النيل</b><span>إطلالة على النيل</span></div><div><b>فرع الزمالك</b><span>٣١ ش أبو الفدا</span></div><div><b>مناسبات وحفلات</b><span>حجوزات ومناسبات</span></div><div><b>حجز في دقيقة</b><span>واتساب مباشر</span></div></div></div>
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="kicker">المكان</span><h2>قعدة على النيل</h2><p>فطار، مشويات، وحلويات — وقعدة على النيل من الصبح لآخر اليوم.</p></div>
+    <div class="gallery"><figure><img src="https://lh3.googleusercontent.com/grass-cs/AABkmLet2U4HsZG0GyrspkITDoBuFcQuejvnq9HhIqGh1HvQOLMFOQQ4Zb3uscU2wJufkdR1cH4Ys2FqDdSsK-YLi2zZzA1LMJ9Yqyo6VTBp6gdZFstSbOUYkDR96v05Fz5v4eVtvxs=w1600" alt="بيتزا من فرن أوكا" loading="lazy"></figure><figure><img src="https://lh3.googleusercontent.com/grass-cs/AABkmLcftwKVNM-UPI-MOstZ0evNGHSUN140cS-xRIT3uAsso9YNmNT8HIcLae_DfUi8pSFQ-p0jXsQDWebeWYa0zso-4Hvs5ni5VrMaKzMZo1LLK1mZ7lMo8PP0R2VnZ6mlFxVbWpNR=w1600" alt="أطباق أوكا" loading="lazy"></figure><figure><img src="https://lh3.googleusercontent.com/grass-cs/AABkmLdWMysMBfqvszykq0BFXVuX2jPMvpL5ndJ8EEwSdgiy8YO1xVWiUT8wnvbEPMhZEjxC6Cweva1IBiOWieVVxufjTeZ91DpPapeUe_IjJt7mWrVcSCnG1ITnV4_7nzhT5tqgY5a0DA=w1600" alt="أطباق أوكا" loading="lazy"></figure></div>
+  </div>
+</section>
+<section class="branches" id="branches">
+  <div class="wrap">
+    <div class="sec-head"><span class="kicker">الفروع</span><h2>اختار الفرع وابعت على واتساب</h2></div>
+    <div class="cards">      <div class="card">
+        <h3>فرع الزمالك</h3>
+        <div class="addr">٣١ شارع أبو الفدا، محمد مظهر، الزمالك، القاهرة</div>
+        <div class="row">
+          <a class="pill wa" href="https://wa.me/201278632223?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%B7%D8%B1%D8%A7%D8%A8%D9%8A%D8%B2%D8%A9%20%D9%81%D9%8A%20%D8%A3%D9%88%D9%83%D8%A7%20%D9%83%D8%A7%D9%81%D9%8A%D9%87" target="_blank" rel="noopener">واتساب 01278632223</a>
+          <a class="pill call" href="tel:+201278632223">اتصل</a>
+          <a class="pill map" href="https://www.google.com/maps/search/?api=1&query=oukka+cafe+restaurant+zamalek" target="_blank" rel="noopener">الخريطة</a>
+        </div>
+      </div></div>
+  </div>
+</section>
+<section id="menu">
+  <div class="wrap">
+    <div class="sec-head"><span class="kicker">المنيو</span><h2>المنيو عند الطلب</h2><p>المنيو بيتحدّث من الفرع، فبنبعته لك على واتساب بأسعار النهارده بدل ما تلاقي أسعار قديمة.</p></div>
+    <div class="menu-card">
+      <div class="txt">
+        <h3>فطار ومشويات وحلويات</h3>
+        <p>ابعت لنا على واتساب وبنبعتلك المنيو الحالي بأسعاره.</p>
+        <div class="menu-list"><span>فطار ومقبلات</span><span>مشويات وأطباق رئيسية</span><span>حلويات ومشروبات</span></div>
+        <a class="btn btn-primary" href="https://wa.me/201278632223?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B4%D9%88%D9%81%20%D8%A7%D9%84%D9%85%D9%86%D9%8A%D9%88" target="_blank" rel="noopener">اطلب المنيو على واتساب</a>
+      </div>
+      <img src="https://lh3.googleusercontent.com/grass-cs/AABkmLcuvUBwzua_KPxU1kUJHE-ODwk_rKSakhK3HKaZehQBVFEI-JIJmB2oow6tyjkAoFYbHdPj-HQHZdXdgTrVCnLjftXajR3qM83AD_ZiL6nugQUynz1VhSBOSEpjQhtW94h6O06_=w1600" alt="حلويات أوكا" loading="lazy">
+    </div>
+  </div>
+</section>
+<section class="book" id="contact">
+  <div class="wrap">
+    <h2>تحب تحجز طرابيزة؟</h2>
+    <p>ابعت على واتساب: اليوم، الوقت، وعدد الأشخاص — وهيتم تأكيد الحجز معاك.</p>
+    <a class="btn btn-primary" href="https://wa.me/201278632223?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%B7%D8%B1%D8%A7%D8%A8%D9%8A%D8%B2%D8%A9%20%D9%81%D9%8A%20%D8%A3%D9%88%D9%83%D8%A7%20%D9%83%D8%A7%D9%81%D9%8A%D9%87" target="_blank" rel="noopener">احجز على واتساب</a>
+  </div>
+</section>
+<footer>
+  <div class="brandline">أوكا كافيه ومطعم</div>
+  <p><b>نموذج مقترح</b> — الصفحة دي تجريبية من <b>TITAN Digital</b> للعرض على إدارة المكان، ومش الموقع الرسمي ومش تابعة له.</p>
+  <p style="margin-top:8px">الصور من معرض المكان العام على خرائط جوجل — ديسمبر ٢٠٢٦.</p>
+</footer>
+<a class="float-wa" href="https://wa.me/201278632223?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%B7%D8%B1%D8%A7%D8%A8%D9%8A%D8%B2%D8%A9%20%D9%81%D9%8A%20%D8%A3%D9%88%D9%83%D8%A7%20%D9%83%D8%A7%D9%81%D9%8A%D9%87" target="_blank" rel="noopener">احجز على واتساب</a>
+</body>
+</html>
