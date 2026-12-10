@@ -17,7 +17,9 @@
   .demo-bar{background:var(--ink);color:#f6efe4;text-align:center;font-size:11.5px;font-weight:500;padding:9px 16px;letter-spacing:.2px}
   .demo-bar b{color:var(--gold)}
   .hero{position:relative;min-height:82vh;display:flex;align-items:flex-end;overflow:hidden}
-  .hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%}
+  .hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 52%}
+  .hero img.bg-m{display:none}
+  @media(max-width:700px){.hero img.bg-d{display:none}.hero img.bg-m{display:block;object-position:center 45%}}
   .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(12,20,19,.9) 4%,rgba(12,20,19,.5) 48%,rgba(12,20,19,.08) 100%)}
   .hero-in{position:relative;z-index:2;width:100%;max-width:1180px;margin:0 auto;padding:0 20px 44px;color:#fff}
   .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(6px);padding:7px 15px;border-radius:999px;margin-bottom:16px}
@@ -100,7 +102,8 @@
 <body>
 <div class="demo-bar">نموذج مقترح من <b>TITAN Digital</b> — صفحة تجريبية للعرض فقط، وليست الموقع الرسمي للمكان</div>
 <header class="hero">
-  <img class="bg" src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RcMwKFpypgZ2wzNMqDzUhVx75MWwdjAfkXQNb2OTSfM6ZWTRy_S74wJ7gj5UKDOQMESZwtMZDzif8qVjXmmeNwNjvxrx6nv8N0GEjVO7mQIjXy5YCc5KuPIRDfNaZg6lg6dlM64PbMW1OX=w1600" alt="طبق مشويات في مطعم بجه" loading="eager" fetchpriority="high">
+  <img class="bg bg-d" src="https://lh3.googleusercontent.com/grass-cs/AABkmLeipjM3ShlI3Uoxjp_YMRtrNFxKrSjgk3hbkFEflQxi993b13_nZ3uAj3H5hwkCUOnpsJmhF-4kYfF7qwDnseQTo-YjBdhaPVD4FlScBj1uxwph5iAxwHBbEsZwddF41fIiUCE4io7yit9V=w1600" alt="واجهة مطعم بجه في شارع محمد فريد" loading="eager" fetchpriority="high">
+  <img class="bg bg-m" src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RcMwKFpypgZ2wzNMqDzUhVx75MWwdjAfkXQNb2OTSfM6ZWTRy_S74wJ7gj5UKDOQMESZwtMZDzif8qVjXmmeNwNjvxrx6nv8N0GEjVO7mQIjXy5YCc5KuPIRDfNaZg6lg6dlM64PbMW1OX=w1600" alt="طبق مشويات في مطعم بجه" loading="eager">
   <div class="hero-in">
     <div class="eyebrow"><span class="dot"></span> وسط البلد · 40 شارع محمد فريد</div>
     <h1>مشويات وطواجن<br><em>من قلب وسط البلد</em></h1>
