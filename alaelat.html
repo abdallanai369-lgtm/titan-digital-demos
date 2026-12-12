@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>العائلات — فول وفلافل، كوبري الحلمية، الزيتون</title>
+<style>
+:root{--bg:#0f1115;--card:#171b21;--card2:#1e242c;--gold:#d9a94a;--txt:#eef2f6;--mut:#9fb0c0;--line:#2a323c;--wa:#25d366;--ok:#2fbf71;--warn:#f0b94a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Cairo',Tahoma,sans-serif;background:var(--bg);color:var(--txt);line-height:1.8;padding-bottom:96px}
+.demo{background:var(--gold);color:#20180a;text-align:center;font-weight:800;font-size:12.5px;padding:7px 10px}
+header{position:sticky;top:0;z-index:30;background:rgba(15,17,21,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px}
+.brand{font-weight:800;font-size:15px;line-height:1.4}.brand small{display:block;color:var(--mut);font-weight:600;font-size:11px}
+header .cta{background:var(--wa);color:#06210f;border-radius:999px;padding:8px 14px;font-weight:800;font-size:13px;text-decoration:none;white-space:nowrap}
+.hero{padding:26px 16px 20px;background:radial-gradient(900px 320px at 80% -10%,rgba(217,169,74,.18),transparent),linear-gradient(180deg,#12161b,#0f1115)}
+.hero h1{font-size:24px;line-height:1.5;font-weight:800}.hero .k{color:var(--gold);font-weight:700;font-size:14px;margin-bottom:6px}
+.hero p{color:var(--mut);font-size:14.5px;margin-top:10px;max-width:640px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12.5px}
+.chip.gold{background:rgba(217,169,74,.14);border-color:rgba(217,169,74,.45);color:var(--gold);font-weight:700}
+.actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;max-width:640px}
+.btn{flex:1;min-width:140px;text-align:center;border-radius:14px;padding:12px 14px;font-weight:800;text-decoration:none;font-size:14.5px;display:block}
+.btn.wa{background:var(--wa);color:#06210f}.btn.tel{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
+section{padding:22px 16px;max-width:760px;margin:auto}
+h2{font-size:19px;margin-bottom:4px}.sub{color:var(--mut);font-size:13.5px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.menu h3{font-size:16px;color:var(--gold);margin-bottom:8px}
+table.hrs{width:100%;border-collapse:collapse;font-size:13.8px}
+table.hrs td{padding:7px 4px;border-bottom:1px solid var(--line)}
+table.hrs tr:last-child td{border-bottom:0}
+table.hrs td.pr{direction:ltr;text-align:left;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--gold);font-weight:700;width:96px}
+.row{display:flex;gap:10px;padding:9px 0;border-top:1px dashed var(--line);font-size:14px}
+.row:first-child{border-top:0}.row .lbl{color:var(--mut);min-width:86px;font-size:13px}.row .val{flex:1;font-weight:600}
+.mono{direction:ltr;display:inline-block}
+.fix{background:linear-gradient(180deg,rgba(217,169,74,.10),rgba(217,169,74,.03));border:1px solid rgba(217,169,74,.35);border-radius:18px;padding:16px;margin:16px;max-width:728px}
+.fix h3{font-size:15px;color:var(--gold);margin-bottom:10px}
+.fix ul{list-style:none;display:grid;gap:8px}
+.fix li{font-size:13.5px;padding-right:24px;position:relative}
+.fix li:before{content:'✕';position:absolute;right:0;color:#e2574c;font-weight:800}
+.fix li.ok:before{content:'✓';color:var(--ok)}
+.todo{color:#20180a;font-weight:800;font-size:12px;background:var(--warn);border-radius:8px;padding:1px 8px;white-space:nowrap;display:inline-block;margin-inline-start:4px}
+.faq{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:2px 14px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:700;font-size:14.5px;padding:12px 0;list-style:none}
+.faq p{color:var(--mut);font-size:13.5px;padding-bottom:12px}
+details.src{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:12.5px;color:var(--mut)}
+details.src summary{cursor:pointer;font-weight:700;color:var(--txt);font-size:13px}
+details.src a{color:var(--gold);word-break:break-all}
+.bar{position:fixed;bottom:0;left:0;right:0;z-index:40;background:rgba(15,17,21,.97);border-top:1px solid var(--line);display:flex;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.bar a{flex:1;text-align:center;border-radius:14px;padding:12px;font-weight:800;text-decoration:none;font-size:14.5px}
+.bar .wa{background:var(--wa);color:#06210f}.bar .tel{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
+footer{color:var(--mut);font-size:12px;text-align:center;padding:22px 16px 10px;max-width:760px;margin:auto;line-height:1.9}
+footer b{color:var(--txt)}
+</style>
+</head><body>
+<div class="demo">نموذج مقترح من TITAN Digital — صفحة تجريبية مش تابعة للمطعم</div>
+<header><div class="brand">العائلات<span>فول وفلافل — الزيتون</span></div>
+<a class="btn wa" href="https://wa.me/201226945816">واتساب</a></header>
+<div class="hero">
+<div class="k">مطعم فلافل وفول — كوبري الحلمية، الزيتون الغربية</div>
+<h1>العائلات</h1>
+<div class="sub">فول وطعمية وسندوتشات، من الفطار لأخر اليوم. الصفحة دي فيها المنيو بأسعاره وطريقة تطلب في خطوتين.</div>
+<div class="chips"><span>فول وفلافل</span><span>فطار</span><span>توصيل</span><span>منيو بأسعار</span></div>
+<div class="actions">
+<a class="btn wa" href="https://wa.me/201226945816">اطلب على واتساب</a>
+<a class="btn" href="tel:+201226945816">اتصل</a>
+<a class="btn" href="https://www.google.com/maps?q=30.1117225,31.3159989">اللوكيشن</a>
+</div></div>
+<div class="sub">الأسعار من المنيو المنشور للمطعم (٣ أحجام: شامي / بلدي / مرتضاوي) — أي تغيير يتأكد على واتساب.</div>
+<div class="card menu"><h3>سندوتشات فول</h3><div class="sub" style="margin:2px 0 6px">٣ أحجام: شامي، بلدي، مرتضاوي</div><table class="hrs"><tr><th>الصنف</th><th class="pr">شامي</th><th class="pr">بلدي</th><th class="pr">مرتضاوي</th></tr><tr><td>سندوتش فول دمياطي أو طعمية</td><td class="pr">12</td><td class="pr">13</td><td class="pr">22</td></tr><tr><td>سندوتش فول أسكندراني أو طعمية محشية</td><td class="pr">17</td><td class="pr">18</td><td class="pr">26</td></tr><tr><td>سندوتش فول (حار أو زيتة أو سمنة)</td><td class="pr">17</td><td class="pr">18</td><td class="pr">26</td></tr><tr><td>سندوتش فول أو طعمية اسيشال (طماطم + خيار)</td><td class="pr">17</td><td class="pr">18</td><td class="pr">26</td></tr><tr><td>سندوتش فول بالطعمية (ميكس)</td><td class="pr">17</td><td class="pr">18</td><td class="pr">26</td></tr><tr><td>سندوتش فول (حمص أو بازنجان أو صلصة)</td><td class="pr">17</td><td class="pr">18</td><td class="pr">26</td></tr><tr><td>سندوتش فول بالبيض المسلوق أو طعمية بالبيض المسلوق</td><td class="pr">19</td><td class="pr">20</td><td class="pr">31</td></tr><tr><td>سندوتش فول بالبيض المقلي أو طعمية بالبيض المقلي</td><td class="pr">21</td><td class="pr">22</td><td class="pr">34</td></tr><tr><td>سندوتش فول بالشكشوكة</td><td class="pr">21</td><td class="pr">22</td><td class="pr">34</td></tr><tr><td>سندوتش فول بالبسطرمة أو طعمية بالبسطرمة</td><td class="pr">24</td><td class="pr">25</td><td class="pr">41</td></tr><tr><td>سندوتش فول بالبيض والبسطرمة</td><td class="pr">25</td><td class="pr">26</td><td class="pr">44</td></tr><tr><td>سندوتش فول (لحمة أو سجق)</td><td class="pr">24</td><td class="pr">25</td><td class="pr">41</td></tr><tr><td>سندوتش فول بالثومية أو طعمية بالثومية</td><td class="pr">17</td><td class="pr">18</td><td class="pr">26</td></tr></table></div>
+<div class="card menu"><h3>سندوتشات بطاطس</h3><table class="hrs"><tr><th>الصنف</th><th class="pr">شامي</th><th class="pr">بلدي</th><th class="pr">مرتضاوي</th></tr><tr><td>سندوتش بطاطس صوابع</td><td class="pr">17</td><td class="pr">18</td><td class="pr">28</td></tr><tr><td>سندوتش بطاطس صوابع على طعمية</td><td class="pr">21</td><td class="pr">22</td><td class="pr">34</td></tr><tr><td>سندوتش صوابع (كاتشب أو ثومية أو مايونيز)</td><td class="pr">19</td><td class="pr">20</td><td class="pr">31</td></tr><tr><td>سندوتش صوابع بالكاتشب والمايونيز (ميكس)</td><td class="pr">19</td><td class="pr">20</td><td class="pr">33</td></tr><tr><td>سندوتش بطاطس شيسي أو بورية أو بانية</td><td class="pr">16</td><td class="pr">17</td><td class="pr">27</td></tr><tr><td>سندوتش بطاطس بورية بالبيض المسلوق</td><td class="pr">19</td><td class="pr">20</td><td class="pr">32</td></tr><tr><td>سندوتش بطاطس بورية بالبيض المقلي</td><td class="pr">21</td><td class="pr">22</td><td class="pr">35</td></tr><tr><td>سندوتش صوابع بالبيض مسلوق</td><td class="pr">22</td><td class="pr">23</td><td class="pr">34</td></tr><tr><td>سندوتش صوابع بالبيض المقلي</td><td class="pr">24</td><td class="pr">25</td><td class="pr">36</td></tr><tr><td>سندوتش صوابع رومي</td><td class="pr">24</td><td class="pr">25</td><td class="pr">34</td></tr><tr><td>سندوتش صوابع موتزاريلا</td><td class="pr">24</td><td class="pr">25</td><td class="pr">34</td></tr><tr><td>سندوتش صوابع موتزاريلا بالبسطرمة</td><td class="pr">26</td><td class="pr">27</td><td class="pr">44</td></tr></table></div>
+<div class="card menu"><h3>سندوتشات جانبية</h3><table class="hrs"><tr><th>الصنف</th><th class="pr">شامي</th><th class="pr">بلدي</th><th class="pr">مرتضاوي</th></tr><tr><td>عجة بلدي أو فرنساوي</td><td class="pr">17</td><td class="pr">18</td><td class="pr">29</td></tr><tr><td>سندوتش حمص</td><td class="pr">17</td><td class="pr">18</td><td class="pr">29</td></tr><tr><td>سكالنس (بطاطس - فلفل - طعمية - باذنجان - فلفل رومي)</td><td class="pr">19</td><td class="pr">20</td><td class="pr">31</td></tr><tr><td>مسقعة بالسجق أو لحمة مفرومة</td><td class="pr">24</td><td class="pr">25</td><td class="pr">39</td></tr><tr><td>بابا غنوج أو باذنجان</td><td class="pr">17</td><td class="pr">18</td><td class="pr">29</td></tr><tr><td>جبنة بالطماطم والخيار</td><td class="pr">17</td><td class="pr">18</td><td class="pr">29</td></tr><tr><td>جبنة بيضاء مع الفلفل الالوان</td><td class="pr">19</td><td class="pr">20</td><td class="pr">31</td></tr><tr><td>مسقعة</td><td class="pr">18</td><td class="pr">19</td><td class="pr">29</td></tr><tr><td>ديناميت</td><td class="pr">22</td><td class="pr">23</td><td class="pr">34</td></tr></table></div>
+<div class="card menu"><h3>سندوتشات الأومليت</h3><table class="hrs"><tr><th>الصنف</th><th class="pr">شامي</th><th class="pr">بلدي</th><th class="pr">مرتضاوي</th></tr><tr><td>سندوتش بيض مسلوق</td><td class="pr">17</td><td class="pr">18</td><td class="pr">29</td></tr><tr><td>سندوتش بيض أومليت أو عمدة</td><td class="pr">19</td><td class="pr">20</td><td class="pr">32</td></tr><tr><td>سندوتش أومليت ميكس جبن (جبنة بيضاء رومي - رومي - فلفل رومي)</td><td class="pr">27</td><td class="pr">28</td><td class="pr">44</td></tr><tr><td>سندوتش شكشوكة</td><td class="pr">18</td><td class="pr">19</td><td class="pr">31</td></tr><tr><td>سندوتش فناكش</td><td class="pr">25</td><td class="pr">26</td><td class="pr">41</td></tr><tr><td>سندوتش أومليت بالجبنة الرومي</td><td class="pr">23</td><td class="pr">24</td><td class="pr">36</td></tr><tr><td>سندوتش بيض أومليت (سجق أو لحمة)</td><td class="pr">25</td><td class="pr">26</td><td class="pr">39</td></tr><tr><td>بيتزا (بص - شطرمة - جبنة رومي - فلفل رومي - زيتون)</td><td class="pr">25</td><td class="pr">26</td><td class="pr">39</td></tr><tr><td>بيتزا سجق</td><td class="pr">25</td><td class="pr">26</td><td class="pr">39</td></tr><tr><td>بيض بالبسطرمة</td><td class="pr">25</td><td class="pr">26</td><td class="pr">39</td></tr><tr><td>بيض بسطرمة سادة</td><td class="pr">29</td><td class="pr">30</td><td class="pr">44</td></tr><tr><td>سجق</td><td class="pr">28</td><td class="pr">29</td><td class="pr">47</td></tr></table></div>
+<div class="card menu"><h3>علب العائلات (حجم كبير)</h3><table class="hrs"><tr><td>علبة فول سادة</td><td class="pr">35</td></tr><tr><td>علبة فول دمياطي</td><td class="pr">37</td></tr><tr><td>علبة فول أسكندراني</td><td class="pr">32</td></tr><tr><td>علبة فول (أسكندراني أو حار أو زيتون أو حمص)</td><td class="pr">40</td></tr><tr><td>علبة فول (سمنة أو زبدة)</td><td class="pr">40</td></tr><tr><td>علبة فول (بالبيض المقلي أو شكشوكة)</td><td class="pr">46</td></tr><tr><td>علبة فول (بسطرمة أو لحمة أو سجق)</td><td class="pr">50</td></tr><tr><td>علبة فول شكشوكة العائلات</td><td class="pr">46</td></tr><tr><td>علبة (أومليت أو عمدة)</td><td class="pr">42</td></tr><tr><td>علبة أومليت بالجبنة الرومي</td><td class="pr">50</td></tr><tr><td>علبة بيتزا بالبسطرمة</td><td class="pr">50</td></tr><tr><td>علبة بطاطس بورية</td><td class="pr">37</td></tr><tr><td>علبة بطاطس بورية بالبيض المسلوق</td><td class="pr">44</td></tr><tr><td>علبة بطاطس بورية بالبيض المقلي</td><td class="pr">46</td></tr><tr><td>علبة بطاطس بورية (لحمة أو سجق)</td><td class="pr">52</td></tr><tr><td>علبة مسقعة</td><td class="pr">42</td></tr><tr><td>علبة مسقعة (لحمة أو سجق)</td><td class="pr">52</td></tr><tr><td>علبة بابا غنوج أو جبنة بالطماطم</td><td class="pr">42</td></tr><tr><td>علبة عدس بالشعرية</td><td class="pr">28</td></tr><tr><td>علبة عدس بالشعرية بالزبدة</td><td class="pr">31</td></tr></table></div>
+<div class="card menu"><h3>الطعمية</h3><table class="hrs"><tr><td>قرص طعمية محشية</td><td class="pr">7</td></tr><tr><td>قرص طعمية بالسمسم</td><td class="pr">6</td></tr><tr><td>قرص عجة بلدي</td><td class="pr">20</td></tr></table></div>
+<div class="card menu"><h3>باكيت بطاطس صوابع</h3><table class="hrs"><tr><td>باكيت بطاطس صوابع</td><td class="pr">37</td></tr></table></div>
+<div class="sub">المطعم</div>
+<div class="card">
+<div class="row"><div class="lbl">العنوان</div><div class="val">كوبري الحلمية، الزيتون الغربية، قسم الزيتون، القاهرة</div></div>
+<div class="row"><div class="lbl">الموبايل</div><div class="val">012 26945816</div></div>
+<div class="row"><div class="lbl">المواعيد</div><div class="val"><span class="todo">يُحدَّث</span> — مفيش ساعات عمل منشورة على جوجل ماب.</div></div>
+<div class="row"><div class="lbl">التوصيل</div><div class="val">المناطق ومصاريف التوصيل <span class="todo">يُحدَّث</span> على واتساب.</div></div>
+</div>
+<div class="bar">نموذج مقترح من TITAN Digital</div>
+</body></html>
