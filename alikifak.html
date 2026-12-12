@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>علي كيفك — سندوتشات ووجبات، الزيتون البحرية</title>
+<style>
+:root{--bg:#0f1115;--card:#171b21;--card2:#1e242c;--gold:#d9a94a;--txt:#eef2f6;--mut:#9fb0c0;--line:#2a323c;--wa:#25d366;--ok:#2fbf71;--warn:#f0b94a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Cairo',Tahoma,sans-serif;background:var(--bg);color:var(--txt);line-height:1.8;padding-bottom:96px}
+.demo{background:var(--gold);color:#20180a;text-align:center;font-weight:800;font-size:12.5px;padding:7px 10px}
+header{position:sticky;top:0;z-index:30;background:rgba(15,17,21,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px}
+.brand{font-weight:800;font-size:15px;line-height:1.4}.brand small{display:block;color:var(--mut);font-weight:600;font-size:11px}
+header .cta{background:var(--wa);color:#06210f;border-radius:999px;padding:8px 14px;font-weight:800;font-size:13px;text-decoration:none;white-space:nowrap}
+.hero{padding:26px 16px 20px;background:radial-gradient(900px 320px at 80% -10%,rgba(217,169,74,.18),transparent),linear-gradient(180deg,#12161b,#0f1115)}
+.hero h1{font-size:24px;line-height:1.5;font-weight:800}.hero .k{color:var(--gold);font-weight:700;font-size:14px;margin-bottom:6px}
+.hero p{color:var(--mut);font-size:14.5px;margin-top:10px;max-width:640px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12.5px}
+.chip.gold{background:rgba(217,169,74,.14);border-color:rgba(217,169,74,.45);color:var(--gold);font-weight:700}
+.actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;max-width:640px}
+.btn{flex:1;min-width:140px;text-align:center;border-radius:14px;padding:12px 14px;font-weight:800;text-decoration:none;font-size:14.5px;display:block}
+.btn.wa{background:var(--wa);color:#06210f}.btn.tel{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
+section{padding:22px 16px;max-width:760px;margin:auto}
+h2{font-size:19px;margin-bottom:4px}.sub{color:var(--mut);font-size:13.5px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.menu h3{font-size:16px;color:var(--gold);margin-bottom:8px}
+table.hrs{width:100%;border-collapse:collapse;font-size:13.8px}
+table.hrs td{padding:7px 4px;border-bottom:1px solid var(--line)}
+table.hrs tr:last-child td{border-bottom:0}
+table.hrs td.pr{direction:ltr;text-align:left;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--gold);font-weight:700;width:96px}
+.row{display:flex;gap:10px;padding:9px 0;border-top:1px dashed var(--line);font-size:14px}
+.row:first-child{border-top:0}.row .lbl{color:var(--mut);min-width:86px;font-size:13px}.row .val{flex:1;font-weight:600}
+.mono{direction:ltr;display:inline-block}
+.fix{background:linear-gradient(180deg,rgba(217,169,74,.10),rgba(217,169,74,.03));border:1px solid rgba(217,169,74,.35);border-radius:18px;padding:16px;margin:16px;max-width:728px}
+.fix h3{font-size:15px;color:var(--gold);margin-bottom:10px}
+.fix ul{list-style:none;display:grid;gap:8px}
+.fix li{font-size:13.5px;padding-right:24px;position:relative}
+.fix li:before{content:'✕';position:absolute;right:0;color:#e2574c;font-weight:800}
+.fix li.ok:before{content:'✓';color:var(--ok)}
+.todo{color:#20180a;font-weight:800;font-size:12px;background:var(--warn);border-radius:8px;padding:1px 8px;white-space:nowrap;display:inline-block;margin-inline-start:4px}
+.faq{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:2px 14px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:700;font-size:14.5px;padding:12px 0;list-style:none}
+.faq p{color:var(--mut);font-size:13.5px;padding-bottom:12px}
+details.src{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:12.5px;color:var(--mut)}
+details.src summary{cursor:pointer;font-weight:700;color:var(--txt);font-size:13px}
+details.src a{color:var(--gold);word-break:break-all}
+.bar{position:fixed;bottom:0;left:0;right:0;z-index:40;background:rgba(15,17,21,.97);border-top:1px solid var(--line);display:flex;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.bar a{flex:1;text-align:center;border-radius:14px;padding:12px;font-weight:800;text-decoration:none;font-size:14.5px}
+.bar .wa{background:var(--wa);color:#06210f}.bar .tel{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
+footer{color:var(--mut);font-size:12px;text-align:center;padding:22px 16px 10px;max-width:760px;margin:auto;line-height:1.9}
+footer b{color:var(--txt)}
+</style>
+</head><body>
+<div class="demo">نموذج مقترح من TITAN Digital — صفحة تجريبية مش تابعة للمطعم</div>
+<header><div class="brand">علي كيفك<span>سندوتشات ووجبات — الزيتون</span></div>
+<a class="btn wa" href="https://wa.me/201111758862">واتساب</a></header>
+<div class="hero">
+<div class="k">مطعم وجبات سريعة — ٩ شارع الخليل، الزيتون البحرية، قسم الزيتون</div>
+<h1>علي كيفك</h1>
+<div class="sub">سندوتشات ووجبات ومشويات سورية. الصفحة دي بتجمع الأصناف في مكان واحد وبتخلي الطلب على واتساب في خطوتين.</div>
+<div class="chips"><span>سندوتشات</span><span>وجبات</span><span>إضافات</span><span>طلب على واتساب</span></div>
+<div class="actions">
+<a class="btn wa" href="https://wa.me/201111758862">اطلب على واتساب</a>
+<a class="btn" href="tel:+201111758862">اتصل</a>
+<a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=%D8%B9%D9%84%D9%8A%20%D9%83%D9%8A%D9%81%D9%83%20%D8%A7%D9%84%D8%B2%D9%8A%D8%AA%D9%88%D9%86%20%D8%A7%D9%84%D8%A8%D8%AD%D8%B1%D9%8A%D8%A9">اللوكيشن</a>
+</div></div>
+<div class="sub">الأسعار من منيو المكان المنشور. أي خانة مكتوب عليها «يُحدَّث» معناها إن الرقم مش واضح في المنيو أو مش منشور، وبتتأكد على واتساب.</div>
+<div class="card menu"><h3>الوجبات</h3><div class="sub" style="margin:2px 0 6px">سعر الوجبة الواحدة زي ما هو في المنيو المنشور.</div><table class="hrs"><tr><td>وجبة كريسبي</td><td class="pr">135</td></tr><tr><td>وجبة زنجر</td><td class="pr">135</td></tr><tr><td>وجبة تشكن</td><td class="pr">160</td></tr><tr><td>وجبة شيش</td><td class="pr">140</td></tr><tr><td>وجبة تشكن جيل</td><td class="pr">140</td></tr></table></div>
+<div class="card menu"><h3>الإضافات</h3><table class="hrs"><tr><th>الصنف</th><th class="pr">كبير</th><th class="pr">صغير</th></tr><tr><td>بطاطس</td><td class="pr">15</td><td class="pr">10</td></tr><tr><td>جبنة</td><td class="pr">25</td><td class="pr">15</td></tr><tr><td>لانشون</td><td class="pr">25</td><td class="pr">15</td></tr><tr><td>صوص رانش - شيدر</td><td class="pr">25</td><td class="pr">15</td></tr><tr><td>صوص باربيكو</td><td class="pr">15</td><td class="pr">10</td></tr><tr><td>إضافة بيض</td><td class="pr">20</td><td class="pr">10</td></tr><tr><td>طبق بطاطس</td><td class="pr">20</td><td class="pr">—</td></tr><tr><td>طبق بطاطس صوص شيدر</td><td class="pr">45</td><td class="pr">—</td></tr><tr><td>طبق نومية</td><td class="pr">45</td><td class="pr">—</td></tr></table></div>
+<div class="card menu"><h3>سندوتشات الفريش</h3><div class="sub" style="margin:2px 0 6px">الأصناف من منيو المكان المنشور. الأسعار في المنيو مطبوعة بثلاث خانات ومش واضح أي خانة لأي حجم، فمش هحط رقم مش متأكد منه.</div><table class="hrs"><tr><td>شاورما فراخ</td><td class="pr"><span class="todo">يُحدَّث</span></td></tr><tr><td>تشكن رول</td><td class="pr"><span class="todo">يُحدَّث</span></td></tr><tr><td>سيباسي تشكن</td><td class="pr"><span class="todo">يُحدَّث</span></td></tr><tr><td>شيش طاووق</td><td class="pr"><span class="todo">يُحدَّث</span></td></tr><tr><td>تشكن رانش</td><td class="pr"><span class="todo">يُحدَّث</span></td></tr><tr><td>تشكن باربيكو</td><td class="pr"><span class="todo">يُحدَّث</span></td></tr><tr><td>كريسبي</td><td class="pr"><span class="todo">يُحدَّث</span></td></tr><tr><td>زنجر</td><td class="pr"><span class="todo">يُحدَّث</span></td></tr><tr><td>سويت شرمب</td><td class="pr"><span class="todo">يُحدَّث</span></td></tr><tr><td>فاهيتا فراخ</td><td class="pr"><span class="todo">يُحدَّث</span></td></tr><tr><td>فرانشيسكو</td><td class="pr"><span class="todo">يُحدَّث</span></td></tr></table></div>
+<div class="card menu"><h3>سندوتشات شركات</h3><div class="sub" style="margin:2px 0 6px">الأصناف من منيو المكان المنشور. الأسعار في المنيو مطبوعة بثلاث خانات ومش واضح أي خانة لأي حجم، فمش هحط رقم مش متأكد منه.</div><table class="hrs"><tr><td>كوردون بلو</td><td class="pr"><span class="todo">يُحدَّث</span></td></tr><tr><td>بانيه بالبطاطس</td><td class="pr"><span class="todo">يُحدَّث</span></td></tr><tr><td>برجر</td><td class="pr"><span class="todo">يُحدَّث</span></td></tr><tr><td>هوت دوج</td><td class="pr"><span class="todo">يُحدَّث</span></td></tr><tr><td>كفتة</td><td class="pr"><span class="todo">يُحدَّث</span></td></tr><tr><td>تشكن برجر</td><td class="pr"><span class="todo">يُحدَّث</span></td></tr><tr><td>بطاطس</td><td class="pr"><span class="todo">يُحدَّث</span></td></tr><tr><td>فلافل</td><td class="pr"><span class="todo">يُحدَّث</span></td></tr><tr><td>بطاطس جبنة</td><td class="pr"><span class="todo">يُحدَّث</span></td></tr><tr><td>جبنة زعتر</td><td class="pr"><span class="todo">يُحدَّث</span></td></tr><tr><td>جبنة حلوم</td><td class="pr"><span class="todo">يُحدَّث</span></td></tr><tr><td>بطاطس بالبيض</td><td class="pr"><span class="todo">يُحدَّث</span></td></tr><tr><td>بطاطس بالفلفل</td><td class="pr"><span class="todo">يُحدَّث</span></td></tr></table></div>
+<div class="sub">المطعم</div>
+<div class="card">
+<div class="row"><div class="lbl">العنوان</div><div class="val">٩ شارع الخليل، الزيتون البحرية، قسم الزيتون، القاهرة</div></div>
+<div class="row"><div class="lbl">الموبايل</div><div class="val">011 11758862</div></div>
+<div class="row"><div class="lbl">المواعيد</div><div class="val"><span class="todo">يُحدَّث</span> — مفيش ساعات عمل منشورة على جوجل ماب.</div></div>
+<div class="row"><div class="lbl">التوصيل</div><div class="val">المناطق ومصاريف التوصيل <span class="todo">يُحدَّث</span> على واتساب.</div></div>
+<div class="row"><div class="lbl">الموقع الإلكتروني</div><div class="val">مفيش للمطعم موقع — الصفحة دي بتقترح واحد.</div></div>
+</div>
+<div class="bar">نموذج مقترح من TITAN Digital</div>
+</body></html>
