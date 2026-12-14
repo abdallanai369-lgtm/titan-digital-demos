@@ -201,6 +201,23 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 html.anim .reveal{opacity:0;transform:translateY(14px)}
 html.anim .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.wa-float::after{animation:none}html{scroll-behavior:auto}}
+
+/* ==== offers section (added 2026-12-14) ==== */
+.offers-note{background:var(--cream);border:1px solid var(--tint-line);border-radius:14px;padding:.85rem 1rem;color:var(--muted);font-size:.9rem;line-height:1.85;margin:0 auto 1.8rem;max-width:760px}
+.offers-grid{display:grid;grid-template-columns:1fr;gap:1.1rem}
+@media(min-width:820px){.offers-grid{grid-template-columns:1fr 1fr}}
+.offer-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.15rem 1.05rem;box-shadow:0 8px 24px rgba(42,18,32,.05)}
+.offer-card h3{font-size:1.05rem;font-weight:900;color:var(--rose-deep);margin-bottom:.2rem}
+.offer-card .offer-sub{display:block;font-size:.8rem;color:var(--muted);margin-bottom:.7rem}
+.offer-sub-h{display:block;font-size:.85rem;font-weight:800;color:var(--ink);margin:.9rem 0 .35rem;padding-top:.6rem;border-top:1px dashed var(--line)}
+.offer-sub-h:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.offer-row{display:flex;align-items:baseline;justify-content:space-between;gap:.7rem;padding:.42rem 0;border-bottom:1px solid var(--line);font-size:.92rem;line-height:1.7}
+.offer-row:last-child{border-bottom:0}
+.offer-row span:first-child{color:var(--ink)}
+.offer-price{font-weight:900;color:var(--rose);white-space:nowrap;font-size:.95rem}
+.offer-price small{font-weight:700;font-size:.72rem;color:var(--muted)}
+.offers-cta{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-top:1.8rem}
+.offer-pay{text-align:center;color:var(--muted);font-size:.88rem;margin-top:.9rem;line-height:1.9}
 </style>
 </head>
 <body>
@@ -218,6 +235,7 @@ html.anim .reveal.in{opacity:1;transform:none}
     </a>
     <nav class="main-nav">
       <a href="#services">الخدمات</a>
+        <a href="#offers">العروض</a>
       <a href="#why">ليه د. محمود حسن</a>
       <a href="#booking">الحجز</a>
       <a href="#visit">المكان</a>
@@ -330,6 +348,97 @@ html.anim .reveal.in{opacity:1;transform:none}
   
 
   
+  <section id="offers">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="kicker">العروض</span>
+        <h2>عروض كريسماس — لحد ٣٠ ديسمبر</h2>
+        <p>قائمة الخدمات والأسعار اللي العيادة نفسها نشرتها في برودكاست العيادة.</p>
+      </div>
+      <p class="offers-note">الأسعار دي أسعار عيادة د. محمود حسن زي ما هي منشورة عندهم، مش عرض من TITAN Digital. العروض لحد ٣٠ ديسمبر ٢٠٢٦، والسعر النهائي والتوفر بيتأكدوا من العيادة على ٠١٠٩٩٠٠٥٨١٧.</p>
+      <div class="offers-grid">
+        <article class="offer-card">
+          <h3>كشف وتجميل بشرة</h3>
+          <span class="offer-sub">أسعار الكشف والخدمات الأساسية</span>
+          <div class="offer-row"><span>كشف الجلدية والتجميل</span><span class="offer-price">٢٩٩ ج</span></div>
+          <div class="offer-row"><span>كشف التغذية</span><span class="offer-price">١٩٩ ج</span></div>
+          <div class="offer-row"><span>تنضيف البشرة Level 1</span><span class="offer-price">١٩٩ ج</span></div>
+          <div class="offer-row"><span>إزالة السنط والزوايد</span><span class="offer-price">من ٢٩٩ ج <small>تبدأ من</small></span></div>
+        </article>
+        <article class="offer-card">
+          <h3>ليزر ونبضات</h3>
+          <span class="offer-sub">جلسات الليزر ٤ جلسات + ٣ جلسات هدية</span>
+          <span class="offer-sub-h">الليزر بالمناطق (٤ جلسات + ٣ هدية)</span>
+          <div class="offer-row"><span>موستاچ</span><span class="offer-price">٢٤٥ ج</span></div>
+          <div class="offer-row"><span>موستاچ ودقن</span><span class="offer-price">٣٩٩ ج</span></div>
+          <div class="offer-row"><span>وجه</span><span class="offer-price">٤٩٩ ج</span></div>
+          <div class="offer-row"><span>وجه ورقبة</span><span class="offer-price">٦٩٩ ج</span></div>
+          <div class="offer-row"><span>بكيني ولاين</span><span class="offer-price">٥٩٩ ج</span></div>
+          <div class="offer-row"><span>أندرارم</span><span class="offer-price">٣٤٩ ج</span></div>
+          <div class="offer-row"><span>بكيني + لاين + أندرارم</span><span class="offer-price">٧٩٩ ج</span></div>
+          <div class="offer-row"><span>بكيني + أندرارم + موستاچ</span><span class="offer-price">٩٩٩ ج</span></div>
+          <div class="offer-row"><span>نص رجل سفلي</span><span class="offer-price">١٦٩٩ ج</span></div>
+          <div class="offer-row"><span>نص رجل علوي</span><span class="offer-price">١٨٩٩ ج</span></div>
+          <div class="offer-row"><span>رجل كاملة</span><span class="offer-price">٢٤٩٩ ج</span></div>
+          <div class="offer-row"><span>نص ذراع</span><span class="offer-price">٩٩٩ ج</span></div>
+          <div class="offer-row"><span>ذراع كامل</span><span class="offer-price">١٨٩٩ ج</span></div>
+          <div class="offer-row"><span>جسم كامل بدون ضهر وبطن</span><span class="offer-price">٤٧٩٩ ج</span></div>
+          <div class="offer-row"><span>جسم كامل بالبطن والضهر</span><span class="offer-price">٥١٩٩ ج</span></div>
+          <div class="offer-row"><span>هاف بادي</span><span class="offer-price">٣٥٩٩ ج</span></div>
+          <div class="offer-row"><span>بطن أو ضهر</span><span class="offer-price">١٥٩٩ ج</span></div>
+          <span class="offer-sub-h">عروض النبضات</span>
+          <div class="offer-row"><span>١٠٠٠ نبضة + ٢٠٠ هدية</span><span class="offer-price">٥٥٠ ج</span></div>
+          <div class="offer-row"><span>٢٥٠٠ نبضة + ٥٠٠ هدية</span><span class="offer-price">٩٩٩ ج</span></div>
+          <div class="offer-row"><span>٣٥٠٠ نبضة + ١٥٠٠ هدية</span><span class="offer-price">١٩٩٩ ج</span></div>
+          <div class="offer-row"><span>٧٥٠٠ نبضة + ٢٥٠٠ هدية</span><span class="offer-price">٢٩٩٩ ج</span></div>
+          <div class="offer-row"><span>١١٠٠٠ نبضة + ٢٥٠٠ هدية</span><span class="offer-price">٣٩٩٩ ج</span></div>
+        </article>
+        <article class="offer-card">
+          <h3>حقن وفيلر وبوتوكس</h3>
+          <span class="offer-sub">جلسات البشرة والحقن والسرنجات</span>
+          <div class="offer-row"><span>٢ جلسة فركشنال + جلسة هدية</span><span class="offer-price">٩٩٩ ج</span></div>
+          <div class="offer-row"><span>٢ جلسة فركشنال بالخلايا الجذعية + جلسة هدية</span><span class="offer-price">٢٤٩٩ ج</span></div>
+          <div class="offer-row"><span>٢ جلسة بلازما + جلسة هدية</span><span class="offer-price">١٧٩٩ ج</span></div>
+          <div class="offer-row"><span>جلسة ديرمابن بالهيالورونيك أسيد + تنضيف بشرة</span><span class="offer-price">٥٩٩ ج</span></div>
+          <div class="offer-row"><span>جلسة ديرمابن بالميزوثيرابي + جلسة هدية</span><span class="offer-price">٨٩٩ ج</span></div>
+          <div class="offer-row"><span>تنضيف بشرة ليفيل ٢ + ديرمابلاننج</span><span class="offer-price">٣٩٩ ج</span></div>
+          <div class="offer-row"><span>جلسة الأكسجينيو بالكبسولات والسيرم المستورد</span><span class="offer-price">٧٤٩ ج</span></div>
+          <div class="offer-row"><span>جلسة باربي للتفتيح</span><span class="offer-price">من ٧٤٩ ج <small>تبدأ من</small></span></div>
+          <div class="offer-row"><span>الإسكين بوستر</span><span class="offer-price">من ١٤٩٩ ج <small>يبدأ من</small></span></div>
+          <div class="offer-row"><span>الجلوتاثيون للتفتيح</span><span class="offer-price">٧٤٩ ج</span></div>
+          <div class="offer-row"><span>الخلايا الجذعية للتفتيح ٢ سم</span><span class="offer-price">٢٩٩٩ ج</span></div>
+          <div class="offer-row"><span>الإكسوزوم ٢ سم</span><span class="offer-price">٤٩٩٩ ج</span></div>
+          <div class="offer-row"><span>توريد الشفايف</span><span class="offer-price">٤٩٩ ج</span></div>
+          <div class="offer-row"><span>فيلر نوفيا السويسري + إسكين بوستر هدية</span><span class="offer-price">٦٩٩٩ ج</span></div>
+          <div class="offer-row"><span>فيلر كوري + إسكين بوستر هدية</span><span class="offer-price">٣٩٩٩ ج</span></div>
+          <div class="offer-row"><span>بوتوكس منطقة</span><span class="offer-price">١٢٩٩ ج</span></div>
+          <div class="offer-row"><span>بوتوكس الوجه كامل</span><span class="offer-price">٣٩٩٩ ج</span></div>
+          <div class="offer-row"><span>تقشير بارد جلستين + جلسة هدية</span><span class="offer-price">١٢٩٩ ج</span></div>
+          <div class="offer-row"><span>سرنجة RRS Longlasting</span><span class="offer-price">٦٤٩٩ ج</span></div>
+          <div class="offer-row"><span>خيوط الشد</span><span class="offer-price">١٧٥٠ ج</span></div>
+          <div class="offer-row"><span>جلستين بلازما تركي + جلسة هدية</span><span class="offer-price">٣٩٩٩ ج</span></div>
+          <div class="offer-row"><span>جلسة بلازما + ميزوثيرابي + خلايا جذعية هدية</span><span class="offer-price">١٩٩٩ ج</span></div>
+          <div class="offer-row"><span>سرنجة RRS Hyalift</span><span class="offer-price">٤٧٩٩ ج</span></div>
+          <div class="offer-row"><span>سرنجة Jalupro</span><span class="offer-price">٤٩٩٩ ج</span></div>
+          <div class="offer-row"><span>سرنجة نوفيا هيدرو النضارة الملكية</span><span class="offer-price">٤٩٩٩ ج</span></div>
+          <div class="offer-row"><span>سرنجة الهيالورون للنضارة</span><span class="offer-price">١٩٩٩ ج</span></div>
+          <div class="offer-row"><span>٢ سم عنبر خليجي</span><span class="offer-price">٢٩٩٩ ج</span></div>
+          <div class="offer-row"><span>سرنجة السلمون Helix Pro</span><span class="offer-price">٥٤٩٩ ج</span></div>
+        </article>
+        <article class="offer-card">
+          <h3>شعر</h3>
+          <span class="offer-sub">جلسات الشعر المتاحة في العرض</span>
+          <div class="offer-row"><span>٣ جلسات خلايا جذعية للشعر + ٢ جلسة هدية</span><span class="offer-price">٤٤٩٩ ج</span></div>
+        </article>
+      </div>
+      <div class="offers-cta">
+        <a class="btn btn-primary" href="https://wa.me/201099005817?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%B9%D8%B1%D9%88%D8%B6" target="_blank" rel="noopener">اسأل عن العروض على واتساب</a>
+        <a class="btn btn-ghost" href="tel:+201099005817">اتصل بالعيادة</a>
+      </div>
+      <p class="offer-pay">الدفع: فيزا في الفرع، أو تحويل فودافون كاش / إنستاباي.<br>فرع المعادي — ٠١٠٩٩٠٠٥٨١٧ · ٠١١٠٨١٤١٧٨٧</p>
+    </div>
+  </section>
+
   <section class="why" id="why">
     <div class="container">
       <div class="sec-head reveal">
