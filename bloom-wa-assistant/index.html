@@ -243,6 +243,7 @@ const isEnglish = (text = '') => /[a-z]/i.test(text) && !/[\u0600-\u06FF]/.test(
 // kb.js — the clinic knowledge base. Every answer is built from clinic.js, which comes from the site.
 // If a topic is not here, the assistant says it does not know and hands the question to the doctor.
 
+
 const maps = () => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CLINIC.addressQuery)}`;
 
 const KB = [
@@ -369,10 +370,22 @@ const KB = [
   }
 ];
 
+// short ambiguous words must be whole words ("فين" must not fire inside "فينير"),
+// short stems match at the start of a word ("خبر" finds "خبرته").
+const EXACT = new Set(['فين', 'كام', 'ايه', 'مين', 'امتي', 'ازاي', 'ليه', 'open', 'site', 'cv']);
+const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\<script type="module" src="app.js"></script>');
+const hit = (t, w) => {
+  const n = norm(w);
+  if (!n) return false;
+  if (EXACT.has(n)) return new RegExp(`(^|\\s)${esc(n)}(\\s|$)`).test(t);
+  if (n.length <= 5) return new RegExp(`(^|\\s)${esc(n)}`).test(t);
+  return t.includes(n);
+};
+
 function answerKnowledge(t) {
   let best = null, score = 0;
   for (const item of KB) {
-    const hits = item.w.filter((w) => t.includes(w)).length;
+    const hits = item.w.filter((w) => hit(t, w)).length;
     if (!hits) continue;
     const s = hits * 10 + (item.priority || 0);
     if (s > score) { score = s; best = item; }
