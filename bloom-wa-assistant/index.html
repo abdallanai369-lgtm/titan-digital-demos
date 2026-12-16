@@ -538,7 +538,11 @@ const FALLBACKS = [L.fallback, L.fallbackEn];
 
 
 /* ------------------------------------------------------------ intake fields */
-const NAME_STOP = ['عايز', 'عايزه', 'عايزة', 'محتاج', 'مش', 'عندي', 'في', 'من', 'بكام', 'كام', 'سنه', 'سنة', 'رقمي', 'السلام', 'ازيك'];
+// a name stops at the next field's cue: "اسمي نهى وعندي فراغ" gives the name "نهى", not the rest
+const NAME_STOP = ['عايز', 'عايزه', 'عايزة', 'محتاج', 'مش', 'عندي', 'في', 'من', 'بكام', 'كام', 'سنه', 'سنة',
+  'رقمي', 'السلام', 'ازيك', 'سنى', 'سني', 'عمري', 'شكوتي', 'شكواي', 'المشكله', 'مشكلتي', 'ساكن', 'وانا',
+  'ومش', 'وعايز', 'وعايزه', 'ومحتاج', 'ورقمي', 'وسني', 'وعندي', 'وفي', 'واسمي', 'بس', 'دلوقتي'];
+const stripWaw = (w) => w.replace(/^و/, '');
 
 // reads the three fields the clinic needs when the patient volunteers them in one message
 function parseFields(text) {
@@ -548,12 +552,35 @@ function parseFields(text) {
   if (ph) got.phone = '0' + ph[1];
   const age = t.match(/(?:عمري|عندي|سنى|سني|انا)\s*(\d{1,2})\b/) || t.match(/\b(\d{1,2})\s*(?:سنه|سنة)\b/);
   if (age && +age[1] >= 3 && +age[1] <= 99) got.age = +age[1];
-  const nm = text.match(/(?:اسمي|اسمى|معاك)\s+([\p{L}]+(?:\s+[\p{L}]+){0,2})/u);
+  const nm = text.match(/(?:اسمي|اسمى|معاك)\s+([^\n]{2,60})/u);
   if (nm) {
-    const words = nm[1].split(/\s+/).filter((w) => w.length > 1 && !NAME_STOP.includes(norm(w)));
-    const name = words.slice(0, 3).join(' ');
+    const words = [];
+    for (const raw of nm[1].split(/\s+/)) {
+      const w = raw.replace(/[.,،!؟?]/g, '');
+      if (!w) continue;
+      if (/\d/.test(w)) break;                       // a number means the age or the phone starts here
+      const n = norm(w);
+      if (NAME_STOP.includes(n) || NAME_STOP.includes(stripWaw(n))) break;
+      words.push(w);
+      if (words.length === 3) break;
+    }
+    const name = words.join(' ').trim();
     if (name.length >= 2) got.name = name;
   }
+
+  // the complaint, when it is volunteered: "وعندي فراغ في السنان"
+  const cues = /(?:وعندي|عندي|شكوتي|شكواي|المشكلة|المشكله|مشكلتي)/gu;
+  for (const m of text.matchAll(cues)) {
+    const rest = text.slice(m.index + m[0].length);
+    const c = rest.split(/(?:ورقمي|وسني|وعمري|واسمي|واسمى|وعندي|عندي|شكوتي|شكواي)/)[0].trim().replace(/^[.،\s]+|[.،\s]+$/g, '');
+    const cn = norm(c);
+    if (!c) continue;
+    if (/^\d{1,2}\s*(سنه|سنة)?$/.test(cn)) continue;   // "عندي ٢٨ سنة" is the age, not a complaint
+    if (/^\d+$/.test(cn)) continue;
+    got.complaint = c.slice(0, 140);
+    break;
+  }
+
   return got;
 }
 
@@ -731,6 +758,7 @@ function respond(session, msg = {}) {
   if (guessed.phone && !s.phone) s.phone = guessed.phone;
   if (guessed.age && s.age == null) s.age = guessed.age;
   if (guessed.name && !s.name && !s.startedName) s.name = guessed.name;
+  if (guessed.complaint && !s.complaint && !s.complaintSkipped) s.complaint = guessed.complaint;
 
   if (s.stage === 'ask_name') {
     const sentence = /[?؟]/.test(text) || /\d/.test(t) || t.split(' ').length > 4 || text.length > 40;
