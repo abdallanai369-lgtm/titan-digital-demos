@@ -373,7 +373,7 @@ const KB = [
 // short ambiguous words must be whole words ("فين" must not fire inside "فينير"),
 // short stems match at the start of a word ("خبر" finds "خبرته").
 const EXACT = new Set(['فين', 'كام', 'ايه', 'مين', 'امتي', 'ازاي', 'ليه', 'open', 'site', 'cv']);
-const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\<script type="module" src="app.js"></script>');
+const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const hit = (t, w) => {
   const n = norm(w);
   if (!n) return false;
