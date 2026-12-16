@@ -759,6 +759,8 @@ function respond(session, msg = {}) {
   if (guessed.age && s.age == null) s.age = guessed.age;
   if (guessed.name && !s.name && !s.startedName) s.name = guessed.name;
   if (guessed.complaint && !s.complaint && !s.complaintSkipped) s.complaint = guessed.complaint;
+  // a first message that already carries the patient's details starts the booking by itself
+  if (s.stage === 'menu' && (guessed.name || guessed.phone || guessed.age)) return askNext(s, out, push);
 
   if (s.stage === 'ask_name') {
     const sentence = /[?؟]/.test(text) || /\d/.test(t) || t.split(' ').length > 4 || text.length > 40;
