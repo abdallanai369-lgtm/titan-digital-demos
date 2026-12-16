@@ -1194,6 +1194,7 @@ let recChunks = [];
 let recStream = null;
 let recTimer = null;
 let recSeconds = 0;
+let audioCtx = null; // created on the mic tap, so the browser's audio policy is satisfied
 
 function fmtDur(sec) {
   const m = Math.floor(sec / 60);
@@ -1252,10 +1253,10 @@ async function blobToBase64(blob) {
 }
 
 // anything the browser can record is re-encoded here as 16kHz mono WAV: the format the transcriber wants
-async function toWav16k(blob) {
+async function toWav16k(blob, ctx) {
   const buf = await blob.arrayBuffer();
-  const Ctx = window.AudioContext || window.webkitAudioContext;
-  const ctx = new Ctx();
+  if (!ctx) { const Ctx = window.AudioContext || window.webkitAudioContext; ctx = new Ctx(); }
+  if (ctx.state === 'suspended') await ctx.resume();
   const decoded = await ctx.decodeAudioData(buf.slice(0));
   const seconds = decoded.duration;
   const offline = new OfflineAudioContext(1, Math.max(1, Math.ceil(seconds * 16000)), 16000);
@@ -1277,13 +1278,12 @@ async function toWav16k(blob) {
     const s2 = Math.max(-1, Math.min(1, samples[i]));
     view.setInt16(off, s2 < 0 ? s2 * 0x8000 : s2 * 0x7fff, true);
   }
-  await ctx.close();
   return { wavBlob: new Blob([view], { type: 'audio/wav' }), seconds };
 }
 
 async function sendVoice(blob) {
   let wav, seconds;
-  try { ({ wavBlob: wav, seconds } = await toWav16k(blob)); }
+  try { ({ wavBlob: wav, seconds } = await toWav16k(blob, audioCtx)); }
   catch { bubble('معلش، التسجيل مش واضح. جرّب تسجل تاني.', 'bot'); return; }
   addVoiceBubble(URL.createObjectURL(blob), seconds);
   typingOn();
@@ -1318,6 +1318,11 @@ async function startRecording() {
     return;
   }
   recChunks = [];
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    audioCtx = audioCtx || new Ctx();
+    if (audioCtx.state === 'suspended') await audioCtx.resume();
+  } catch {}
   recorder = new MediaRecorder(recStream);
   recorder.ondataavailable = (e) => { if (e.data && e.data.size) recChunks.push(e.data); };
   recorder.onstop = async () => {
