@@ -198,10 +198,17 @@
     list.innerHTML = '';
     $('#units-range').textContent = fmtDate(state.checkin) + ' to ' + fmtDate(state.checkout);
     var availableCount = 0;
+    var avail = {};
+    DATA.units.forEach(function (unit) {
+      avail[unit.id] = unitAvailability(unit, state.checkin, state.checkout, state.guests);
+      if (avail[unit.id].available) availableCount++;
+    });
+    if (state.unitId && (!avail[state.unitId] || !avail[state.unitId].available)) {
+      state.unitId = null;
+    }
 
     DATA.units.forEach(function (unit) {
-      var a = unitAvailability(unit, state.checkin, state.checkout, state.guests);
-      if (a.available) availableCount++;
+      var a = avail[unit.id];
 
       var card = document.createElement('article');
       card.className = 'unit ' + (a.available ? 'available' : 'unavailable') +
@@ -479,6 +486,7 @@
         DATA = data;
         initDates();
         readDates();
+        bindDates();
         bind();
         renderAdmin();
         show('dates');
