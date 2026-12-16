@@ -855,7 +855,7 @@ const fileEl = document.getElementById('file');
 const micBtn = document.getElementById('btn-mic');
 
 // Optional model backend (Cloudflare Worker with Workers AI). Empty = the scripted brain only.
-const LLM_URL = '';
+const LLM_URL = 'https://bloom-wa-assistant.mamdabdallah8.workers.dev';
 
 let session = newSession({ channel: 'demo' });
 let busy = false;
@@ -929,13 +929,26 @@ function send(msg) {
   else bubble((msg.voice ? '(رسالة صوتية) ' : '') + msg.text, 'user');
   const out = respond(session, msg);
   typingOn();
-  setTimeout(() => {
+  const askedModel = LLM_URL && msg.type === 'text'
+    && out.replies.length === 1 && (out.replies[0] === COPY.fallback || out.replies[0] === COPY.fallbackEn);
+  const show = (replies) => {
     typingOff();
-    for (const t of out.replies) bubble(t, 'bot');
+    for (const t of replies) bubble(t, 'bot');
     setQuick(out.buttons);
     renderCase();
     busy = false;
-  }, 420);
+  };
+  if (!askedModel) return setTimeout(() => show(out.replies), 420);
+
+  // the scripted brain did not know this one: ask the model behind the Worker, grounded on the same facts
+  const light = { ...session, photos: Object.fromEntries(Object.entries(session.photos).map(([k, v]) => [k, v ? 1 : null])) };
+  fetch(LLM_URL + '/chat', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ session: light, message: msg }),
+    signal: AbortSignal.timeout(9000)
+  }).then((r) => (r.ok ? r.json() : null))
+    .then((j) => show(j?.replies?.length ? j.replies : out.replies))
+    .catch(() => show(out.replies));
 }
 
 /* ------------------------------------------------ demo photo generator */
