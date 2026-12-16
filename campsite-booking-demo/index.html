@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riverbend Camp — Campsite booking demo</title>
+<meta name="description" content="Interactive campsite booking demo: pitches, cabins and tents with live availability, extras, deposit and balance. Sample data, no real payments.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Riverbend Camp — Campsite booking demo">
+<meta property="og:description" content="Pitches, cabins and tents with live availability, extras, 30% deposit and balance. Sample data, no real payments.">
+<meta property="og:image" content="https://abdallanai369-lgtm.github.io/titan-digital-demos/campsite-booking-demo/preview.jpg">
+<meta property="og:url" content="https://abdallanai369-lgtm.github.io/titan-digital-demos/campsite-booking-demo/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="demo-banner">Campsite booking demo: sample data, no real payments</div>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 20h18"/><path d="M6 20l6-14 6 14"/><path d="M9.5 20l2.5-6 2.5 6"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">Riverbend Camp</span>
+        <span class="brand-sub">Pitches · Cabins · Tents</span>
+      </span>
+    </div>
+    <div class="head-note">Check-in 2:00 pm · Check-out 11:00 am</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="intro">
+    <h1>Book your stay</h1>
+    <p>Pick your dates, choose a pitch, cabin or tent, add extras and pay a 30% deposit today. The balance is due 14 days before arrival.</p>
+  </section>
+
+  <ol class="stepper" id="stepper" aria-label="Booking progress">
+    <li data-step-label="dates" class="active"><span>1</span>Dates</li>
+    <li data-step-label="units"><span>2</span>Unit</li>
+    <li data-step-label="extras"><span>3</span>Extras</li>
+    <li data-step-label="review"><span>4</span>Review</li>
+    <li data-step-label="done"><span>5</span>Confirmed</li>
+  </ol>
+
+  <!-- STEP 1 -->
+  <section class="card step" id="step-dates">
+    <h2>When are you coming?</h2>
+    <div class="grid-dates">
+      <label class="field">
+        <span>Check-in</span>
+        <input type="date" id="checkin" required>
+      </label>
+      <label class="field">
+        <span>Check-out</span>
+        <input type="date" id="checkout" required>
+      </label>
+      <label class="field field-guests">
+        <span>Guests</span>
+        <input type="number" id="guests" min="1" max="8" value="2" inputmode="numeric">
+      </label>
+    </div>
+    <div class="quick" id="quick-dates">
+      <span class="quick-label">Try:</span>
+      <button type="button" class="chip" data-quick="2">2 nights</button>
+      <button type="button" class="chip" data-quick="3">3 nights</button>
+      <button type="button" class="chip" data-quick="4">4 nights</button>
+      <button type="button" class="chip" data-quick="7">A week</button>
+    </div>
+    <p class="hint" id="dates-hint">Availability is live against the demo calendar: some dates are already taken.</p>
+    <div class="actions">
+      <button type="button" class="btn btn-primary" id="btn-check">Check availability</button>
+    </div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="card step" id="step-units" hidden>
+    <div class="step-head">
+      <h2>Available for <span id="units-range">your dates</span></h2>
+      <button type="button" class="btn btn-ghost btn-small" data-goto="dates">Change dates</button>
+    </div>
+    <p class="hint" id="units-count"></p>
+    <div class="units" id="units-list"></div>
+    <div class="actions">
+      <button type="button" class="btn btn-primary" id="btn-to-extras" disabled>Continue with this unit</button>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="card step" id="step-extras" hidden>
+    <div class="step-head">
+      <h2>Extras</h2>
+      <button type="button" class="btn btn-ghost btn-small" data-goto="units">Back to units</button>
+    </div>
+
+    <h3 class="sub">Equipment rental <span class="sub-note">priced per night</span></h3>
+    <div class="options" id="equipment-list"></div>
+
+    <h3 class="sub">One activity <span class="sub-note">priced per booking</span></h3>
+    <div class="options" id="activity-list"></div>
+
+    <div class="actions">
+      <button type="button" class="btn btn-primary" id="btn-to-review">Review booking</button>
+    </div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="card step" id="step-review" hidden>
+    <div class="step-head">
+      <h2>Review and pay deposit</h2>
+      <button type="button" class="btn btn-ghost btn-small" data-goto="extras">Back to extras</button>
+    </div>
+
+    <div class="review-grid">
+      <div class="summary" id="summary"></div>
+      <aside class="pay-panel">
+        <h3>Deposit due today</h3>
+        <div class="big" id="deposit-big">—</div>
+        <p class="small" id="balance-line">—</p>
+        <label class="field">
+          <span>Guest name</span>
+          <input type="text" id="guest-name" placeholder="Full name" autocomplete="name">
+        </label>
+        <button type="button" class="btn btn-primary btn-wide" id="btn-to-payment">Continue to payment</button>
+        <p class="small muted">Demo only. No card is charged and no gateway is connected.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- STEP 5a: payment -->
+  <section class="card step" id="step-payment" hidden>
+    <div class="step-head">
+      <h2>Payment</h2>
+      <button type="button" class="btn btn-ghost btn-small" data-goto="review">Back</button>
+    </div>
+    <div class="payment-box">
+      <div class="pay-demo-flag">Demo payment screen — no real gateway</div>
+      <div class="pay-amount" id="pay-amount">—</div>
+      <div class="fake-card">
+        <div class="fake-row"><span>Card number</span><span class="fake-input">4242 4242 4242 4242</span></div>
+        <div class="fake-row half"><span>Expiry</span><span class="fake-input">12 / 29</span><span>CVV</span><span class="fake-input">123</span></div>
+      </div>
+      <p class="small muted">These fields are disabled on purpose: this demo never takes payment details.</p>
+      <button type="button" class="btn btn-primary btn-wide" id="btn-pay">Pay deposit</button>
+      <p class="small muted" id="pay-status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- STEP 5b: confirmation -->
+  <section class="card step" id="step-done" hidden>
+    <div class="done-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>
+    </div>
+    <h2>Booking confirmed</h2>
+    <p class="done-ref">Reference <strong id="done-ref">—</strong></p>
+    <div class="summary" id="done-summary"></div>
+    <div class="actions">
+      <button type="button" class="btn btn-primary" id="btn-new">Make another booking</button>
+      <a class="btn btn-ghost" href="#admin">See it in the admin list</a>
+    </div>
+  </section>
+
+  <!-- ADMIN -->
+  <section class="card admin" id="admin">
+    <div class="step-head">
+      <h2>Admin — bookings</h2>
+      <button type="button" class="btn btn-ghost btn-small" id="btn-clear">Clear demo bookings</button>
+    </div>
+    <p class="hint">Every booking made in this browser appears here with its dates, unit, guest and status. Stored locally in the browser only.</p>
+    <div class="table-wrap">
+      <table id="admin-table">
+        <thead>
+          <tr><th>Ref</th><th>Guest</th><th>Unit</th><th>Dates</th><th>Nights</th><th>Total</th><th>Deposit</th><th>Status</th></tr>
+        </thead>
+        <tbody id="admin-body"></tbody>
+      </table>
+    </div>
+    <p class="empty" id="admin-empty">No bookings yet in this browser.</p>
+  </section>
+
+  <footer class="foot">
+    <p>Riverbend Camp booking demo · built as a working prototype · sample data, no real payments.</p>
+  </footer>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

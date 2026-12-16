@@ -1,0 +1,122 @@
+{
+  "currency": "INR",
+  "currencySymbol": "₹",
+  "camp": {
+    "name": "Riverbend Camp",
+    "location": "Sample site, sample data",
+    "checkInTime": "2:00 pm",
+    "checkOutTime": "11:00 am"
+  },
+  "units": [
+    {
+      "id": "pitch-1",
+      "type": "Pitch",
+      "name": "Riverside Pitch 1",
+      "capacity": 4,
+      "rate": 1200,
+      "minNights": 2,
+      "arrivalWeekday": 6,
+      "rule": "2-night minimum, Saturday arrival only",
+      "description": "Flat grass pitch by the water, power hookup, tap and picnic table.",
+      "booked": [{ "from": "2026-12-20", "to": "2026-12-24" }]
+    },
+    {
+      "id": "pitch-2",
+      "type": "Pitch",
+      "name": "Hilltop Pitch 2",
+      "capacity": 6,
+      "rate": 1400,
+      "minNights": 2,
+      "arrivalWeekday": 6,
+      "rule": "2-night minimum, Saturday arrival only",
+      "description": "Larger pitch on the ridge, sunset view, power hookup and fire ring.",
+      "booked": [{ "from": "2027-01-02", "to": "2027-01-05" }]
+    },
+    {
+      "id": "cabin-1",
+      "type": "Cabin",
+      "name": "Cedar Cabin",
+      "capacity": 4,
+      "rate": 3500,
+      "minNights": 3,
+      "arrivalWeekday": null,
+      "rule": "3-night minimum",
+      "description": "Two-room timber cabin with a wood stove, kitchenette and hot shower.",
+      "booked": [{ "from": "2026-12-24", "to": "2026-12-28" }]
+    },
+    {
+      "id": "cabin-2",
+      "type": "Cabin",
+      "name": "Lakeview Cabin",
+      "capacity": 5,
+      "rate": 4200,
+      "minNights": 3,
+      "arrivalWeekday": null,
+      "rule": "3-night minimum",
+      "description": "Cabin on the lake edge with a deck, sleeping loft and outdoor shower.",
+      "booked": [{ "from": "2027-01-10", "to": "2027-01-14" }]
+    },
+    {
+      "id": "tent-1",
+      "type": "Tent",
+      "name": "Safari Tent",
+      "capacity": 2,
+      "rate": 900,
+      "minNights": 1,
+      "arrivalWeekday": null,
+      "rule": "No minimum stay",
+      "description": "Pre-pitched canvas tent with two camp beds, linen and a lantern.",
+      "booked": [{ "from": "2026-12-31", "to": "2027-01-02" }]
+    },
+    {
+      "id": "tent-2",
+      "type": "Tent",
+      "name": "Forest Tent",
+      "capacity": 3,
+      "rate": 1100,
+      "minNights": 1,
+      "arrivalWeekday": null,
+      "rule": "No minimum stay",
+      "description": "Tent under the trees, three camp beds, small porch and storage box.",
+      "booked": [{ "from": "2026-12-18", "to": "2026-12-21" }]
+    }
+  ],
+  "extras": [
+    {
+      "id": "kit",
+      "kind": "equipment",
+      "name": "Sleeping kit rental",
+      "price": 350,
+      "per": "night",
+      "description": "Sleeping bag, pillow and liner, sanitised between guests."
+    },
+    {
+      "id": "stove",
+      "kind": "equipment",
+      "name": "Camp stove and cookset",
+      "price": 450,
+      "per": "night",
+      "description": "Two-burner stove, fuel and a small cookset for four."
+    },
+    {
+      "id": "trek",
+      "kind": "activity",
+      "name": "Guided sunrise trek",
+      "price": 800,
+      "per": "booking",
+      "description": "Two-hour guided walk, 6:00 am, up to eight guests."
+    },
+    {
+      "id": "kayak",
+      "kind": "activity",
+      "name": "Kayaking session",
+      "price": 600,
+      "per": "booking",
+      "description": "One hour on the river, life jackets included."
+    }
+  ],
+  "policy": {
+    "depositRate": 0.3,
+    "balanceDaysBeforeArrival": 14
+  }
+}
