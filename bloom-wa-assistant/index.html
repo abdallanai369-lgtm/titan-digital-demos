@@ -1,0 +1,894 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مساعد واتساب — عيادة د. زياد خليل (نموذج تجريبي)</title>
+<style>
+:root{
+  --navy:#0b1b33; --navy2:#122647; --gold:#c9a227; --gold2:#e6c757;
+  --wa-head:#075e54; --wa-head2:#0b7264; --wa-bg:#ece5dd;
+  --bubble-bot:#ffffff; --bubble-user:#dcf8c6; --ink:#111b2b; --muted:#6b7a90;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",system-ui,-apple-system,sans-serif;
+  background:radial-gradient(1200px 600px at 70% -10%,#1b3a66 0%,var(--navy) 55%,#070f1d 100%);
+  color:#e9eef7; min-height:100vh; padding:18px;
+}
+.topbar{max-width:1180px;margin:0 auto 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;justify-content:space-between}
+.brand{font-weight:700;font-size:15px;letter-spacing:.2px;color:#fff}
+.brand .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--gold2);margin-inline-end:8px;box-shadow:0 0 12px var(--gold2)}
+.note{font-size:12px;color:#9fb0c8}
+
+.app{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(320px,430px) 1fr;gap:18px;align-items:start}
+
+/* ---------- phone ---------- */
+.phone{
+  background:#0d1526;border-radius:26px;overflow:hidden;display:flex;flex-direction:column;
+  height:min(760px,calc(100vh - 90px));box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.06);
+}
+.wa-head{background:linear-gradient(180deg,var(--wa-head2),var(--wa-head));padding:12px 14px;display:flex;align-items:center;gap:10px;color:#fff}
+.avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(145deg,var(--gold2),var(--gold));color:#1a1400;font-weight:800;font-size:13px;display:grid;place-items:center;flex:0 0 auto}
+.who{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.who strong{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who span{font-size:11px;opacity:.85}
+.head-icons{margin-inline-start:auto;opacity:.85;font-size:18px}
+
+.chat{flex:1;overflow-y:auto;padding:14px 12px 6px;background:var(--wa-bg);
+  background-image:radial-gradient(rgba(0,0,0,.045) 1px,transparent 1px);background-size:18px 18px}
+.row{display:flex;margin-bottom:8px}
+.row.bot{justify-content:flex-start}
+.row.user{justify-content:flex-end}
+.bubble{max-width:82%;padding:8px 10px 6px;border-radius:12px;font-size:13.5px;line-height:1.55;color:#111;
+  white-space:pre-wrap;word-wrap:break-word;box-shadow:0 1px 1px rgba(0,0,0,.08);position:relative}
+.bubble.bot{background:var(--bubble-bot);border-top-right-radius:4px}
+.bubble.user{background:var(--bubble-user);border-top-left-radius:4px}
+.bubble .meta{display:block;font-size:9.5px;color:#7d8a99;text-align:left;margin-top:3px}
+.bubble.img{padding:4px}
+.bubble.img img{display:block;width:190px;height:190px;object-fit:cover;border-radius:9px}
+
+.typing{display:flex;gap:4px;padding:10px 12px}
+.typing i{width:6px;height:6px;border-radius:50%;background:#8fa0b3;display:block;animation:blink 1.1s infinite}
+.typing i:nth-child(2){animation-delay:.18s}
+.typing i:nth-child(3){animation-delay:.36s}
+@keyframes blink{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-2px)}}
+
+.quick{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;background:#0f1a2c;border-top:1px solid rgba(255,255,255,.05);min-height:0}
+.quick:empty{display:none}
+.quick button{background:#17304f;color:#dfe9f7;border:1px solid rgba(255,255,255,.08);border-radius:16px;
+  padding:7px 12px;font-size:12.5px;cursor:pointer;font-family:inherit}
+.quick button:hover{background:#1e3f66;border-color:var(--gold)}
+
+.composer{display:flex;gap:8px;align-items:center;padding:10px;background:#0f1a2c}
+.composer input[type=text]{flex:1;min-width:0;background:#16243a;border:1px solid rgba(255,255,255,.08);color:#eaf1fb;
+  border-radius:20px;padding:11px 14px;font-size:13.5px;font-family:inherit;outline:none}
+.composer input[type=text]:focus{border-color:rgba(201,162,39,.6)}
+.icon-btn{background:#16243a;border:1px solid rgba(255,255,255,.08);color:#eaf1fb;border-radius:50%;
+  width:42px;height:42px;font-size:18px;cursor:pointer;flex:0 0 auto}
+.send-btn{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#241b00;border:0;border-radius:20px;
+  padding:0 18px;height:42px;font-weight:800;font-size:13.5px;cursor:pointer;font-family:inherit;flex:0 0 auto}
+
+/* ---------- doctor panel ---------- */
+.doctor{background:#fff;color:var(--ink);border-radius:20px;padding:18px 18px 14px;box-shadow:0 24px 60px rgba(0,0,0,.35);min-height:420px}
+.doc-head{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:2px solid #f0e6c8;padding-bottom:10px;margin-bottom:8px}
+.doc-head h2{margin:0;font-size:17px;color:var(--navy)}
+.pill{font-size:11px;font-weight:700;padding:5px 10px;border-radius:999px;background:#eef1f6;color:#4a5a70;white-space:nowrap}
+.pill.ready{background:#e7f6ea;color:#1c6b32}
+.pill.sent{background:#e8f0fb;color:#1b4a86}
+.hint{font-size:12px;color:var(--muted);margin:6px 0 14px;line-height:1.6}
+.case{display:flex;flex-direction:column;gap:12px}
+.empty{border:1px dashed #cfd8e4;border-radius:14px;padding:26px 16px;text-align:center;color:#8b9aad;font-size:13px;background:#fafcff}
+.fields{display:grid;grid-template-columns:88px 1fr;gap:6px 10px;font-size:13px}
+.fields dt{color:var(--muted);font-weight:600}
+.fields dd{margin:0;color:var(--ink);word-break:break-word}
+.thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.thumbs figure{margin:0;text-align:center}
+.thumbs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;border:1px solid #e6ecf3;background:#f2f5f9}
+.thumbs figcaption{font-size:10px;color:var(--muted);margin-top:4px}
+.wa-card{background:#dcf8c6;border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.6;white-space:pre-wrap;
+  border:1px solid #cbe9b3;color:#12210f}
+.wa-card-head{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#5b6b55;margin-bottom:6px}
+.copy{background:#fff;border:1px solid #cfe0c4;border-radius:8px;font-size:10.5px;padding:3px 8px;cursor:pointer;font-family:inherit;color:#33512a}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid #eef2f7}
+.ghost{background:#fff;border:1px solid #d8e1ec;color:#31445c;border-radius:10px;padding:9px 12px;font-size:12.5px;cursor:pointer;font-family:inherit}
+.ghost:hover{border-color:var(--gold);color:#7a5f0a}
+
+@media (max-width:880px){
+  body{padding:10px}
+  .composer{padding:8px;gap:6px}
+  .composer input[type=text]{padding:10px 12px;font-size:13px}
+  .send-btn{padding:0 12px;height:38px;font-size:13px}
+  .icon-btn{width:38px;height:38px}
+  .app{grid-template-columns:1fr}
+  .phone{height:min(640px,72vh);border-radius:20px}
+  .doctor{min-height:0}
+  .thumbs{grid-template-columns:repeat(3,1fr)}
+}
+.ghost.strong{border-color:var(--gold);background:#fffdf5;color:#6b5308;font-weight:700}
+.icon-btn svg{display:block;margin:0 auto}
+
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><span class="dot"></span> نموذج تجريبي — مساعد واتساب لعيادة د. زياد خليل</div>
+  <div class="note">دي نسخة تجريبية للعرض بس: مفيش واتساب حقيقي متوصل، والعيادة مش بتستخدم المساعد ده دلوقتي. اللي بتشوفه هو اللي هيحصل لما يتوصل.</div>
+</div>
+
+<main class="app">
+  <section class="phone">
+    <header class="wa-head">
+      <div class="avatar">زياد</div>
+      <div class="who">
+        <strong>عيادة بلوم — د. زياد خليل</strong>
+        <span>نسخة تجريبية · مساعد العيادة</span>
+      </div>
+      <div class="head-icons" aria-hidden="true">⋮</div>
+    </header>
+
+    <div id="chat" class="chat" aria-live="polite"></div>
+
+    <div id="quick" class="quick"></div>
+
+    <footer class="composer">
+      <button id="btn-photo" class="icon-btn" title="ابعت صورة" aria-label="ابعت صورة">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.2l1-1.6h7.6l1 1.6h1.2A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5z" transform="translate(0 1)"/><circle cx="11.5" cy="13" r="3.2"/></svg>
+      </button>
+      <input id="text" type="text" placeholder="اكتب رسالتك…" autocomplete="off">
+      <button id="btn-send" class="send-btn" aria-label="إرسال">إرسال</button>
+      <input id="file" type="file" accept="image/*" multiple hidden>
+    </footer>
+  </section>
+
+  <aside class="doctor">
+    <div class="doc-head">
+      <h2>لوحة الدكتور</h2>
+      <span class="pill" id="status-pill">مفيش حالة لسه</span>
+    </div>
+    <p class="hint">ده بالظبط اللي هيوصل لد. زياد على واتساب قبل ما العيادة تفتح: الملخص + الصور + الميعاد المطلوب.</p>
+    <div id="case" class="case"></div>
+    <div class="tools">
+      <button id="btn-autoplay" class="ghost strong">شغّل المحادثة كاملة</button>
+      <button id="btn-demo-photos" class="ghost">املأ ٥ صور تجريبية</button>
+      <button id="btn-reset" class="ghost">ابدأ من جديد</button>
+    </div>
+  </aside>
+</main>
+<script type="module">
+// clinic.js — the single source of clinic facts.
+// Every line verified against https://www.drziadkhalil.com (AR + /en/) on 16 Dec 2026.
+// Nothing here may be extended with prices, promises or medical claims.
+const CLINIC = {
+  clinicName: "عيادة بلوم",
+  doctor: "د. زياد خليل",
+  doctorTitle: "أخصائي تقويم الأسنان",
+  site: "https://www.drziadkhalil.com",
+  whatsapp: "01551992359",
+  address: "عيادة بلوم — B114، مول أوزون الطبي، التجمع الخامس، القاهرة الجديدة، بجوار فاطمة الشربتلي",
+  addressQuery: "Bloom Dental Clinic Ozone Medical Mall Fifth Settlement New Cairo",
+  hoursLabel: "من ٢ ظهراً لـ ١٠ مساءً",
+  openHour: 14,
+  closeHour: 22,
+  bookingNote: "بالحجز المسبق فقط",
+  experience: "١٤ سنة خبرة في تقويم الأسنان",
+  services: [
+    { name: "تقويم الأسنان المعدني", line: "الحل التقليدي الأدق لتصحيح اصطفاف الأسنان وإطباق الفكين." },
+    { name: "قوالب التقويم الشفاف (الألاينرز)", line: "تقويم شبه غير مرئي، مريح وقابل للإزالة — باعتماد Invisalign الأمريكية." },
+    { name: "أجهزة التقويم المتحركة", line: "أجهزة قابلة للإزالة لحالات محددة وتوجيه اصطفاف الأسنان." },
+    { name: "علاج مشاكل نمو الفكين", line: "تدخل مبكر لتوجيه نمو الفكين وتصحيح الإطباق عند الأطفال والمراهقين." },
+    { name: "المثبت الثابت والمتحرك", line: "الحفاظ على نتيجة التقويم بعد إزالة التقويم." }
+  ],
+  photoAngles: [
+    { key: "right", label: "الجانب الأيمن", how: "الأسنان مضغوطة" },
+    { key: "front", label: "من الأمام", how: "الأسنان مضغوطة" },
+    { key: "left", label: "الجانب الأيسر", how: "الأسنان مضغوطة" },
+    { key: "upper", label: "الفك العلوي", how: "صوّر من تحت" },
+    { key: "lower", label: "الفك السفلي", how: "صوّر من فوق" }
+  ],
+  xrayNote: "ولو عندك أشعة (بانوراما أو أشعة الرأس) ابعتها كمان — اختياري.",
+  disclaimer: "التقييم تقديري فقط ومش تشخيص طبي؛ خطة العلاج والسعر النهائي بعد الفحص في العيادة."
+};
+
+
+// engine.js — the conversation engine. Plain ES module: runs in Node, in the browser, and in a Cloudflare Worker.
+// It is deterministic on purpose: every reply comes from a fixed template built on clinic.js.
+// It has no ability to invent a fact, a price or a diagnosis.
+
+const TZ = 'Africa/Cairo';
+
+/* ------------------------------------------------------------------ text */
+
+function norm(s = '') {
+  return String(s)
+    .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+    .replace(/[أإآٱ]/g, 'ا')
+    .replace(/ى/g, 'ي')
+    .replace(/ة/g, 'ه')
+    .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+    .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0))
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N} ]+/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+const hasAny = (t, words) => words.some((w) => t.includes(norm(w)));
+
+const WORDS = {
+  price: ['سعر', 'بكام', 'بكم', 'كام', 'تكلفه', 'فلوس', 'مصاريف', 'تقسيط', 'price', 'cost', 'fees', 'how much'],
+  diagnosis: ['تشخيص', 'تشخص', 'ايه المشكله', 'المشكله ايه', 'ده ايه', 'حالتي ايه', 'محتاج تقويم', 'محتاجه تقويم',
+    'كام شهر', 'مده العلاج', 'هياخد وقت', 'هتاخد وقت', 'هيتحل', 'محلوله', 'علاج ايه', 'قولي رايك'],
+  book: ['احجز', 'حجز', 'ميعاد', 'معاد', 'موعد', 'اجي', 'كشف', 'زياره', 'appointment', 'book'],
+  assess: ['تقييم', 'راي', 'ابعت صور', 'صور', 'صوره', 'اشعه', 'xray', 'اشعات'],
+  services: ['خدمات', 'بتعملوا', 'تقويم', 'انفزلاين', 'invisalign', 'شفاف', 'معدني', 'مثبت', 'فكين', 'اطفال', 'خدمه'],
+  location: ['فين', 'عنوان', 'مكان', 'لوكيشن', 'اوصل', 'ازاي اجي', 'خريطه', 'map', 'address', 'location'],
+  hours: ['مواعيد', 'بتفتحوا', 'بتقفلوا', 'امتي', 'ساعات', 'شغالين', 'hours', 'open'],
+  human: ['اتكلم', 'اكلم', 'الدكتور نفسه', 'مكالمه', 'كلمني', 'تليفون', 'حد يرد', 'مسؤول'],
+  thanks: ['شكرا', 'متشكر', 'تسلم', 'thanks', 'thank'],
+  greet: ['السلام', 'اهلا', 'هاي', 'مرحبا', 'صباح', 'مساء', 'hi', 'hello', 'ازيك'],
+  skip: ['تخطي', 'مش عندي', 'معنديش', 'skip', 'بعدين'],
+  cancel: ['الغاء', 'الغي', 'بلاش', 'cancel']
+};
+
+/* ------------------------------------------------------------------ time */
+
+function tzParts(date, tz = TZ) {
+  const dtf = new Intl.DateTimeFormat('en-US', {
+    timeZone: tz, hour12: false, year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', second: '2-digit'
+  });
+  const p = {};
+  for (const part of dtf.formatToParts(date)) p[part.type] = part.value;
+  return { y: +p.year, m: +p.month, d: +p.day, h: +p.hour % 24, mi: +p.minute, s: +p.second };
+}
+
+function tzOffsetMs(date, tz = TZ) {
+  const p = tzParts(date, tz);
+  return Date.UTC(p.y, p.m - 1, p.d, p.h, p.mi, p.s) - Math.floor(date.getTime() / 1000) * 1000;
+}
+
+function cairoDate(y, m, d, h, mi) {
+  let ts = Date.UTC(y, m - 1, d, h, mi, 0);
+  ts = Date.UTC(y, m - 1, d, h, mi, 0) - tzOffsetMs(new Date(ts));
+  ts = Date.UTC(y, m - 1, d, h, mi, 0) - tzOffsetMs(new Date(ts));
+  return new Date(ts);
+}
+
+function slotLabel(date) {
+  return new Intl.DateTimeFormat('ar-EG-u-nu-latn', {
+    timeZone: TZ, weekday: 'long', day: 'numeric', month: 'long',
+    hour: 'numeric', minute: '2-digit', hour12: true
+  }).format(date);
+}
+
+// Real clinic hours only: 2 PM to 10 PM, 30 minutes before close at the latest.
+function nextSlots(now = new Date(), count = 3) {
+  const p = tzParts(now);
+  const out = [];
+  const times = [[16, 0], [18, 0], [20, 0]];
+  for (let dayOffset = 0; dayOffset < 10 && out.length < count; dayOffset++) {
+    for (const [h, mi] of times) {
+      const when = cairoDate(p.y, p.m, p.d + dayOffset, h, mi);
+      if (when.getTime() < now.getTime() + 90 * 60 * 1000) continue;
+      out.push({ iso: when.toISOString(), label: slotLabel(when), ts: when.getTime() });
+      if (out.length >= count) break;
+    }
+  }
+  return out;
+}
+
+/* ------------------------------------------------------------------ copy */
+
+const L = {
+  greeting: `أهلاً بيك في ${CLINIC.clinicName}
+معاك المساعد الذكي لعيادة ${CLINIC.doctor} — ${CLINIC.doctorTitle}.
+أقدر أساعدك في إيه؟`,
+  askName: 'تحت أمرك. أول حاجة: اسمك إيه؟',
+  askAge: (name) => `تشرفنا يا ${name}. عندك كام سنة؟ (السن مهم للدكتور)`,
+  askPhone: 'وممكن رقم موبايل للتواصل؟',
+  askComplaint: 'آخر حاجة قبل الصور: اكتبلي في سطر الشكوى الأساسية (مثلاً: أسناني مش مستوية، أو عندي فراغ، أو عضّة مش مظبوطة).',
+  photosIntro: `دلوقتي الصور. محتاج ٥ صور واضحة في نور كويس:
+١. الجانب الأيمن — الأسنان مضغوطة
+٢. من الأمام — الأسنان مضغوطة
+٣. الجانب الأيسر — الأسنان مضغوطة
+٤. الفك العلوي — صوّر من تحت
+٥. الفك السفلي — صوّر من فوق
+${CLINIC.xrayNote}`,
+  askPhoto: (angle) => `نبدأ بـ: ${angle.label} — ${angle.how}.`,
+  gotPhoto: (angle, next) => next
+    ? `وصلت ✓ ${angle.label}. بعده: ${next.label} — ${next.how}.`
+    : `وصلت ✓ ${angle.label}. الصور الخمسة كاملة`,
+  askSlot: `تحب تيجي إمتى؟ العيادة ${CLINIC.hoursLabel}، ${CLINIC.bookingNote}.`,
+  confirm: (name, slot) => `تمام يا ${name}، سجّلت طلبك:
+• الميعاد: ${slot}
+د. زياد بيراجع الحالة والميعاد قبل ما العيادة تفتح، والتأكيد هيوصلك هنا على نفس الرقم.`,
+  done: 'تم ✓ الحالة والميعاد وصلوا للدكتور. لو عندك أي سؤال تاني أنا موجود.',
+  price: `السعر بيتحدد بعد الفحص، لأن كل حالة ليها خطة مختلفة — ومش من حقي أقولك رقم نهائي.
+اللي أقدر أعمله: أجهّز حالتك للدكتور، وهو يبعتلك تقدير مبدئي بعد ما يشوف الصور.`,
+  diagnosis: `مش من حقي أشخّص حالتك من رسالة أو صور — التشخيص بيكون عند د. زياد بعد الفحص.
+ابعتلي صور أسنانك وأنا أجهّز الحالة له، وهو يبعتلك رأيه المبدئي.`,
+  location: () => `${CLINIC.address}.
+اللوكيشن: https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CLINIC.addressQuery)}`,
+  hours: `العيادة ${CLINIC.hoursLabel}، ${CLINIC.bookingNote}.`,
+  services: () => 'الخدمات اللي بتتقدم في العيادة:\n' + CLINIC.services.map((s, i) => `${i + 1}. ${s.name} — ${s.line}`).join('\n'),
+  human: 'أكيد، هبلّغ الدكتور إنك عايز تتكلم معاه، وهنرد عليك من رقم العيادة.',
+  thanks: 'العفو، لو احتجت أي حاجة أنا موجود.',
+  fallback: 'معلش مش فهمت قصدك. أقدر أساعدك في: حجز ميعاد، تقييم بالصور، الخدمات، أو عنوان العيادة.'
+};
+
+/* --------------------------------------------------------------- session */
+
+function newSession(meta = {}) {
+  return {
+    id: meta.id || 'sess-' + Math.random().toString(36).slice(2, 10),
+    channel: meta.channel || 'demo',
+    phone: meta.phone || null,
+    name: null,
+    age: null,
+    complaint: null,
+    photos: { right: null, front: null, left: null, upper: null, lower: null },
+    xray: null,
+    slot: null,
+    slotOptions: [],
+    stage: 'menu',
+    wantsHuman: false,
+    caseSent: false,
+    createdAt: new Date().toISOString(),
+    log: []
+  };
+}
+
+function opening() {
+  return { replies: [L.greeting], buttons: ['عايز أحجز ميعاد', 'تقييم بالصور', 'الخدمات', 'فين العيادة؟'] };
+}
+
+const photoCount = (s) => CLINIC.photoAngles.filter((a) => s.photos[a.key]).length;
+const nextMissing = (s) => CLINIC.photoAngles.find((a) => !s.photos[a.key]) || null;
+
+function askCurrent(s) {
+  switch (s.stage) {
+    case 'ask_name': return { replies: [L.askName] };
+    case 'ask_age': return { replies: [L.askAge(s.name || '')] };
+    case 'ask_phone': return { replies: [L.askPhone] };
+    case 'ask_complaint': return { replies: [L.askComplaint] };
+    case 'ask_photos': {
+      const n = nextMissing(s);
+      return { replies: [n ? L.askPhoto(n) : L.askSlot] };
+    }
+    case 'ask_slot': return { replies: [L.askSlot], buttons: s.slotOptions.map((o) => o.label) };
+    default: return { replies: [], buttons: [] };
+  }
+}
+
+function startIntake(s) {
+  s.stage = s.name ? 'ask_age' : 'ask_name';
+  return askCurrent(s);
+}
+
+/* ------------------------------------------------------------------ flow */
+
+function respond(session, msg = {}) {
+  const s = session;
+  const out = { replies: [], buttons: [], session: s };
+  const push = (r) => { if (r) out.replies.push(r); };
+
+  /* ---- image ---- */
+  if (msg.type === 'image') {
+    if (s.stage === 'menu') {
+      const first = nextMissing(s);
+      if (first) s.photos[first.key] = msg.dataUrl || 'uploaded';
+      push(`وصلت الصورة ✓ هحتفظ بيها. بس محتاج أعرف اسمك الأول.`);
+      s.stage = 'ask_name';
+      return out;
+    }
+    const angle = nextMissing(s);
+    if (!angle) {
+      if (['ask_slot', 'confirm', 'done'].includes(s.stage) && !s.xray) {
+        s.xray = msg.dataUrl || 'uploaded';
+        push('وصلت الأشعة ✓ هتبعت للدكتور مع الصور.');
+        return out;
+      }
+      push('وصلت الصورة، بس الصور الخمسة كاملة بالفعل 👌');
+      return out;
+    }
+    s.photos[angle.key] = msg.dataUrl || 'uploaded';
+    const next = nextMissing(s);
+    push(L.gotPhoto(angle, next));
+    if (!next) {
+      s.stage = 'ask_slot';
+      s.slotOptions = nextSlots(new Date(), 3);
+      push(L.askSlot);
+      out.buttons = s.slotOptions.map((o) => o.label);
+      return out;
+    }
+    s.stage = 'ask_photos';
+    return out;
+  }
+
+  const text = String(msg.text || '').trim();
+  const t = norm(text);
+  if (!t) return out;
+
+  /* ---- side questions, answered at any stage ---- */
+  if (hasAny(t, WORDS.cancel)) {
+    s.stage = 'menu'; s.slot = null;
+    push('تمام، لغيت الطلب. لو حبيت تحجز في أي وقت أنا موجود.');
+    return out;
+  }
+  if (hasAny(t, WORDS.price)) {
+    push(L.price);
+    const again = askCurrent(s);
+    again.replies.forEach(push);
+    out.buttons = again.buttons || ['عايز أحجز ميعاد', 'تقييم بالصور'];
+    return out;
+  }
+  if (hasAny(t, WORDS.diagnosis)) {
+    push(L.diagnosis);
+    const again = askCurrent(s);
+    again.replies.forEach(push);
+    out.buttons = again.buttons || ['تقييم بالصور', 'عايز أحجز ميعاد'];
+    return out;
+  }
+  const captureStage = ['ask_name', 'ask_age', 'ask_phone', 'ask_complaint'].includes(s.stage);
+  const isQuestion = /[?؟]/.test(text) || hasAny(t, ['فين', 'امتي', 'ازاي', 'ايه', 'كام', 'هل', 'ليه', 'بتفتحوا', 'بتقفلوا', 'مواعيد', 'العنوان', 'الخدمات']);
+
+  if (hasAny(t, WORDS.location) && (!captureStage || isQuestion)) {
+    push(L.location());
+    const again = askCurrent(s);
+    again.replies.forEach(push);
+    return out;
+  }
+  if (hasAny(t, WORDS.hours) && (!captureStage || isQuestion)) {
+    push(L.hours);
+    const again = askCurrent(s);
+    again.replies.forEach(push);
+    out.buttons = again.buttons || [];
+    return out;
+  }
+  if (hasAny(t, WORDS.services) && (!captureStage || isQuestion)) {
+    push(L.services());
+    const again = askCurrent(s);
+    again.replies.forEach(push);
+    out.buttons = again.buttons || ['عايز أحجز ميعاد', 'تقييم بالصور'];
+    return out;
+  }
+  if (hasAny(t, WORDS.human)) {
+    s.wantsHuman = true;
+    push(L.human);
+    if (s.name || photoCount(s)) out.caseReady = true;
+    return out;
+  }
+  if (hasAny(t, WORDS.thanks) && s.stage !== 'ask_name') {
+    push(L.thanks);
+    return out;
+  }
+
+  /* ---- stage capture ---- */
+  if (s.stage === 'ask_name') {
+    if (hasAny(t, WORDS.book.concat(WORDS.assess, WORDS.greet))) {
+      push(L.askName);
+      return out;
+    }
+    const name = text.replace(/\s+/g, ' ').slice(0, 40);
+    s.name = name;
+    s.stage = 'ask_age';
+    push(L.askAge(name));
+    return out;
+  }
+
+  if (s.stage === 'ask_age') {
+    const digits = t.match(/\d{1,2}/);
+    if (digits && +digits[0] >= 3 && +digits[0] <= 99) {
+      s.age = +digits[0];
+      if (!s.phone) { s.stage = 'ask_phone'; push(L.askPhone); return out; }
+      s.stage = 'ask_complaint';
+      push(L.askComplaint);
+      return out;
+    }
+    push('معلش، عايز السن بالأرقام (مثلاً ٢٥).');
+    return out;
+  }
+
+  if (s.stage === 'ask_phone') {
+    const digits = t.replace(/\D/g, '');
+    if (digits.length >= 8) {
+      s.phone = digits;
+      s.stage = 'ask_complaint';
+      push(L.askComplaint);
+      return out;
+    }
+    push('معلش، الرقم مش واضح. ابعته بالأرقام بس.');
+    return out;
+  }
+
+  if (s.stage === 'ask_complaint') {
+    s.complaint = text.slice(0, 300);
+    if (photoCount(s) === 5) {
+      s.stage = 'ask_slot';
+      s.slotOptions = nextSlots(new Date(), 3);
+      push('تمام، الصور وصلت كلها ✅');
+      push(L.askSlot);
+      out.buttons = s.slotOptions.map((o) => o.label);
+      return out;
+    }
+    s.stage = 'ask_photos';
+    push(L.photosIntro);
+    push(L.askPhoto(nextMissing(s)));
+    return out;
+  }
+
+  if (s.stage === 'ask_photos') {
+    if (hasAny(t, WORDS.skip)) {
+      const n = photoCount(s);
+      if (n >= 3) {
+        s.stage = 'ask_slot';
+        s.slotOptions = nextSlots(new Date(), 3);
+        push(`تمام، هنمشي بالصور اللي وصلت (${n} صور).`);
+        push(L.askSlot);
+        out.buttons = s.slotOptions.map((o) => o.label);
+        return out;
+      }
+      push(`محتاج على الأقل ٣ صور عشان الدكتور يقدر يقيّم. باقي: ${nextMissing(s).label} — ${nextMissing(s).how}.`);
+      return out;
+    }
+    const angle = nextMissing(s);
+    push(`مستني صورة: ${angle.label} — ${angle.how}. (تقدر تبعت كذا صورة ورا بعض.)`);
+    return out;
+  }
+
+  if (s.stage === 'ask_slot') {
+    const hit = s.slotOptions.find((o) => norm(o.label) === t || norm(o.label).includes(t) || t.includes(norm(o.label)));
+    s.slot = hit ? hit.label : text.slice(0, 120);
+    s.stage = 'confirm';
+    push(L.confirm(s.name || 'فندم', s.slot));
+    out.buttons = ['تمام', 'غيّر الميعاد'];
+    out.caseReady = true;
+    return out;
+  }
+
+  if (s.stage === 'confirm') {
+    if (t.includes('تمام') || t.includes('ماشي') || t.includes('اوك') || t.includes('موافق') || t.includes('اكيد') || t.includes('yes')) {
+      s.stage = 'done';
+      s.caseSent = true;
+      push(L.done);
+      out.caseReady = true;
+      out.caseSent = true;
+      return out;
+    }
+    if (t.includes('غير') || t.includes('تغيير') || t.includes('مش مناسب')) {
+      s.stage = 'ask_slot';
+      s.slotOptions = nextSlots(new Date(), 3);
+      push(L.askSlot);
+      out.buttons = s.slotOptions.map((o) => o.label);
+      return out;
+    }
+  }
+
+  /* ---- intents ---- */
+  if (hasAny(t, WORDS.book) || hasAny(t, WORDS.assess)) {
+    return Object.assign(out, startIntake(s));
+  }
+  if (hasAny(t, WORDS.greet)) {
+    push(L.greeting);
+    out.buttons = ['عايز أحجز ميعاد', 'تقييم بالصور', 'الخدمات', 'فين العيادة؟'];
+    return out;
+  }
+  if (s.stage === 'menu') {
+    push(L.fallback);
+    out.buttons = ['عايز أحجز ميعاد', 'تقييم بالصور', 'الخدمات', 'فين العيادة؟'];
+    return out;
+  }
+  push(L.fallback);
+  return out;
+}
+
+/* ------------------------------------------------------------------ case */
+
+function prettyPhone(p) {
+  if (!p) return '—';
+  const digits = String(p).replace(/\D/g, '');
+  if (digits.startsWith('0')) return digits;           // already a local Egyptian number
+  if (digits.length >= 11) return '+' + digits;         // WhatsApp wa_id carries the country code
+  return digits;
+}
+
+function buildSummary(s) {
+  const angles = CLINIC.photoAngles.filter((a) => s.photos[a.key]);
+  const lines = [
+    'حالة جديدة — تقييم مبدئي',
+    `الاسم: ${s.name || '—'}`,
+    `الموبايل: ${prettyPhone(s.phone)}`,
+    `السن: ${s.age ?? '—'}`,
+    `الشكوى: ${s.complaint || '—'}`,
+    `الصور: ${angles.length}/5${angles.length ? ' (' + angles.map((a) => a.label).join(' / ') + ')' : ''}`,
+    `أشعة: ${s.xray ? 'موجودة' : 'لا'}`,
+    `الميعاد المطلوب: ${s.slot || '—'}`,
+    s.wantsHuman ? 'ملاحظة: العميل طلب يكلم الدكتور.' : null,
+    '—',
+    `للمريض: ${CLINIC.disclaimer}`
+  ].filter(Boolean);
+  return lines.join('\n');
+}
+
+function caseFromSession(s) {
+  const angles = CLINIC.photoAngles.filter((a) => s.photos[a.key]);
+  return {
+    id: s.id,
+    channel: s.channel,
+    name: s.name,
+    phone: s.phone,
+    age: s.age,
+    complaint: s.complaint,
+    photoCount: angles.length,
+    photos: angles.map((a) => ({ key: a.key, label: a.label, dataUrl: s.photos[a.key] })),
+    xray: !!s.xray,
+    slot: s.slot,
+    wantsHuman: s.wantsHuman,
+    summaryText: buildSummary(s),
+    status: s.caseSent ? 'requested' : (s.wantsHuman ? 'needs_doctor_reply' : 'draft'),
+    createdAt: s.createdAt
+  };
+}
+
+/* -------------------------------------------------------------- guardrail */
+
+// Last line of defence: nothing that leaves the engine may quote a price or promise a result.
+const PRICE_RX = /(\d[\d.,]*)\s*(جنيه|ج\.?\s?م|egp|le\b|pound)/i;
+const PROMISE_RX = /(مضمون|نتيجه مضمونه|هيبقي|هتبقي تمام|بدون ألم|اسرع نتيجه)/i;
+
+function assertSafe(text) {
+  if (PRICE_RX.test(text)) throw new Error('blocked: reply contains a price');
+  if (PROMISE_RX.test(text)) throw new Error('blocked: reply contains a promise');
+  return text;
+}
+
+
+// app.js — the demo UI: a WhatsApp-look patient chat on the left, the doctor's case card on the right.
+
+const chatEl = document.getElementById('chat');
+const quickEl = document.getElementById('quick');
+const caseEl = document.getElementById('case');
+const pillEl = document.getElementById('status-pill');
+const textEl = document.getElementById('text');
+const fileEl = document.getElementById('file');
+
+let session = newSession({ channel: 'demo' });
+let busy = false;
+
+const now = () => new Date().toLocaleTimeString('ar-EG-u-nu-latn', { hour: '2-digit', minute: '2-digit' });
+const scroll = () => { chatEl.scrollTop = chatEl.scrollHeight; };
+
+function row(who) {
+  const r = document.createElement('div');
+  r.className = 'row ' + who;
+  chatEl.appendChild(r);
+  return r;
+}
+
+function bubble(text, who) {
+  const r = row(who);
+  const b = document.createElement('div');
+  b.className = 'bubble ' + who;
+  b.textContent = text;
+  const m = document.createElement('span');
+  m.className = 'meta';
+  m.textContent = now() + (who === 'user' ? ' ✓✓' : '');
+  b.appendChild(m);
+  r.appendChild(b);
+  scroll();
+}
+
+function imageBubble(dataUrl) {
+  const r = row('user');
+  const b = document.createElement('div');
+  b.className = 'bubble user img';
+  const img = document.createElement('img');
+  img.src = dataUrl;
+  img.alt = 'صورة أسنان';
+  b.appendChild(img);
+  const m = document.createElement('span');
+  m.className = 'meta';
+  m.textContent = now() + ' ✓✓';
+  b.appendChild(m);
+  r.appendChild(b);
+  scroll();
+}
+
+function typingOn() {
+  const r = row('bot');
+  r.id = 'typing';
+  r.innerHTML = '<div class="bubble bot typing"><i></i><i></i><i></i></div>';
+  scroll();
+}
+function typingOff() { document.getElementById('typing')?.remove(); }
+
+function setQuick(buttons = []) {
+  quickEl.innerHTML = '';
+  for (const label of buttons) {
+    const b = document.createElement('button');
+    b.textContent = label;
+    b.onclick = () => send({ type: 'text', text: label });
+    quickEl.appendChild(b);
+  }
+}
+
+function send(msg) {
+  if (busy) return;
+  busy = true;
+  quickEl.innerHTML = '';
+  if (msg.type === 'image') imageBubble(msg.dataUrl);
+  else bubble(msg.text, 'user');
+  const out = respond(session, msg);
+  typingOn();
+  setTimeout(() => {
+    typingOff();
+    for (const t of out.replies) bubble(t, 'bot');
+    setQuick(out.buttons);
+    renderCase();
+    busy = false;
+  }, 420);
+}
+
+/* ------------------------------------------------ demo photo generator */
+function demoPhoto(angle) {
+  const c = document.createElement('canvas');
+  c.width = 480; c.height = 480;
+  const g = c.getContext('2d');
+  const grad = g.createLinearGradient(0, 0, 480, 480);
+  grad.addColorStop(0, '#f6f2e8'); grad.addColorStop(1, '#dfe7ef');
+  g.fillStyle = grad; g.fillRect(0, 0, 480, 480);
+  g.fillStyle = '#ffffff'; g.strokeStyle = '#c9d3de'; g.lineWidth = 3;
+  g.beginPath(); g.roundRect(70, 90, 340, 300, 26); g.fill(); g.stroke();
+  g.fillStyle = '#0b1b33'; g.textAlign = 'center';
+  g.font = 'bold 34px "Segoe UI", Tahoma, sans-serif';
+  g.fillText(angle.label, 240, 205);
+  g.fillStyle = '#5b6b80'; g.font = '24px "Segoe UI", Tahoma, sans-serif';
+  g.fillText(angle.how, 240, 250);
+  g.fillStyle = '#c9a227'; g.font = 'bold 20px "Segoe UI", Tahoma, sans-serif';
+  g.fillText('صورة تجريبية', 240, 305);
+  g.strokeStyle = '#c9a227'; g.lineWidth = 2; g.beginPath(); g.roundRect(70, 90, 340, 300, 26); g.stroke();
+  return c.toDataURL('image/png');
+}
+
+/* ------------------------------------------------------- doctor panel */
+function field(label, value) {
+  const frag = document.createDocumentFragment();
+  const dt = document.createElement('dt'); dt.textContent = label;
+  const dd = document.createElement('dd'); dd.textContent = value ?? '—';
+  frag.append(dt, dd);
+  return frag;
+}
+
+function renderCase() {
+  const c = caseFromSession(session);
+  const hasSomething = c.name || c.photoCount || c.complaint;
+  if (!hasSomething) {
+    caseEl.innerHTML = '<div class="empty">لسه مفيش حالة.<br>جرّب من الشات: «عايز أحجز ميعاد» أو «تقييم بالصور».</div>';
+    pillEl.className = 'pill'; pillEl.textContent = 'مفيش حالة لسه';
+    return;
+  }
+  caseEl.innerHTML = '';
+
+  const dl = document.createElement('dl');
+  dl.className = 'fields';
+  dl.append(
+    field('الاسم', c.name),
+    field('الموبايل', c.phone),
+    field('السن', c.age),
+    field('الشكوى', c.complaint),
+    field('الميعاد المطلوب', c.slot),
+    field('الصور', `${c.photoCount}/5${c.xray ? ' + أشعة' : ''}`)
+  );
+  caseEl.appendChild(dl);
+
+  if (c.photos.length) {
+    const grid = document.createElement('div');
+    grid.className = 'thumbs';
+    for (const p of c.photos) {
+      const fig = document.createElement('figure');
+      const img = document.createElement('img');
+      img.src = p.dataUrl; img.alt = p.label;
+      const cap = document.createElement('figcaption');
+      cap.textContent = p.label;
+      fig.append(img, cap);
+      grid.appendChild(fig);
+    }
+    caseEl.appendChild(grid);
+  }
+
+  const card = document.createElement('div');
+  card.className = 'wa-card';
+  const head = document.createElement('div');
+  head.className = 'wa-card-head';
+  head.innerHTML = '<span>الرسالة اللي بتوصل لد. زياد</span>';
+  const copy = document.createElement('button');
+  copy.className = 'copy'; copy.textContent = 'نسخ';
+  copy.onclick = async () => {
+    try { await navigator.clipboard.writeText(c.summaryText); copy.textContent = 'اتنسخت ✓'; }
+    catch { copy.textContent = 'مش متاح'; }
+    setTimeout(() => (copy.textContent = 'نسخ'), 1600);
+  };
+  head.appendChild(copy);
+  const body = document.createElement('div');
+  body.textContent = c.summaryText;
+  card.append(head, body);
+  caseEl.appendChild(card);
+
+  const sent = session.caseSent;
+  pillEl.className = 'pill ' + (sent ? 'sent' : 'ready');
+  pillEl.textContent = sent ? 'اتبعتت للدكتور ✓' : 'حالة جارية';
+}
+
+/* ------------------------------------------------------------- actions */
+function reset() {
+  session = newSession({ channel: 'demo' });
+  chatEl.innerHTML = '';
+  quickEl.innerHTML = '';
+  const o = opening();
+  for (const t of o.replies) bubble(t, 'bot');
+  setQuick(o.buttons);
+  renderCase();
+}
+
+document.getElementById('btn-send').onclick = () => {
+  const v = textEl.value.trim();
+  if (!v) return;
+  textEl.value = '';
+  send({ type: 'text', text: v });
+};
+textEl.addEventListener('keydown', (e) => { if (e.key === 'Enter') document.getElementById('btn-send').click(); });
+
+document.getElementById('btn-photo').onclick = () => fileEl.click();
+fileEl.onchange = () => {
+  const files = [...fileEl.files].slice(0, 5);
+  fileEl.value = '';
+  let i = 0;
+  const next = () => {
+    if (i >= files.length) return;
+    const f = files[i++];
+    const reader = new FileReader();
+    reader.onload = () => { send({ type: 'image', dataUrl: reader.result }); setTimeout(next, 600); };
+    reader.readAsDataURL(f);
+  };
+  next();
+};
+
+document.getElementById('btn-demo-photos').onclick = () => {
+  const angles = CLINIC.photoAngles;
+  let i = 0;
+  const next = () => {
+    if (i >= angles.length) return;
+    const a = angles[i++];
+    send({ type: 'image', dataUrl: demoPhoto(a) });
+    setTimeout(next, 520);
+  };
+  next();
+};
+
+document.getElementById('btn-reset').onclick = reset;
+document.getElementById('btn-autoplay').onclick = () => { reset(); setTimeout(autoPlay, 200); };
+
+reset();
+
+/* ------------------------------------------- scripted run (?auto=1) */
+// Used for screenshots and for a one-click "show me the whole thing" link.
+async function autoPlay() {
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  await wait(700);
+  send({ type: 'text', text: 'عايز أحجز ميعاد' }); await wait(900);
+  send({ type: 'text', text: 'أحمد محمود' }); await wait(900);
+  send({ type: 'text', text: '25' }); await wait(900);
+  send({ type: 'text', text: '01012345678' }); await wait(900);
+  send({ type: 'text', text: 'أسناني مش مستوية وعندي فراغ فوق' }); await wait(1200);
+  for (const a of CLINIC.photoAngles) { send({ type: 'image', dataUrl: demoPhoto(a) }); await wait(950); }
+  send({ type: 'text', text: session.slotOptions[0].label }); await wait(1000);
+  send({ type: 'text', text: 'تمام' }); await wait(900);
+}
+
+if (new URLSearchParams(location.search).has('auto')) autoPlay();
+
+</script>
+</body>
+</html>
