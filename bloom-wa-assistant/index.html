@@ -135,12 +135,13 @@ body{
 .bubble.voice .meta{float:none;margin:0;position:static}
 .bubble.note{background:#f2f8ee;font-size:12.5px;color:#3c4b3a}
 .bubble.note .ex{color:#6b7a66}
+.ver{font-size:11px;font-weight:600;color:#0b1b33;background:var(--gold2);border-radius:999px;padding:2px 8px;margin-inline-start:8px}
 
 </style>
 </head>
 <body>
 <div class="topbar">
-  <div class="brand"><span class="dot"></span> نموذج تجريبي — مساعد واتساب لعيادة د. زياد خليل</div>
+  <div class="brand"><span class="dot"></span> نموذج تجريبي — مساعد واتساب لعيادة د. زياد خليل <span class="ver">نسخة ٥</span></div>
   <div class="note">دي نسخة تجريبية للعرض بس: مفيش واتساب حقيقي متوصل، والعيادة مش بتستخدم المساعد ده دلوقتي. اللي بتشوفه هو اللي هيحصل لما يتوصل.</div>
 </div>
 
@@ -541,7 +542,8 @@ const FALLBACKS = [L.fallback, L.fallbackEn];
 // a name stops at the next field's cue: "اسمي نهى وعندي فراغ" gives the name "نهى", not the rest
 const NAME_STOP = ['عايز', 'عايزه', 'عايزة', 'محتاج', 'مش', 'عندي', 'في', 'من', 'بكام', 'كام', 'سنه', 'سنة',
   'رقمي', 'السلام', 'ازيك', 'سنى', 'سني', 'عمري', 'شكوتي', 'شكواي', 'المشكله', 'مشكلتي', 'ساكن', 'وانا',
-  'ومش', 'وعايز', 'وعايزه', 'ومحتاج', 'ورقمي', 'وسني', 'وعندي', 'وفي', 'واسمي', 'بس', 'دلوقتي'];
+  'ومش', 'وعايز', 'وعايزه', 'ومحتاج', 'ورقمي', 'وسني', 'وعندي', 'وفي', 'واسمي', 'بس', 'دلوقتي',
+  'اسمي', 'اسمى', 'أسمي', 'إسمي', 'و'];
 const stripWaw = (w) => w.replace(/^و/, '');
 
 // reads the three fields the clinic needs when the patient volunteers them in one message
@@ -552,12 +554,13 @@ function parseFields(text) {
   if (ph) got.phone = '0' + ph[1];
   const age = t.match(/(?:عمري|عندي|سنى|سني|انا)\s*(\d{1,2})\b/) || t.match(/\b(\d{1,2})\s*(?:سنه|سنة)\b/);
   if (age && +age[1] >= 3 && +age[1] <= 99) got.age = +age[1];
-  const nm = text.match(/(?:اسمي|اسمى|معاك)\s+([^\n]{2,60})/u);
+  let nm = text.match(/(?:[أإ]?سم[يى])\s+([^\n]{2,60})/u);
+  if (!nm) nm = text.match(/(?:معاك|انا)\s+([^\n]{2,60})/u);
   if (nm) {
     const words = [];
     for (const raw of nm[1].split(/\s+/)) {
-      const w = raw.replace(/[.,،!؟?]/g, '');
-      if (!w) continue;
+      const w = raw.replace(/[.,،!؟?:"'«»]/g, '');
+      if (!w || w.length < 2) continue;
       if (/\d/.test(w)) break;                       // a number means the age or the phone starts here
       const n = norm(w);
       if (NAME_STOP.includes(n) || NAME_STOP.includes(stripWaw(n))) break;
