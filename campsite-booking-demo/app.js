@@ -60,7 +60,7 @@
       reasons.push('Sleeps ' + unit.capacity + ' guests');
     }
     if (nights < unit.minNights) {
-      reasons.push('Needs a ' + plural(unit.minNights, 'night') + ' minimum');
+      reasons.push('Needs a ' + unit.minNights + '-night minimum');
     }
     if (unit.arrivalWeekday !== null && checkin.getDay() !== unit.arrivalWeekday) {
       reasons.push(unit.rule.split(',').pop().trim().replace(/^./, function (c) { return c.toUpperCase(); }));
