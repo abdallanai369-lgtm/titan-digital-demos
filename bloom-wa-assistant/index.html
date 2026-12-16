@@ -434,7 +434,7 @@ const WORDS = {
   services: ['خدمات', 'بتعملوا', 'تقويم', 'انفزلاين', 'invisalign', 'شفاف', 'معدني', 'مثبت', 'فكين', 'اطفال', 'خدمه'],
   location: ['فين', 'عنوان', 'مكان', 'لوكيشن', 'اوصل', 'ازاي اجي', 'خريطه', 'map', 'address', 'location'],
   hours: ['مواعيد', 'بتفتحوا', 'بتقفلوا', 'امتي', 'ساعات', 'شغالين', 'hours', 'open'],
-  human: ['اتكلم', 'اكلم', 'الدكتور نفسه', 'مكالمه', 'كلمني', 'تليفون', 'حد يرد', 'مسؤول'],
+  human: ['اتكلم', 'اكلم', 'الدكتور نفسه', 'مكالمه', 'كلمني', 'حد يرد', 'مسؤول'],
   thanks: ['شكرا', 'متشكر', 'تسلم', 'thanks', 'thank'],
   greet: ['السلام', 'اهلا', 'هاي', 'مرحبا', 'صباح', 'مساء', 'hi', 'hello', 'ازيك'],
   skip: ['تخطي', 'مش عندي', 'معنديش', 'skip', 'بعدين'],
@@ -705,6 +705,15 @@ function respond(session, msg = {}) {
   if (!t) return out;
   const en = isEnglish(text);
 
+  // whatever the patient volunteers, take it before anything else: name, age, phone, complaint
+  const guessed = parseFields(text);
+  if (guessed.phone && !s.phone) s.phone = guessed.phone;
+  if (guessed.age && s.age == null) s.age = guessed.age;
+  if (guessed.name && !s.name) s.name = guessed.name;
+  if (guessed.complaint && !s.complaint && !s.complaintSkipped) s.complaint = guessed.complaint;
+  // a first message that already carries the patient's details starts the booking by itself
+  if (s.stage === 'menu' && (guessed.name || guessed.phone || guessed.age)) return askNext(s, out, push);
+
   /* ---- side questions, answered at any stage ---- */
   if (hasAny(t, WORDS.cancel)) {
     s.stage = 'menu'; s.slot = null;
@@ -753,14 +762,6 @@ function respond(session, msg = {}) {
   }
 
   /* ---- stage capture ---- */
-  // whatever the patient volunteers, take it: name, age, phone, complaint
-  const guessed = parseFields(text);
-  if (guessed.phone && !s.phone) s.phone = guessed.phone;
-  if (guessed.age && s.age == null) s.age = guessed.age;
-  if (guessed.name && !s.name && !s.startedName) s.name = guessed.name;
-  if (guessed.complaint && !s.complaint && !s.complaintSkipped) s.complaint = guessed.complaint;
-  // a first message that already carries the patient's details starts the booking by itself
-  if (s.stage === 'menu' && (guessed.name || guessed.phone || guessed.age)) return askNext(s, out, push);
 
   if (s.stage === 'ask_name') {
     const sentence = /[?؟]/.test(text) || /\d/.test(t) || t.split(' ').length > 4 || text.length > 40;
