@@ -518,6 +518,9 @@ ${CLINIC.xrayNote}`,
   greetingEn: 'Welcome to Bloom Clinic — Dr. Ziad Khalil, orthodontics. How can I help?'
 };
 
+// the two "I do not know" replies, exported as plain consts so the single-file bundle keeps them
+const FALLBACKS = [L.fallback, L.fallbackEn];
+
 /* --------------------------------------------------------------- session */
 
 function newSession(meta = {}) {
@@ -950,7 +953,7 @@ function drain() {
   const out = respond(session, msg);
   typingOn();
   const askedModel = LLM_URL && msg.type === 'text'
-    && out.replies.length === 1 && (out.replies[0] === COPY.fallback || out.replies[0] === COPY.fallbackEn);
+    && out.replies.length === 1 && FALLBACKS.includes(out.replies[0]);
   const show = (replies) => {
     typingOff();
     for (const t of replies) bubble(t, 'bot');
