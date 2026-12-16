@@ -121,6 +121,21 @@ body{
   .thumbs{grid-template-columns:repeat(3,1fr)}
 }
 
+/* voice-note bubble */
+.bubble.voice{display:flex;align-items:center;gap:8px;min-width:210px;padding:7px 10px}
+.bubble.voice .play{background:transparent;border:0;color:#0b5c50;width:26px;height:26px;padding:0;cursor:pointer;flex:0 0 auto}
+.bubble.voice .play svg{width:22px;height:22px;display:block}
+.bubble.voice .wave{display:flex;align-items:center;gap:2px;flex:1;height:24px}
+.bubble.voice .wave i{display:block;width:2px;background:#8fb8ae;border-radius:2px;height:7px}
+.bubble.voice .wave i:nth-child(3n){height:15px}
+.bubble.voice .wave i:nth-child(4n){height:11px}
+.bubble.voice .wave i:nth-child(5n){height:19px}
+.bubble.voice .wave i:nth-child(7n){height:9px}
+.bubble.voice .dur{font-size:11px;color:#667781;flex:0 0 auto}
+.bubble.voice .meta{float:none;margin:0;position:static}
+.bubble.note{background:#f2f8ee;font-size:12.5px;color:#3c4b3a}
+.bubble.note .ex{color:#6b7a66}
+
 </style>
 </head>
 <body>
@@ -949,7 +964,7 @@ function drain() {
   busy = true;
   quickEl.innerHTML = '';
   if (msg.type === 'image') imageBubble(msg.dataUrl);
-  else bubble((msg.voice ? '(رسالة صوتية) ' : '') + msg.text, 'user');
+  else if (!msg.noBubble) bubble(msg.text, 'user');
   const out = respond(session, msg);
   typingOn();
   const askedModel = LLM_URL && msg.type === 'text'
@@ -1105,34 +1120,155 @@ fileEl.onchange = () => {
   next();
 };
 
-/* ------------------------------------------------ voice notes (Web Speech API) */
-const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-let recognizing = false;
-let recog = null;
+/* ------------------------------------------------ voice notes: record, send the audio, play it back */
+let recorder = null;
+let recChunks = [];
+let recStream = null;
+let recTimer = null;
+let recSeconds = 0;
 
-micBtn.onclick = () => {
-  if (!SpeechRec) {
-    bubble('تحويل الكلام لنص مش مدعوم في المتصفح ده. افتح الصفحة في Chrome على أندرويد، أو اكتب رسالتك.', 'bot');
+function fmtDur(sec) {
+  const m = Math.floor(sec / 60);
+  const s2 = Math.round(sec % 60);
+  return m + ':' + String(s2).padStart(2, '0');
+}
+
+function addVoiceBubble(url, seconds) {
+  const r = row('user');
+  const b = document.createElement('div');
+  b.className = 'bubble user voice';
+  const audio = new Audio(url);
+  const play = document.createElement('button');
+  play.className = 'play';
+  play.setAttribute('aria-label', 'تشغيل الرسالة الصوتية');
+  play.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l12 7-12 7z"/></svg>';
+  play.onclick = () => {
+    if (audio.paused) { audio.play(); play.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>'; }
+    else { audio.pause(); play.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l12 7-12 7z"/></svg>'; }
+  };
+  audio.onended = () => { play.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l12 7-12 7z"/></svg>'; };
+  const wave = document.createElement('span');
+  wave.className = 'wave';
+  wave.innerHTML = Array.from({ length: 22 }, () => '<i></i>').join('');
+  const dur = document.createElement('span');
+  dur.className = 'dur';
+  dur.textContent = fmtDur(seconds);
+  const m = document.createElement('span');
+  m.className = 'meta';
+  m.innerHTML = now() + ' <span class="tick">✓✓</span>';
+  b.append(play, wave, dur, m);
+  r.appendChild(b);
+  scroll();
+  return b;
+}
+
+function addTranscriptNote(text) {
+  const r = row('user');
+  const b = document.createElement('div');
+  b.className = 'bubble user note';
+  b.textContent = text;
+  const cap = document.createElement('span');
+  cap.className = 'ex';
+  cap.textContent = 'تفريغ الرسالة الصوتية';
+  b.appendChild(cap);
+  r.appendChild(b);
+  scroll();
+}
+
+async function blobToBase64(blob) {
+  const buf = await blob.arrayBuffer();
+  const bytes = new Uint8Array(buf);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i += 8192) bin += String.fromCharCode(...bytes.subarray(i, i + 8192));
+  return btoa(bin);
+}
+
+// anything the browser can record is re-encoded here as 16kHz mono WAV: the format the transcriber wants
+async function toWav16k(blob) {
+  const buf = await blob.arrayBuffer();
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  const ctx = new Ctx();
+  const decoded = await ctx.decodeAudioData(buf.slice(0));
+  const seconds = decoded.duration;
+  const offline = new OfflineAudioContext(1, Math.max(1, Math.ceil(seconds * 16000)), 16000);
+  const src = offline.createBufferSource();
+  src.buffer = decoded;
+  src.connect(offline.destination);
+  src.start();
+  const rendered = await offline.startRendering();
+  const samples = rendered.getChannelData(0);
+  const ab = new ArrayBuffer(44 + samples.length * 2);
+  const view = new DataView(ab);
+  const writeStr = (off, str) => { for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i)); };
+  writeStr(0, 'RIFF'); view.setUint32(4, 36 + samples.length * 2, true); writeStr(8, 'WAVE');
+  writeStr(12, 'fmt '); view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true);
+  view.setUint32(24, 16000, true); view.setUint32(28, 32000, true); view.setUint16(32, 2, true); view.setUint16(34, 16, true);
+  writeStr(36, 'data'); view.setUint32(40, samples.length * 2, true);
+  let off = 44;
+  for (let i = 0; i < samples.length; i++, off += 2) {
+    const s2 = Math.max(-1, Math.min(1, samples[i]));
+    view.setInt16(off, s2 < 0 ? s2 * 0x8000 : s2 * 0x7fff, true);
+  }
+  await ctx.close();
+  return { wavBlob: new Blob([view], { type: 'audio/wav' }), seconds };
+}
+
+async function sendVoice(blob) {
+  let wav, seconds;
+  try { ({ wavBlob: wav, seconds } = await toWav16k(blob)); }
+  catch { bubble('معلش، التسجيل مش واضح. جرّب تسجل تاني.', 'bot'); return; }
+  addVoiceBubble(URL.createObjectURL(blob), seconds);
+  typingOn();
+  let text = '';
+  try {
+    const r = await fetch(LLM_URL + '/voice', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ audio: await blobToBase64(wav), mime: 'audio/wav' }),
+      signal: AbortSignal.timeout(45000)
+    });
+    if (r.ok) text = (await r.json()).text || '';
+  } catch {}
+  typingOff();
+  if (!text) {
+    bubble('معلش، مش قادر أفهم الرسالة الصوتية دي. ممكن تكتبها أو تبعت واحدة تانية؟', 'bot');
     return;
   }
-  if (recognizing) { try { recog.stop(); } catch {} return; }
-  try {
-    recog = new SpeechRec();
-    recog.lang = 'ar-EG';
-    recog.interimResults = false;
-    recog.maxAlternatives = 1;
-    recog.onstart = () => { recognizing = true; micBtn.classList.add('rec'); };
-    recog.onerror = () => { recognizing = false; micBtn.classList.remove('rec'); bubble('معلش، مسمعتش الرسالة. جرّب تاني أو اكتبها.', 'bot'); };
-    recog.onend = () => { recognizing = false; micBtn.classList.remove('rec'); };
-    recog.onresult = (e) => {
-      const said = (e.results[0][0].transcript || '').trim();
-      if (said) send({ type: 'text', text: said, voice: true });
-    };
-    recog.start();
-  } catch {
-    recognizing = false; micBtn.classList.remove('rec');
-    bubble('مش قادر أفتح المايك. اتأكد إن المتصفح مسموح له بالميكروفون.', 'bot');
+  addTranscriptNote(text);
+  pending.push({ type: 'text', text, noBubble: true });
+  drain();
+}
+
+async function startRecording() {
+  if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
+    bubble('المتصفح ده مش بيدعم تسجيل الصوت. جرّب Chrome على أندرويد أو اكتب رسالتك.', 'bot');
+    return;
   }
+  try {
+    recStream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true } });
+  } catch {
+    bubble('مش قادر أفتح المايك. لازم تسمح للمتصفح بالميكروفون عشان تبعت رسالة صوتية.', 'bot');
+    return;
+  }
+  recChunks = [];
+  recorder = new MediaRecorder(recStream);
+  recorder.ondataavailable = (e) => { if (e.data && e.data.size) recChunks.push(e.data); };
+  recorder.onstop = async () => {
+    clearInterval(recTimer);
+    micBtn.classList.remove('rec');
+    micBtn.classList.add('mic-on');
+    if (recStream) recStream.getTracks().forEach((t) => t.stop());
+    const blob = new Blob(recChunks, { type: recorder.mimeType || 'audio/webm' });
+    if (blob.size > 1000) await sendVoice(blob);
+  };
+  recorder.start();
+  recSeconds = 0;
+  micBtn.classList.add('rec');
+  recTimer = setInterval(() => { recSeconds += 1; micBtn.title = 'بيسجل ' + fmtDur(recSeconds) + ' — اضغط للإرسال'; }, 1000);
+}
+
+micBtn.onclick = () => {
+  if (recorder && recorder.state === 'recording') recorder.stop();
+  else startRecording();
 };
 
 document.getElementById('btn-demo-photos').onclick = () => {
@@ -1204,6 +1340,17 @@ async function autoQa() {
 document.getElementById('btn-free').onclick = () => { reset(); setTimeout(autoFree, 200); };
 document.getElementById('btn-qa')?.addEventListener('click', () => { reset(); setTimeout(autoQa, 200); });
 if (new URLSearchParams(location.search).has('qa')) autoQa();
+// ?voicetest : run the real voice path on a bundled sample recording (used to verify the live page)
+async function voiceTest() {
+  try {
+    const r = await fetch('./test-voice.wav');
+    if (!r.ok) return;
+    const blob = await r.blob();
+    await sendVoice(blob);
+  } catch (e) { console.log('voicetest failed', e.message); }
+}
+
+if (new URLSearchParams(location.search).has('voicetest')) voiceTest();
 if (new URLSearchParams(location.search).has('auto')) autoPlay();
 if (new URLSearchParams(location.search).has('free')) autoFree();
 
