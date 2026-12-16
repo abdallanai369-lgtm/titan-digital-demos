@@ -934,8 +934,15 @@ function setQuick(buttons = []) {
   }
 }
 
+const pending = [];
 function send(msg) {
-  if (busy) return;
+  pending.push(msg);
+  drain();
+}
+
+function drain() {
+  if (busy || !pending.length) return;
+  const msg = pending.shift();
   busy = true;
   quickEl.innerHTML = '';
   if (msg.type === 'image') imageBubble(msg.dataUrl);
@@ -950,6 +957,7 @@ function send(msg) {
     setQuick(out.buttons);
     renderCase();
     busy = false;
+    drain();
   };
   if (!askedModel) return setTimeout(() => show(out.replies), 420);
 
