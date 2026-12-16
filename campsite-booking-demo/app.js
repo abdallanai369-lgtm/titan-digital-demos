@@ -358,6 +358,18 @@
     $('#pay-amount').textContent = money(p.deposit);
     $('#btn-pay').textContent = 'Pay ' + money(p.deposit) + ' deposit';
     $('#pay-status').textContent = '';
+    $('#pay-recap').innerHTML =
+      '<h3>What you are paying for</h3>' +
+      line('Unit', p.unit.name) +
+      line('Dates', fmtDate(state.checkin) + ' → ' + fmtDate(state.checkout)) +
+      line('Nights', String(p.nights)) +
+      line('Total', money(p.total)) +
+      line('Deposit today', money(p.deposit)) +
+      line('Balance later', money(p.balance));
+
+    function line(k, v) {
+      return '<div class="line"><span>' + k + '</span><strong>' + v + '</strong></div>';
+    }
   }
 
   function nextRef(bookings) {

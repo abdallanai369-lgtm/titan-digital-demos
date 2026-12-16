@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://abdallanai369-lgtm.github.io/titan-digital-demos/campsite-booking-demo/preview.jpg">
 <meta property="og:url" content="https://abdallanai369-lgtm.github.io/titan-digital-demos/campsite-booking-demo/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <div class="demo-banner">Campsite booking demo: sample data, no real payments</div>
@@ -138,6 +138,7 @@
       <h2>Payment</h2>
       <button type="button" class="btn btn-ghost btn-small" data-goto="review">Back</button>
     </div>
+    <div class="payment-grid">
     <div class="payment-box">
       <div class="pay-demo-flag">Demo payment screen — no real gateway</div>
       <div class="pay-amount" id="pay-amount">—</div>
@@ -148,6 +149,8 @@
       <p class="small muted">These fields are disabled on purpose: this demo never takes payment details.</p>
       <button type="button" class="btn btn-primary btn-wide" id="btn-pay">Pay deposit</button>
       <p class="small muted" id="pay-status" aria-live="polite"></p>
+    </div>
+    <aside class="pay-recap" id="pay-recap" aria-label="What you are paying for"></aside>
     </div>
   </section>
 
@@ -188,6 +191,6 @@
   </footer>
 </main>
 
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
